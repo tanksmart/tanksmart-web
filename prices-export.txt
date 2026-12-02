@@ -1,61 +1,61 @@
 TankSmart - trenutne cene goriva (za IG grafike / Claude Design)
-Zadnja posodobitev: 2026-11-25 (osveži se avtomatsko vsak torek)
+Zadnja posodobitev: 2026-12-02 (osveži se avtomatsko vsak torek)
 Format: Ime (SLO / EN / HR-SRB-BIH) | Bencin 95 | Bencin 98 | Diesel  [vse v EUR/l]
 
 === Balkan ===
-Slovenija / Slovenia / Slovenija: B95=1.413, B98=1.597, Diesel=1.738
-Hrvaška / Croatia / Hrvatska: B95=1.530, B98=1.729, Diesel=1.790
-Bosna in H. / Bosnia & Herz. / Bosna i H.: B95=1.539, B98=1.739, Diesel=1.866
-Srbija / Serbia / Srbija: B95=1.734, B98=1.959, Diesel=2.006
-Sev. Makedonija / N. Macedonia / S. Makedonija: B95=1.330, B98=1.503, Diesel=1.436
-Črna Gora / Montenegro / Crna Gora: B95=1.600, B98=1.808, Diesel=1.890
+Slovenija / Slovenia / Slovenija: B95=1.395, B98=1.576, Diesel=1.666
+Hrvaška / Croatia / Hrvatska: B95=1.520, B98=1.718, Diesel=1.760
+Bosna in H. / Bosnia & Herz. / Bosna i H.: B95=1.488, B98=1.681, Diesel=1.815
+Srbija / Serbia / Srbija: B95=1.708, B98=1.930, Diesel=1.980
+Sev. Makedonija / N. Macedonia / S. Makedonija: B95=1.329, B98=1.502, Diesel=1.418
+Črna Gora / Montenegro / Crna Gora: B95=1.580, B98=1.785, Diesel=1.820
 Kosovo / Kosovo / Kosovo: B95=1.430, B98=n/a, Diesel=1.790
 Albanija / Albania / Albanija: B95=1.785, B98=n/a, Diesel=2.242
 
 === Central Europe ===
-Avstrija / Austria / Austrija: B95=1.570, B98=1.774, Diesel=1.986
-Madžarska / Hungary / Mađarska: B95=1.567, B98=n/a, Diesel=1.869
-Bolgarija / Bulgaria / Bugarska: B95=1.470, B98=1.661, Diesel=1.810
-Romunija / Romania / Rumunjska: B95=1.677, B98=n/a, Diesel=1.942
-Češka / Czechia / Češka: B95=1.619, B98=n/a, Diesel=1.829
-Slovaška / Slovakia / Slovačka: B95=1.624, B98=n/a, Diesel=1.893
-Poljska / Poland / Poljska: B95=1.330, B98=n/a, Diesel=1.670
+Avstrija / Austria / Austrija: B95=1.531, B98=1.730, Diesel=1.901
+Madžarska / Hungary / Mađarska: B95=1.560, B98=n/a, Diesel=1.864
+Bolgarija / Bulgaria / Bugarska: B95=1.450, B98=1.638, Diesel=1.780
+Romunija / Romania / Rumunjska: B95=1.669, B98=n/a, Diesel=1.920
+Češka / Czechia / Češka: B95=1.565, B98=n/a, Diesel=1.758
+Slovaška / Slovakia / Slovačka: B95=1.571, B98=n/a, Diesel=1.854
+Poljska / Poland / Poljska: B95=1.303, B98=n/a, Diesel=1.596
 
 === Southern Europe ===
-Italija / Italy / Italija: B95=1.941, B98=2.193, Diesel=2.197
-Grčija / Greece / Grčka: B95=1.916, B98=n/a, Diesel=1.982
-Španija / Spain / Španjolska: B95=1.624, B98=1.835, Diesel=1.837
-Portugalska / Portugal / Portugal: B95=1.856, B98=2.097, Diesel=2.040
+Italija / Italy / Italija: B95=1.912, B98=2.161, Diesel=2.182
+Grčija / Greece / Grčka: B95=1.883, B98=n/a, Diesel=1.921
+Španija / Spain / Španjolska: B95=1.560, B98=1.763, Diesel=1.792
+Portugalska / Portugal / Portugal: B95=1.848, B98=2.088, Diesel=2.031
 
 === Western Europe ===
-Nemčija / Germany / Njemačka: B95=1.938, B98=2.190, Diesel=2.181
-Švica / Switzerland / Švicarska: B95=2.169, B98=2.451, Diesel=2.580
-Francija / France / Francuska: B95=1.943, B98=2.196, Diesel=2.090
-Nizozemska / Netherlands / Nizozemska: B95=2.151, B98=2.431, Diesel=2.294
-Belgija / Belgium / Belgija: B95=1.782, B98=2.014, Diesel=2.274
-Velika Britanija / United Kingdom / Ujedinjeno Kraljevstvo: B95=1.935, B98=2.187, Diesel=2.309
-Irska / Ireland / Irska: B95=1.947, B98=2.200, Diesel=2.114
-Luksemburg / Luxembourg / Luksemburg: B95=1.559, B98=1.762, Diesel=1.904
+Nemčija / Germany / Njemačka: B95=1.866, B98=2.109, Diesel=2.085
+Švica / Switzerland / Švicarska: B95=2.130, B98=2.407, Diesel=2.505
+Francija / France / Francuska: B95=1.913, B98=2.162, Diesel=2.051
+Nizozemska / Netherlands / Nizozemska: B95=2.104, B98=2.378, Diesel=2.220
+Belgija / Belgium / Belgija: B95=1.782, B98=2.014, Diesel=2.201
+Velika Britanija / United Kingdom / Ujedinjeno Kraljevstvo: B95=1.885, B98=2.130, Diesel=2.274
+Irska / Ireland / Irska: B95=1.959, B98=2.214, Diesel=2.129
+Luksemburg / Luxembourg / Luksemburg: B95=1.559, B98=1.762, Diesel=1.831
 
 === Scandinavia ===
-Danska / Denmark / Danska: B95=2.364, B98=2.671, Diesel=2.368
-Švedska / Sweden / Švedska: B95=1.408, B98=1.591, Diesel=1.910
+Danska / Denmark / Danska: B95=2.364, B98=2.671, Diesel=2.341
+Švedska / Sweden / Švedska: B95=1.359, B98=1.536, Diesel=1.814
 Norveška / Norway / Norveška: B95=2.391, B98=2.702, Diesel=2.539
-Finska / Finland / Finska: B95=2.201, B98=2.487, Diesel=2.564
-Islandija / Iceland / Island: B95=1.979, B98=2.236, Diesel=2.394
+Finska / Finland / Finska: B95=2.006, B98=2.267, Diesel=2.393
+Islandija / Iceland / Island: B95=1.963, B98=2.218, Diesel=2.384
 
 === Baltic ===
-Estonija / Estonia / Estonija: B95=1.751, B98=1.979, Diesel=2.045
-Latvija / Latvia / Latvija: B95=1.750, B98=1.977, Diesel=2.012
-Litva / Lithuania / Litva: B95=1.729, B98=1.954, Diesel=2.168
+Estonija / Estonia / Estonija: B95=1.709, B98=1.931, Diesel=2.001
+Latvija / Latvia / Latvija: B95=1.719, B98=1.942, Diesel=1.967
+Litva / Lithuania / Litva: B95=1.680, B98=1.898, Diesel=2.140
 
 === Micro-states ===
 Malta / Malta / Malta: B95=1.340, B98=1.514, Diesel=1.210
-San Marino / San Marino / San Marino: B95=1.565, B98=1.768, Diesel=1.981
+San Marino / San Marino / San Marino: B95=1.623, B98=1.834, Diesel=1.895
 Andora / Andorra / Andora: B95=1.615, B98=1.825, Diesel=1.758
-Monako / Monaco / Monako: B95=1.943, B98=2.196, Diesel=2.090
+Monako / Monaco / Monako: B95=1.913, B98=2.162, Diesel=2.051
 
 === Eastern Europe (non-EU) ===
-Ukrajina / Ukraine / Ukrajina: B95=1.658, B98=n/a, Diesel=1.966
-Moldavija / Moldova / Moldavija: B95=1.366, B98=n/a, Diesel=1.619
+Ukrajina / Ukraine / Ukrajina: B95=1.629, B98=n/a, Diesel=1.922
+Moldavija / Moldova / Moldavija: B95=1.373, B98=n/a, Diesel=1.529
 Belorusija / Belarus / Bjelorusija: B95=0.827, B98=n/a, Diesel=0.827
