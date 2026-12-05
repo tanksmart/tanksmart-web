@@ -211,6 +211,9 @@ L = {
   hub_intro='Обери країну, щоб побачити ціни цього тижня, де вигідно заправитися, платні дороги і правила для водіїв.', hub_link='Ціни за країнами'),
 }
 
+HIST = {'sl': ('Kako so se gibale cene', 'Tedenska povprečja na TankSmart od {d}. Graf se vsako sredo podaljša za en teden.'), 'en': ('How prices have moved', 'Weekly averages on TankSmart since {d}. The chart grows by one week every Wednesday.'), 'hr': ('Kako su se kretale cijene', 'Tjedni prosjeci na TankSmartu od {d}. Graf se svake srijede produži za jedan tjedan.'), 'de': ('So haben sich die Preise entwickelt', 'Wochendurchschnitte auf TankSmart seit {d}. Die Grafik wächst jeden Mittwoch um eine Woche.'), 'es': ('Cómo han cambiado los precios', 'Medias semanales en TankSmart desde el {d}. El gráfico suma una semana cada miércoles.'), 'it': ('Come sono cambiati i prezzi', 'Medie settimanali su TankSmart dal {d}. Il grafico si allunga di una settimana ogni mercoledì.'), 'cs': ('Jak se vyvíjely ceny', 'Týdenní průměry na TankSmartu od {d}. Graf se každou středu prodlouží o jeden týden.'), 'uk': ('Як змінювалися ціни', 'Тижневі середні на TankSmart з {d}. Графік щосереди доповнюється ще одним тижнем.')}
+MON = {'en':['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']}
+
 CSS = '''<style>
 .ct-cards{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 6px}.ct-card{flex:1;min-width:130px;background:var(--bg2);border:1px solid var(--border);padding:12px 14px}
 .ct-card .lab{font-size:0.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:.04em}.ct-card .big{font-family:var(--font-mono,monospace);font-size:1.35rem;font-weight:700;color:var(--text)}.ct-card .sm{font-size:0.8rem;color:var(--text2)}
@@ -225,7 +228,7 @@ CSS = '''<style>
 .eq small{display:block;color:var(--text3);font-size:0.75rem}.eq span{font-weight:700;margin-right:4px}.eq-req span{color:#5fb37a}.eq-rec span{color:var(--orange)}.eq-no{opacity:.75}
 .ct-box{border:1px solid var(--border);background:var(--bg2);padding:10px 12px}.ct-new{border-left:3px solid var(--orange);background:var(--bg2);padding:10px 12px;margin-top:10px}
 .ct-btns{margin:22px 0 8px}.ct-btns a{display:inline-block;padding:11px 16px;font-weight:600;text-decoration:none;margin:4px 8px 4px 0}.ct-btns a.b1{background:var(--orange);color:#1a1a1a}.ct-btns a.b2{border:1px solid var(--orange);color:var(--orange)}
-.ev-line{display:block;margin:16px 0 4px;padding:10px 12px;border:1px solid var(--border);background:var(--bg2);color:var(--text2);text-decoration:none;font-size:0.85rem}.ev-line b{color:var(--orange);font-weight:600}
+.hist svg{width:100%;height:auto;display:block}.hist .lg{display:flex;gap:14px;font-size:0.8rem;color:var(--text2);margin:6px 0}.hist .lg i{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:5px}.ev-line{display:block;margin:16px 0 4px;padding:10px 12px;border:1px solid var(--border);background:var(--bg2);color:var(--text2);text-decoration:none;font-size:0.85rem}.ev-line b{color:var(--orange);font-weight:600}
 .hub-reg h2{margin-top:22px}.hub-head{display:flex;justify-content:space-between;padding:0 12px 4px;font-size:0.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:.04em}.hub-list a{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text);text-decoration:none}.hub-list b{font-family:var(--font-mono,monospace);white-space:nowrap}
 @media (max-width:380px){.eq{grid-template-columns:1fr}}
 </style>'''
@@ -270,6 +273,8 @@ class Site:
         self.tolls = {t['flag']: t for t in d['tolls']}
         self.winter = guide_cards('winter-tyres.html')
         self.equip = guide_cards('car-equipment.html')
+        hp = os.path.join(ROOT, 'prices-history.json')
+        self.hist = json.load(open(hp, encoding='utf-8'))['weeks'] if os.path.exists(hp) else []
 
     def name(self, l, k):
         return FULL.get(l, {}).get(k) or self.T[l]['countries'].get(k, k)
@@ -307,6 +312,42 @@ class Site:
         rows.sort(key=lambda r: r[0])
         return '<div class="nb-list" data-fuel="%s"%s>' % (f, '' if f == 'b95' else ' hidden') + ''.join(r[1] for r in rows) + '</div>'
 
+    def dlabel(self, l, iso):
+        y, m, d = iso.split('-'); d = int(d); m = int(m)
+        if l == 'en': return '%d %s' % (d, MON['en'][m - 1])
+        if l in ('es', 'it'): return '%d/%d' % (d, m)
+        if l == 'uk': return '%02d.%02d' % (d, m)
+        return '%d. %d.' % (d, m)
+
+    def history_chart(self, l, k):
+        weeks = [w for w in self.hist if k in w['prices']]
+        if len(weeks) < 3:
+            return ''
+        b = [w['prices'][k]['b95'] for w in weeks]; dz = [w['prices'][k]['diesel'] for w in weeks]
+        lo = min(b + dz); hi = max(b + dz)
+        pad = max(0.02, (hi - lo) * 0.12); lo -= pad; hi += pad
+        W, H, L0, R0, T0, B0 = 600, 220, 52, 12, 12, 30
+        def xy(i, v):
+            x = L0 + (W - L0 - R0) * i / (len(weeks) - 1)
+            y = T0 + (H - T0 - B0) * (hi - v) / (hi - lo)
+            return x, y
+        def line(vals, col):
+            pts = [xy(i, v) for i, v in enumerate(vals)]
+            path = ' '.join('%s%.1f,%.1f' % ('M' if i == 0 else 'L', x, y) for i, (x, y) in enumerate(pts))
+            dots = ''.join('<circle cx="%.1f" cy="%.1f" r="3" fill="%s"/>' % (x, y, col) for x, y in pts)
+            return '<path d="%s" fill="none" stroke="%s" stroke-width="2.5"/>%s' % (path, col, dots)
+        grid = ''
+        for v in (hi - pad, (hi + lo) / 2, lo + pad):
+            x0, y = xy(0, v)
+            grid += '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="var(--border)" stroke-width="1"/><text x="%d" y="%.1f" font-size="12" fill="var(--text3)" text-anchor="end">%s</text>' % (L0, y, W - R0, y, L0 - 6, y + 4, num(l, v, 2))
+        idx = sorted(set([0, len(weeks) // 2, len(weeks) - 1]))
+        xl = ''.join('<text x="%.1f" y="%d" font-size="12" fill="var(--text3)" text-anchor="%s">%s</text>' % (xy(i, lo)[0], H - 8, 'start' if i == 0 else 'end' if i == len(weeks) - 1 else 'middle', self.dlabel(l, weeks[i]['date'])) for i in idx)
+        t = L[l]; h, note = HIST[l]
+        label = '%s: %s %s → %s €/l, %s %s → %s €/l' % (h, t['b95'], num(l, b[0]), num(l, b[-1]), t['diesel'], num(l, dz[0]), num(l, dz[-1]))
+        svg = '<svg viewBox="0 0 %d %d" role="img" aria-label="%s">%s%s%s%s</svg>' % (W, H, html.escape(label), grid, line(dz, '#4fb6ec'), line(b, 'var(--orange)'), xl)
+        lg = '<div class="lg"><span><i style="background:var(--orange)"></i>%s</span><span><i style="background:#4fb6ec"></i>%s</span></div>' % (t['b95'], t['diesel'])
+        return '<h2>%s</h2><div class="hist">%s%s</div><p style="font-size:0.85rem;color:var(--text3)">%s</p>' % (h, lg, svg, note.format(d=self.dlabel(l, weeks[0]['date']) + ' ' + weeks[0]['date'][:4]))
+
     def body(self, l, k):
         t = L[l]; p = self.P[k]; nm = self.name(l, k)
         out = ['<p>%s</p>' % t['intro'], '<h2>%s</h2>' % t['h_prices'], '<div class="ct-cards">']
@@ -322,6 +363,9 @@ class Site:
         tip = next((x['t'] for x in self.T[l]['tips'] if x['flag'] == p['flag']), None)
         if tip:
             out.append('<p><strong>%s</strong> %s</p>' % (t['tip'], tip))
+        hist = self.history_chart(l, k)
+        if hist:
+            out.append(hist)
         if NB[k]:
             out.append('<h2>%s</h2><p>%s</p>' % (t['h_where'], t['where']))
             out.append('<div class="nb-tabs"><button type="button" class="on" data-f="b95">%s</button><button type="button" data-f="diesel">%s</button></div>' % (t['b95'], t['diesel']))
