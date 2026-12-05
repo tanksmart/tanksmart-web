@@ -1,5 +1,6 @@
-# Builds one page per language (/sl/, /en/, ...) from the multilingual pages on every deploy.
+# Builds one page per language (/sl/, /en/, ...) from the multilingual pages on every deploy,
+# then the country pages (/sl/croatia.html ...) from the prices in index.html.
 # "|| true" keeps the deploy going even if the script ever fails; the committed pages are then used.
 [build]
-  command = "python3 tools/split_languages.py || true"
+  command = "(node tools/extract_data.js; python3 tools/split_languages.py; python3 tools/build_countries.py) || true"
   publish = "."

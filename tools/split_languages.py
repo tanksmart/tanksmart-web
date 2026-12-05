@@ -159,6 +159,12 @@ def sitemap(pages):
         for l in LANGS:
             extra = '\n    <lastmod>%s</lastmod>\n    <changefreq>weekly</changefreq>' % today if src == 'blog.html' else ''
             urls.append('  <url>\n    <loc>%s/%s/%s</loc>%s\n  </url>' % (SITE, l, src, extra))
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from build_countries import sitemap_urls
+        urls += ['  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>weekly</changefreq>\n  </url>' % (u, today) for u in sitemap_urls()]
+    except Exception as e:
+        print('split_languages: country pages not in sitemap (%s)' % e)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n'
 
 
