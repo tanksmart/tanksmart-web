@@ -235,6 +235,11 @@ input.invalid{border-color:var(--red)!important}
 .no-tolls{font-size:.85rem;color:var(--text2);margin:10px 0 0}
 .no-tolls a{color:var(--orange);text-decoration:underline}
 .price-date{font-size:.8rem;color:var(--text2);margin:10px 0 2px}
+.calc-cta{width:100%;text-align:left;font:inherit;color:inherit;margin:4px 0 14px}
+.calc-cta-text{display:block}.calc-cta-title,.calc-cta-desc{display:block}
+.search-label{display:block;font-size:.8rem;color:var(--text2);margin:12px 0 6px}
+.kofi-cta{margin-top:20px}
+@media (max-width:480px){.calc-cta .calc-cta-desc{display:none}}
 </style>
 </head>
 <body>
@@ -281,23 +286,7 @@ input.invalid{border-color:var(--red)!important}
   <button class="pwa-cta-btn" id="pwa-btn" style="display:none"></button>
   <button class="pwa-cta-x" id="pwa-x" aria-label="Close">×</button>
 </div>
-<div class="kofi-cta">
-  <span class="kofi-cta-icon">☕</span>
-  <div class="kofi-cta-text">
-    <div class="kofi-cta-title" id="kofi-title">Help me build the app</div>
-    <div class="kofi-cta-desc" id="kofi-desc">The site stays free. I'm raising funds for an Android and iOS app.</div>
-  </div>
-  <a href="https://ko-fi.com/tanksmart" target="_blank" rel="noopener" class="kofi-cta-btn" id="kofi-btn">Support</a>
-</div>
 <div class="tab-content active" id="content-compare">
-  <div class="calc-cta" onclick="showTab('calc')" role="button" tabindex="0" onkeypress="if(event.key==='Enter')showTab('calc')">
-    <span class="calc-cta-icon">🧮</span>
-    <div class="calc-cta-text">
-      <div class="calc-cta-title" id="cta-title">Greš na pot?</div>
-      <div class="calc-cta-desc" id="cta-desc">Izračunaj skupni strošek goriva za svojo relacijo</div>
-    </div>
-    <button class="calc-cta-btn" id="cta-btn" onclick="event.stopPropagation();showTab('calc')">Izračunaj</button>
-  </div>
   <div class="card">
     <div class="card-title" id="lbl-fueltype">Vrsta goriva</div>
     <select id="fuelTypeCompare" aria-labelledby="lbl-fueltype" onchange="renderPrices();renderHeroStat()">
@@ -305,7 +294,16 @@ input.invalid{border-color:var(--red)!important}
       <option value="b98">Bencin 98/100</option>
       <option value="diesel">Diesel</option>
     </select>
+    <label for="priceSearch" id="lbl-search" class="search-label">Poišči državo</label>
     <input type="text" id="priceSearch" class="search-input" placeholder="Poišči državo..." oninput="renderPrices()">
+    <button type="button" class="calc-cta" onclick="showTab('calc')">
+      <span class="calc-cta-icon" aria-hidden="true">🧮</span>
+      <span class="calc-cta-text">
+        <span class="calc-cta-title" id="cta-title">Koliko te bo stala pot?</span>
+        <span class="calc-cta-desc" id="cta-desc"></span>
+      </span>
+      <span class="calc-cta-btn" id="cta-btn" aria-hidden="true">Izračunaj</span>
+    </button>
     <p class="price-date" id="price-date"></p>
     <div id="pricesGrid"></div>
     <a class="ev-line" id="hub-line" href="/en/countries.html"></a>
@@ -403,6 +401,14 @@ input.invalid{border-color:var(--red)!important}
     <div class="card-title" id="lbl-faq">FAQ</div>
     <div id="faqList"></div>
   </div>
+</div>
+<div class="kofi-cta">
+  <span class="kofi-cta-icon">☕</span>
+  <div class="kofi-cta-text">
+    <div class="kofi-cta-title" id="kofi-title">Help me build the app</div>
+    <div class="kofi-cta-desc" id="kofi-desc">The site stays free. I'm raising funds for an Android and iOS app.</div>
+  </div>
+  <a href="https://ko-fi.com/tanksmart" target="_blank" rel="noopener" class="kofi-cta-btn" id="kofi-btn">Support</a>
 </div>
 </main>
 
@@ -653,7 +659,7 @@ var T = {
     cheapest:'najcenejše', priciest:'najdražje',
     roadLabel:'Navadna cesta', mwLabel:'Avtocesta ~',
     vsLastWeek:'v primerjavi s prejšnjim tednom',
-    ctaTitle:'Greš s prijatelji na pot?', ctaDesc:'Izračunaj strošek goriva in ga enostavno razdeli med sopotnike.', ctaBtn:'Izračunaj',
+    ctaTitle:'Koliko te bo stala pot?', ctaDesc:'Izračunaj strošek goriva in ga po želji razdeli med sopotnike.', ctaBtn:'Izračunaj',
     kofiTitle:'Pomagaj mi do aplikacije', kofiDesc:'Stran ostaja brezplačna. Zbiram za razvoj aplikacije za Android in iOS.', kofiBtn:'Podpri',
     tank50:'ocena za 50 l',
     personLabel:'Oseba', litres:'litrov', distance:'Razdalja', cons:'Poraba',
@@ -749,7 +755,7 @@ var T = {
     cheapest:'cheapest', priciest:'priciest',
     roadLabel:'Regular road', mwLabel:'Motorway ~',
     vsLastWeek:'vs. last week',
-    ctaTitle:'Going on a trip with friends?', ctaDesc:'Calculate the fuel cost and easily split it among your travel companions.', ctaBtn:'Calculate',
+    ctaTitle:'How much will your trip cost?', ctaDesc:'Calculate the fuel cost and split it with your passengers if you like.', ctaBtn:'Calculate',
     kofiTitle:'Help me build the app', kofiDesc:'The site stays free. I\'m raising funds for an Android and iOS app.', kofiBtn:'Support',
     tank50:'estimate for 50 l',
     personLabel:'Person', litres:'litres', distance:'Distance', cons:'Consumption',
@@ -843,7 +849,7 @@ var T = {
     cheapest:'najjeftinije', priciest:'najskuplje',
     roadLabel:'Lokalna cesta', mwLabel:'Autocesta ~',
     vsLastWeek:'u odnosu na prošlu sedmicu',
-    ctaTitle:'Ideš s prijateljima na put?', ctaDesc:'Izračunaj trošak goriva i jednostavno ga podijeli među suputnicima.', ctaBtn:'Izračunaj',
+    ctaTitle:'Koliko će te koštati put?', ctaDesc:'Izračunaj trošak goriva i po želji ga podijeli sa suputnicima.', ctaBtn:'Izračunaj',
     kofiTitle:'Pomozi mi do aplikacije', kofiDesc:'Stranica ostaje besplatna. Skupljam sredstva za razvoj aplikacije za Android i iOS.', kofiBtn:'Podrži',
     tank50:'procjena za 50 l',
     personLabel:'Osoba', litres:'litara', distance:'Udaljenost', cons:'Potrošnja',
@@ -939,7 +945,7 @@ var T = {
     cheapest:'günstigste', priciest:'teuerste',
     roadLabel:'Normale Straße', mwLabel:'Autobahn ~',
     vsLastWeek:'im Vergleich zur Vorwoche',
-    ctaTitle:'Unterwegs mit Freunden?', ctaDesc:'Berechne die Kraftstoffkosten und teile sie einfach mit deinen Mitfahrern.', ctaBtn:'Berechnen',
+    ctaTitle:'Was kostet deine Fahrt?', ctaDesc:'Berechne die Spritkosten und teile sie bei Bedarf mit deinen Mitfahrenden.', ctaBtn:'Berechnen',
     kofiTitle:'Hilf mir bei der App', kofiDesc:'Die Seite bleibt kostenlos. Ich sammle für die Entwicklung einer App für Android und iOS.', kofiBtn:'Unterstützen',
     tank50:'Schätzung für 50 l',
     personLabel:'Person', litres:'Liter', distance:'Distanz', cons:'Verbrauch',
@@ -1035,7 +1041,7 @@ var T = {
     cheapest:'más barato', priciest:'más caro',
     roadLabel:'Carretera normal', mwLabel:'Autopista ~',
     vsLastWeek:'respecto a la semana pasada',
-    ctaTitle:'¿Vas de viaje con amigos?', ctaDesc:'Calcula el coste del combustible y repártelo fácilmente entre tus acompañantes.', ctaBtn:'Calcular',
+    ctaTitle:'¿Cuánto te costará el viaje?', ctaDesc:'Calcula el coste del combustible y repártelo si quieres entre tus acompañantes.', ctaBtn:'Calcular',
     kofiTitle:'Ayúdame a crear la app', kofiDesc:'El sitio sigue siendo gratis. Estoy recaudando para desarrollar una app para Android y iOS.', kofiBtn:'Apoyar',
     tank50:'estimación para 50 l',
     personLabel:'Persona', litres:'litros', distance:'Distancia', cons:'Consumo',
@@ -1130,7 +1136,7 @@ var T = {
     cheapest:'più economico', priciest:'più caro',
     roadLabel:'Strada normale', mwLabel:'Autostrada ~',
     vsLastWeek:'rispetto alla settimana scorsa',
-    ctaTitle:'Vai in viaggio con gli amici?', ctaDesc:'Calcola il costo del carburante e dividilo facilmente tra i tuoi compagni di viaggio.', ctaBtn:'Calcola',
+    ctaTitle:'Quanto ti costerà il viaggio?', ctaDesc:'Calcola il costo del carburante e, se vuoi, dividilo con chi viaggia con te.', ctaBtn:'Calcola',
     kofiTitle:'Aiutami a creare l\'app', kofiDesc:'Il sito resta gratuito. Sto raccogliendo fondi per sviluppare un\'app per Android e iOS.', kofiBtn:'Sostieni',
     tank50:'stima per 50 l',
     personLabel:'Persona', litres:'litri', distance:'Distanza', cons:'Consumo',
@@ -1225,7 +1231,7 @@ var T = {
     cheapest:'nejlevnější', priciest:'nejdražší',
     roadLabel:'Běžná silnice', mwLabel:'Dálnice ~',
     vsLastWeek:'ve srovnání s minulým týdnem',
-    ctaTitle:'Jedeš na výlet s přáteli?', ctaDesc:'Spočítej náklady na palivo a jednoduše je rozděl mezi spolucestující.', ctaBtn:'Spočítat',
+    ctaTitle:'Kolik tě bude stát cesta?', ctaDesc:'Spočítej náklady na palivo a podle potřeby je rozděl mezi spolucestující.', ctaBtn:'Spočítat',
     kofiTitle:'Pomoz mi s aplikací', kofiDesc:'Web zůstává zdarma. Sbírám na vývoj aplikace pro Android a iOS.', kofiBtn:'Podpořit',
     tank50:'odhad pro 50 l',
     personLabel:'Osoba', litres:'litrů', distance:'Vzdálenost', cons:'Spotřeba',
@@ -1320,7 +1326,7 @@ var T = {
     cheapest:'найдешевше', priciest:'найдорожче',
     roadLabel:'Звичайна дорога', mwLabel:'Автомагістраль ~',
     vsLastWeek:'порівняно з минулим тижнем',
-    ctaTitle:'Їдеш у подорож з друзями?', ctaDesc:'Розрахуй вартість пального і легко поділи її між попутниками.', ctaBtn:'Розрахувати',
+    ctaTitle:'Скільки коштуватиме поїздка?', ctaDesc:'Розрахуй вартість пального і за бажанням поділи її між попутниками.', ctaBtn:'Розрахувати',
     kofiTitle:'Допоможи мені зробити застосунок', kofiDesc:'Сайт залишається безкоштовним. Я збираю кошти на розробку застосунку для Android та iOS.', kofiBtn:'Підтримати',
     tank50:'оцінка для 50 л',
     personLabel:'Особа', litres:'літрів', distance:'Відстань', cons:'Витрата',
@@ -1552,6 +1558,7 @@ function applyLang() {
   document.getElementById('footer-about').textContent = t.footerAbout;
   document.getElementById('footer-contact-label').textContent = t.footerContact;
   document.getElementById('priceSearch').placeholder = t.searchPh;
+  var ls=document.getElementById('lbl-search'); if(ls) ls.textContent = String(t.searchPh).replace(/\.+$|…$/,'');
   document.getElementById('tollSearch').placeholder = t.searchPh;
   document.getElementById('lbl-tolls').textContent = t.tollTitle;
   document.getElementById('toll-subtitle').textContent = t.tollSub;
@@ -1848,6 +1855,7 @@ function applyCX(){
   set('no-tolls-txt',c.noTolls); set('no-tolls-link',c.tollsLink);
   var eg={sl:'npr.',en:'e.g.',hr:'npr.',de:'z. B.',es:'p. ej.',it:'es.',cs:'např.',uk:'напр.'}[lang]||'e.g.';
   var ph=function(id,v){var el=document.getElementById(id);if(el)el.placeholder=eg+' '+v;};
+  ph('priceSearch',(T[lang].countries&&T[lang].countries['Croatia'])||'Croatia');
   ph('km','350'); ph('consumption',lang==='en'?'6.5':'6,5'); ph('vName','VW Golf');
   var ps=document.getElementById('passengers'); if(ps&&ps.options[0]) ps.options[0].text=c.p1;
   ['km','consumption'].forEach(function(id){fieldErr(id,'');});
