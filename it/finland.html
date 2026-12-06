@@ -130,7 +130,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <body>
 
 <header>
-  <a href="/index.html?lang=it" class="logo lang-link" aria-label="TankSmart">
+  <a href="/it/" class="logo lang-link" aria-label="TankSmart">
     <img src="/assets/logo/header-square-38.svg" width="38" height="38" alt="" style="flex-shrink:0">
     <span class="logo-text">Tank<span class="accent">Smart</span></span>
   </a>
@@ -172,7 +172,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <h2>Dotazioni invernali</h2><p><strong>Con condizioni invernali.</strong> L'equipaggiamento invernale è obbligatorio dal 1° nov al 31 mar quando sulla strada ci sono neve, ghiaccio o fanghiglia. Contano le gomme chiodate o con il simbolo alpino. Da dicembre 2024 la sola M+S non basta. Vale anche per le auto straniere.</p>
 <h2>Dotazioni obbligatorie in auto</h2><div class="eq"><div class="eq-rec"><span>★</span> Giubbotto catarifrangente<small>consigliato</small></div><div class="eq-req"><span>✔</span> Triangolo<small>obbligatorio</small></div><div class="eq-no"><span>–</span> Kit di pronto soccorso<small>non obbligatorio</small></div><div class="eq-no"><span>–</span> Estintore<small>non obbligatorio</small></div><div class="eq-rec"><span>★</span> Lampadine di ricambio<small>consigliato</small></div><div class="eq-req"><span>✔</span> Luci di giorno<small>obbligatorie tutto l'anno</small></div></div>
 <a class="ev-line" href="/it/ev-charging.html">⚡ Guidi un'auto elettrica? <b>Mappa delle colonnine e come pagare →</b></a>
-<div class="ct-btns"><a class="b1" href="/index.html?lang=it">Calcola il costo del viaggio</a><a class="b2" href="/it/countries.html">Prezzi in tutti i 42 paesi</a></div>
+<div class="ct-btns"><a class="b1" href="/it/">Calcola il costo del viaggio</a><a class="b2" href="/it/countries.html">Prezzi in tutti i 42 paesi</a></div>
 <p style="font-size:0.85rem">Altro: <a href="/it/vignettes-tolls.html">Vignette e pedaggi in Europa</a> · <a href="/it/winter-tyres.html">Pneumatici invernali in Europa</a> · <a href="/it/car-equipment.html">Dotazioni obbligatorie in auto</a></p>
 </div>
 </div>
@@ -201,7 +201,7 @@ function setLang(l) {
   document.getElementById('section-'+l).classList.add('active');
   const backTexts = {en:'← Back to travel guides', sl:'← Nazaj na vodnike za pot', hr:'← Natrag na vodiče za put', de:'← Zurück zu den Reiseratgebern', es:'← Volver a las guías de viaje', it:'← Torna alle guide di viaggio', cs:'← Zpět na cestovní průvodce', uk:'← Назад до дорожніх порад'};
   document.documentElement.lang = l;
-  document.querySelectorAll('.lang-link').forEach(a => { a.href = '/index.html?lang=' + l; });
+  document.querySelectorAll('.lang-link').forEach(a => { a.href = (l === 'en' ? '/' : '/' + l + '/'); });
   var _pl = {en:'Privacy', sl:'Zasebnost', hr:'Privatnost', de:'Datenschutz', es:'Privacidad', it:'Privacy', cs:'Ochrana soukromí', uk:'Конфіденційність'};
   document.getElementById('privacy-link').textContent = _pl[l] || _pl.en;
   document.getElementById('privacy-link').href = '/' + l + '/privacy.html';

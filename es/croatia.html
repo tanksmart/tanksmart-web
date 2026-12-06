@@ -130,7 +130,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <body>
 
 <header>
-  <a href="/index.html?lang=es" class="logo lang-link" aria-label="TankSmart">
+  <a href="/es/" class="logo lang-link" aria-label="TankSmart">
     <img src="/assets/logo/header-square-38.svg" width="38" height="38" alt="" style="flex-shrink:0">
     <span class="logo-text">Tank<span class="accent">Smart</span></span>
   </a>
@@ -173,7 +173,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <h2>Equipo de invierno</h2><p><strong>Solo en algunas carreteras.</strong> Del 15 nov al 15 abr el equipamiento de invierno es obligatorio en los tramos invernales designados, haga el tiempo que haga. Incluyen tramos de las autopistas A1 a A6 y las carreteras principales de Gorski kotar y Lika. En las demás carreteras es obligatorio cuando hay nieve o hielo. Los neumáticos de verano solo cuentan con al menos 4 mm de dibujo y cadenas para las ruedas motrices en el coche.</p>
 <h2>Equipo obligatorio en el coche</h2><div class="eq"><div class="eq-req"><span>✔</span> Chaleco reflectante<small>obligatorio</small></div><div class="eq-req"><span>✔</span> Triángulo de emergencia<small>obligatorio</small></div><div class="eq-req"><span>✔</span> Botiquín<small>obligatorio</small></div><div class="eq-no"><span>–</span> Extintor<small>no obligatorio</small></div><div class="eq-req"><span>✔</span> Bombillas de repuesto<small>obligatorio (salvo luces de xenón o LED)</small></div><div class="eq-req"><span>✔</span> Luces de día<small>obligatorio del 1 nov al 31 mar</small></div></div>
 <a class="ev-line" href="/es/ev-charging.html">⚡ ¿Conduces un eléctrico? <b>Mapa de puntos de carga y cómo pagar →</b></a>
-<div class="ct-btns"><a class="b1" href="/index.html?lang=es">Calcular el coste del viaje</a><a class="b2" href="/es/countries.html">Precios en los 42 países</a></div>
+<div class="ct-btns"><a class="b1" href="/es/">Calcular el coste del viaje</a><a class="b2" href="/es/countries.html">Precios en los 42 países</a></div>
 <p style="font-size:0.85rem">Más: <a href="/es/vignettes-tolls.html">Viñetas y peajes en Europa</a> · <a href="/es/winter-tyres.html">Neumáticos de invierno en Europa</a> · <a href="/es/car-equipment.html">Equipo obligatorio en el coche</a></p>
 </div>
 </div>
@@ -202,7 +202,7 @@ function setLang(l) {
   document.getElementById('section-'+l).classList.add('active');
   const backTexts = {en:'← Back to travel guides', sl:'← Nazaj na vodnike za pot', hr:'← Natrag na vodiče za put', de:'← Zurück zu den Reiseratgebern', es:'← Volver a las guías de viaje', it:'← Torna alle guide di viaggio', cs:'← Zpět na cestovní průvodce', uk:'← Назад до дорожніх порад'};
   document.documentElement.lang = l;
-  document.querySelectorAll('.lang-link').forEach(a => { a.href = '/index.html?lang=' + l; });
+  document.querySelectorAll('.lang-link').forEach(a => { a.href = (l === 'en' ? '/' : '/' + l + '/'); });
   var _pl = {en:'Privacy', sl:'Zasebnost', hr:'Privatnost', de:'Datenschutz', es:'Privacidad', it:'Privacy', cs:'Ochrana soukromí', uk:'Конфіденційність'};
   document.getElementById('privacy-link').textContent = _pl[l] || _pl.en;
   document.getElementById('privacy-link').href = '/' + l + '/privacy.html';

@@ -197,19 +197,18 @@
 /winter-tyres /uk/winter-tyres.html 301! Language=uk
 /winter-tyres.html /en/winter-tyres.html 301!
 /winter-tyres /en/winter-tyres.html 301!
-/en /index.html?lang=en 302
-/en/ /index.html?lang=en 302
-/sl /index.html?lang=sl 302
-/sl/ /index.html?lang=sl 302
-/hr /index.html?lang=hr 302
-/hr/ /index.html?lang=hr 302
-/de /index.html?lang=de 302
-/de/ /index.html?lang=de 302
-/es /index.html?lang=es 302
-/es/ /index.html?lang=es 302
-/it /index.html?lang=it 302
-/it/ /index.html?lang=it 302
-/cs /index.html?lang=cs 302
-/cs/ /index.html?lang=cs 302
-/uk /index.html?lang=uk 302
-/uk/ /index.html?lang=uk 302
+/en / 301!
+/ lang=sl /sl/ 301!
+/index.html lang=sl /sl/ 301!
+/ lang=hr /hr/ 301!
+/index.html lang=hr /hr/ 301!
+/ lang=de /de/ 301!
+/index.html lang=de /de/ 301!
+/ lang=es /es/ 301!
+/index.html lang=es /es/ 301!
+/ lang=it /it/ 301!
+/index.html lang=it /it/ 301!
+/ lang=cs /cs/ 301!
+/index.html lang=cs /cs/ 301!
+/ lang=uk /uk/ 301!
+/index.html lang=uk /uk/ 301!

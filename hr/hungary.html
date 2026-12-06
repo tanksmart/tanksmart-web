@@ -130,7 +130,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <body>
 
 <header>
-  <a href="/index.html?lang=hr" class="logo lang-link" aria-label="TankSmart">
+  <a href="/hr/" class="logo lang-link" aria-label="TankSmart">
     <img src="/assets/logo/header-square-38.svg" width="38" height="38" alt="" style="flex-shrink:0">
     <span class="logo-text">Tank<span class="accent">Smart</span></span>
   </a>
@@ -173,7 +173,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <h2>Zimska oprema</h2><p><strong>Nema opće obveze.</strong> Opće obveze zimskih guma nema. Znakovi mogu u kratkom roku propisati zimske gume ili lance za snijeg. Kod jakog snijega lanci se mogu provjeravati i na granici.</p>
 <h2>Obvezna oprema u autu</h2><div class="eq"><div class="eq-req"><span>✔</span> Reflektirajući prsluk<small>obavezno nositi kad izađeš</small></div><div class="eq-req"><span>✔</span> Sigurnosni trokut<small>obavezno</small></div><div class="eq-req"><span>✔</span> Prva pomoć<small>obavezno</small></div><div class="eq-rec"><span>★</span> Vatrogasni aparat<small>preporučeno</small></div><div class="eq-no"><span>–</span> Rezervne žarulje<small>nije obavezno</small></div><div class="eq-req"><span>✔</span> Svjetla danju<small>obavezno izvan naselja</small></div></div>
 <a class="ev-line" href="/hr/ev-charging.html">⚡ Voziš električni auto? <b>Karta punionica i kako platiti →</b></a>
-<div class="ct-btns"><a class="b1" href="/index.html?lang=hr">Izračunaj trošak puta</a><a class="b2" href="/hr/countries.html">Cijene u sve 42 države</a></div>
+<div class="ct-btns"><a class="b1" href="/hr/">Izračunaj trošak puta</a><a class="b2" href="/hr/countries.html">Cijene u sve 42 države</a></div>
 <p style="font-size:0.85rem">Više: <a href="/hr/vignettes-tolls.html">Vinjete i cestarine u Europi</a> · <a href="/hr/winter-tyres.html">Zimske gume u Europi</a> · <a href="/hr/car-equipment.html">Obvezna oprema u autu</a></p>
 </div>
 </div>
@@ -204,7 +204,7 @@ function setLang(l) {
   document.getElementById('section-'+l).classList.add('active');
   const backTexts = {en:'← Back to travel guides', sl:'← Nazaj na vodnike za pot', hr:'← Natrag na vodiče za put', de:'← Zurück zu den Reiseratgebern', es:'← Volver a las guías de viaje', it:'← Torna alle guide di viaggio', cs:'← Zpět na cestovní průvodce', uk:'← Назад до дорожніх порад'};
   document.documentElement.lang = l;
-  document.querySelectorAll('.lang-link').forEach(a => { a.href = '/index.html?lang=' + l; });
+  document.querySelectorAll('.lang-link').forEach(a => { a.href = (l === 'en' ? '/' : '/' + l + '/'); });
   var _pl = {en:'Privacy', sl:'Zasebnost', hr:'Privatnost', de:'Datenschutz', es:'Privacidad', it:'Privacy', cs:'Ochrana soukromí', uk:'Конфіденційність'};
   document.getElementById('privacy-link').textContent = _pl[l] || _pl.en;
   document.getElementById('privacy-link').href = '/' + l + '/privacy.html';

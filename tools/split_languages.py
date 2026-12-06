@@ -122,7 +122,8 @@ def build(src, l, s, secs):
 
     # paths: pages live one folder down now
     p = p.replace('src="assets/', 'src="/assets/').replace('href="assets/', 'href="/assets/')
-    p = p.replace('href="index.html"', 'href="/index.html?lang=%s"' % l)
+    p = p.replace('href="index.html"', 'href="%s"' % home(l))
+    p = p.replace("'index.html?lang=' + l", "(l === 'en' ? '/' : '/' + l + '/')")
     p = p.replace("'index.html?lang='", "'/index.html?lang='")
     # links between subpages go straight to the clean language address, not page.html?lang=xx
     p = re.sub(r'"(?!index)([a-z-]+\.html)\?lang=([a-z]{2})"', r'"/\2/\1"', p)
@@ -131,6 +132,43 @@ def build(src, l, s, secs):
     p = p.replace('onchange="setLang(this.value)"', "onchange=\"location.href='/'+this.value+'/%s'\"" % src)
     p = p.replace(INIT, "setLang('%s');" % l)
     p = p.replace('<option value="%s">' % l, '<option value="%s" selected>' % l, 1)
+    return p
+
+
+def home(l):
+    return '/' if l == 'en' else '/%s/' % l
+
+
+IDESC = {
+    'sl': 'Primerjaj cene goriva v 42 evropskih državah, izračunaj strošek poti, razdeli ga s sopotniki in preveri cestnine. Posodobljeno vsak teden iz uradnih virov.',
+    'hr': 'Usporedi cijene goriva u 42 europske zemlje, izračunaj trošak puta, podijeli ga sa suputnicima i provjeri cestarine. Ažurira se svaki tjedan iz službenih izvora.',
+    'de': 'Vergleiche Spritpreise in 42 europäischen Ländern, berechne deine Fahrtkosten, teile sie mit Mitfahrenden und prüfe Maut und Vignetten. Wöchentlich aus offiziellen Quellen.',
+    'es': 'Compara precios de combustible en 42 países europeos, calcula el coste del viaje, repártelo con tus acompañantes y consulta los peajes. Actualizado cada semana con fuentes oficiales.',
+    'it': 'Confronta i prezzi del carburante in 42 paesi europei, calcola il costo del viaggio, dividilo con chi viaggia con te e controlla i pedaggi. Aggiornato ogni settimana da fonti ufficiali.',
+    'cs': 'Porovnej ceny paliva ve 42 evropských zemích, spočítej náklady na cestu, rozděl je se spolucestujícími a zjisti mýtné. Aktualizováno každý týden z oficiálních zdrojů.',
+    'uk': 'Порівнюй ціни на пальне у 42 країнах Європи, розраховуй вартість поїздки, діли її з попутниками та перевіряй платні дороги. Оновлюється щотижня з офіційних джерел.',
+}
+
+
+def build_index(s, l):
+    """/<lang>/index.html: the home page with that language fixed (English stays at /)."""
+    m = re.search(r"var TITLES = \{(.*?)\};", s, re.S)
+    tm = re.search(r"\b%s:'((?:[^'\\]|\\.)*)'" % l, m.group(1)) if m else None
+    title = tm.group(1) if tm else None
+    url = SITE + home(l)
+    p = s.replace('<html lang="en">', '<html lang="%s">' % l, 1)
+    if title:
+        p = re.sub(r'<title>.*?</title>', '<title>%s</title>' % html.escape(title, quote=False), p, count=1, flags=re.S)
+        p = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % html.escape(title), p, count=1)
+    d = IDESC.get(l)
+    if d:
+        p = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % html.escape(d), p, count=1)
+        p = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % html.escape(d), p, count=1)
+    p = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % url, p, count=1)
+    p = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s">' % url, p, count=1)
+    p = p.replace('<a href="/" class="logo"', '<a href="%s" class="logo"' % home(l), 1)
+    p = p.replace('<option value="%s">' % l, '<option value="%s" selected>' % l, 1)
+    p = p.replace('</head>', '<script>window.TS_PAGE_LANG=%r;</script>\n</head>' % l, 1)
     return p
 
 
@@ -146,15 +184,18 @@ def redirects(pages):
                     lines.append('%s /%s/%s 301! Language=%s' % (path, l, src, BROWSER[l]))
         for path in ('/' + src, '/' + stem):
             lines.append('%s /%s/%s 301!' % (path, DEFAULT, src))
+    # home page: English is the root, every other language has /<lang>/
+    lines.append('/en / 301!')
     for l in LANGS:
-        lines.append('/%s /index.html?lang=%s 302' % (l, l))
-        lines.append('/%s/ /index.html?lang=%s 302' % (l, l))
+        if l != 'en':
+            lines.append('/ lang=%s /%s/ 301!' % (l, l))
+            lines.append('/index.html lang=%s /%s/ 301!' % (l, l))
     return '\n'.join(lines) + '\n'
 
 
 def sitemap(pages):
     today = date.today().isoformat()
-    urls = ['  <url>\n    <loc>%s/</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>weekly</changefreq>\n  </url>' % (SITE, today)]
+    urls = ['  <url>\n    <loc>%s%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>weekly</changefreq>\n  </url>' % (SITE, home(l), today) for l in LANGS]
     for src in pages:
         for l in LANGS:
             extra = '\n    <lastmod>%s</lastmod>\n    <changefreq>weekly</changefreq>' % today if src == 'blog.html' else ''
@@ -184,6 +225,12 @@ def main():
         for l in LANGS:
             write('%s/%s' % (l, src), build(src, l, s, secs))
             n += 1
+    idx = read('index.html')
+    if 'var TITLES = {' in idx:
+        for l in LANGS:
+            if l != 'en':
+                write('%s/index.html' % l, build_index(idx, l))
+                n += 1
     write('_redirects', redirects(pages))
     sm = sitemap(pages)
     write('sitemap.xml', sm)

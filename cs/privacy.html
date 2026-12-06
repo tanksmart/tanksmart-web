@@ -101,7 +101,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <body>
 
 <header>
-  <a href="/index.html?lang=cs" class="logo lang-link" aria-label="TankSmart">
+  <a href="/cs/" class="logo lang-link" aria-label="TankSmart">
     <img src="/assets/logo/header-square-38.svg" width="38" height="38" alt="" style="flex-shrink:0">
     <span class="logo-text">Tank<span class="accent">Smart</span></span>
   </a>
@@ -121,7 +121,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <div class="road-line"></div>
 
 <main>
-  <a href="/index.html?lang=cs" class="back-link lang-link" id="back-link">← Back to TankSmart</a>
+  <a href="/cs/" class="back-link lang-link" id="back-link">← Back to TankSmart</a>
 
     <div class="lang-section active" id="section-cs">
     <h1 class="article-title">Ochrana soukromí</h1>
@@ -185,7 +185,7 @@ function setLang(l) {
   document.getElementById('back-link').textContent = backTexts[l];
   document.title = pageTitles[l] || pageTitles.en;
   document.documentElement.lang = l;
-  document.querySelectorAll('.lang-link').forEach(a => { a.href = '/index.html?lang=' + l; });
+  document.querySelectorAll('.lang-link').forEach(a => { a.href = (l === 'en' ? '/' : '/' + l + '/'); });
 }
 document.addEventListener('DOMContentLoaded', function() {
   var urlLang = null;

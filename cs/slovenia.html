@@ -130,7 +130,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <body>
 
 <header>
-  <a href="/index.html?lang=cs" class="logo lang-link" aria-label="TankSmart">
+  <a href="/cs/" class="logo lang-link" aria-label="TankSmart">
     <img src="/assets/logo/header-square-38.svg" width="38" height="38" alt="" style="flex-shrink:0">
     <span class="logo-text">Tank<span class="accent">Smart</span></span>
   </a>
@@ -173,7 +173,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <h2>Zimní výbava</h2><p><strong>Pevná data.</strong> Zimní výbava je povinná od 15. 11. do 15. 3. a mimo toto období vždy, když jsou zimní podmínky. Místo zimních pneumatik jsou povolené i letní, pokud máš v autě sněhové řetězy.</p>
 <h2>Povinná výbava v autě</h2><div class="eq"><div class="eq-req"><span>✔</span> Reflexní vesta<small>povinné</small></div><div class="eq-req"><span>✔</span> Výstražný trojúhelník<small>povinné</small></div><div class=""><span>•</span> Lékárnička<small>jen pro tamní auta</small></div><div class="eq-no"><span>–</span> Hasicí přístroj<small>není povinné</small></div><div class=""><span>•</span> Náhradní žárovky<small>jen pro tamní auta</small></div><div class="eq-req"><span>✔</span> Světla ve dne<small>povinná celý rok</small></div></div>
 <a class="ev-line" href="/cs/ev-charging.html">⚡ Jezdíš elektromobilem? <b>Mapa nabíječek a jak platit →</b></a>
-<div class="ct-btns"><a class="b1" href="/index.html?lang=cs">Spočítat náklady na cestu</a><a class="b2" href="/cs/countries.html">Ceny ve všech 42 zemích</a></div>
+<div class="ct-btns"><a class="b1" href="/cs/">Spočítat náklady na cestu</a><a class="b2" href="/cs/countries.html">Ceny ve všech 42 zemích</a></div>
 <p style="font-size:0.85rem">Více: <a href="/cs/vignettes-tolls.html">Dálniční známky a mýto v Evropě</a> · <a href="/cs/winter-tyres.html">Zimní pneumatiky v Evropě</a> · <a href="/cs/car-equipment.html">Povinná výbava v autě</a></p>
 </div>
 </div>
@@ -201,7 +201,7 @@ function setLang(l) {
   document.getElementById('section-'+l).classList.add('active');
   const backTexts = {en:'← Back to travel guides', sl:'← Nazaj na vodnike za pot', hr:'← Natrag na vodiče za put', de:'← Zurück zu den Reiseratgebern', es:'← Volver a las guías de viaje', it:'← Torna alle guide di viaggio', cs:'← Zpět na cestovní průvodce', uk:'← Назад до дорожніх порад'};
   document.documentElement.lang = l;
-  document.querySelectorAll('.lang-link').forEach(a => { a.href = '/index.html?lang=' + l; });
+  document.querySelectorAll('.lang-link').forEach(a => { a.href = (l === 'en' ? '/' : '/' + l + '/'); });
   var _pl = {en:'Privacy', sl:'Zasebnost', hr:'Privatnost', de:'Datenschutz', es:'Privacidad', it:'Privacy', cs:'Ochrana soukromí', uk:'Конфіденційність'};
   document.getElementById('privacy-link').textContent = _pl[l] || _pl.en;
   document.getElementById('privacy-link').href = '/' + l + '/privacy.html';

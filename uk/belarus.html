@@ -130,7 +130,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <body>
 
 <header>
-  <a href="/index.html?lang=uk" class="logo lang-link" aria-label="TankSmart">
+  <a href="/uk/" class="logo lang-link" aria-label="TankSmart">
     <img src="/assets/logo/header-square-38.svg" width="38" height="38" alt="" style="flex-shrink:0">
     <span class="logo-text">Tank<span class="accent">Smart</span></span>
   </a>
@@ -170,7 +170,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <h2>Зимове спорядження</h2><p><strong>Фіксовані дати.</strong> Зимове спорядження обов'язкове з 01.12 до 01.03, незалежно від погоди.</p>
 <h2>Обовʼязкове обладнання в авто</h2><div class="eq"><div class="eq-rec"><span>★</span> Світловідбивний жилет<small>рекомендовано</small></div><div class="eq-req"><span>✔</span> Знак аварійної зупинки<small>обов'язково</small></div><div class="eq-rec"><span>★</span> Аптечка<small>рекомендовано</small></div><div class="eq-rec"><span>★</span> Вогнегасник<small>рекомендовано</small></div><div class="eq-rec"><span>★</span> Запасні лампи<small>рекомендовано</small></div></div>
 <a class="ev-line" href="/uk/ev-charging.html">⚡ Їздиш на електромобілі? <b>Карта зарядних станцій і як платити →</b></a>
-<div class="ct-btns"><a class="b1" href="/index.html?lang=uk">Розрахувати вартість поїздки</a><a class="b2" href="/uk/countries.html">Ціни в усіх 42 країнах</a></div>
+<div class="ct-btns"><a class="b1" href="/uk/">Розрахувати вартість поїздки</a><a class="b2" href="/uk/countries.html">Ціни в усіх 42 країнах</a></div>
 <p style="font-size:0.85rem">Більше: <a href="/uk/vignettes-tolls.html">Віньєтки і платні дороги в Європі</a> · <a href="/uk/winter-tyres.html">Зимові шини в Європі</a> · <a href="/uk/car-equipment.html">Обовʼязкове обладнання в авто</a></p>
 </div>
 </div>
@@ -199,7 +199,7 @@ function setLang(l) {
   document.getElementById('section-'+l).classList.add('active');
   const backTexts = {en:'← Back to travel guides', sl:'← Nazaj na vodnike za pot', hr:'← Natrag na vodiče za put', de:'← Zurück zu den Reiseratgebern', es:'← Volver a las guías de viaje', it:'← Torna alle guide di viaggio', cs:'← Zpět na cestovní průvodce', uk:'← Назад до дорожніх порад'};
   document.documentElement.lang = l;
-  document.querySelectorAll('.lang-link').forEach(a => { a.href = '/index.html?lang=' + l; });
+  document.querySelectorAll('.lang-link').forEach(a => { a.href = (l === 'en' ? '/' : '/' + l + '/'); });
   var _pl = {en:'Privacy', sl:'Zasebnost', hr:'Privatnost', de:'Datenschutz', es:'Privacidad', it:'Privacy', cs:'Ochrana soukromí', uk:'Конфіденційність'};
   document.getElementById('privacy-link').textContent = _pl[l] || _pl.en;
   document.getElementById('privacy-link').href = '/' + l + '/privacy.html';

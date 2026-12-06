@@ -98,7 +98,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <body>
 
 <header>
-  <a href="/index.html?lang=uk" class="logo lang-link" aria-label="TankSmart">
+  <a href="/uk/" class="logo lang-link" aria-label="TankSmart">
     <img src="/assets/logo/header-square-38.svg" width="38" height="38" alt="" style="flex-shrink:0">
     <span class="logo-text">Tank<span class="accent">Smart</span></span>
   </a>
@@ -118,7 +118,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <div class="road-line"></div>
 
 <main>
-  <a href="/index.html?lang=uk" class="back-link lang-link" id="back-link">← Back to TankSmart</a>
+  <a href="/uk/" class="back-link lang-link" id="back-link">← Back to TankSmart</a>
 
   <div class="kofi-cta">
     <span class="kofi-cta-icon">☕</span>
@@ -144,7 +144,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
     </div>
     <div class="cta-box">
       <p>Спробуй, це займе близько 30 секунд.</p>
-      <a href="/index.html?lang=uk" class="cta-btn lang-link">Відкрити TankSmart →</a>
+      <a href="/uk/" class="cta-btn lang-link">Відкрити TankSmart →</a>
     </div>
   </div>
 
@@ -200,7 +200,7 @@ function setLang(l) {
   var _gl = {en:'Travel guides', sl:'Vodniki za pot', hr:'Vodiči za put', de:'Reiseratgeber', es:'Guías de viaje', it:'Guide di viaggio', cs:'Cestovní průvodci', uk:'Дорожні поради'};
   document.getElementById('guides-link').textContent = _gl[l] || _gl.en;
   document.getElementById('guides-link').href = '/' + l + '/guides.html';
-  document.querySelectorAll('.lang-link').forEach(a => { a.href = '/index.html?lang=' + l; });
+  document.querySelectorAll('.lang-link').forEach(a => { a.href = (l === 'en' ? '/' : '/' + l + '/'); });
 }
 document.addEventListener('DOMContentLoaded', function() {
   var urlLang = null;

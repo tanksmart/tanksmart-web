@@ -403,14 +403,14 @@ class Site:
             ic = {'req': ('✔', 'eq-req'), 'rec': ('★', 'eq-rec'), 'no': ('–', 'eq-no')}
             out.append('<h2>%s</h2><div class="eq">' % t['h_equip'] + ''.join('<div class="%s"><span>%s</span> %s<small>%s</small></div>' % (ic.get(s, ('•', ''))[1], ic.get(s, ('•', ''))[0], a, b) for s, a, b in items) + '</div>')
         out.append('<a class="ev-line" href="/%s/ev-charging.html">%s</a>' % (l, self.T[l]['evLine']))
-        out.append('<div class="ct-btns"><a class="b1" href="/index.html?lang=%s">%s</a><a class="b2" href="/%s/countries.html">%s</a></div>' % (l, t['calc'], l, t['all']))
+        out.append('<div class="ct-btns"><a class="b1" href="%s">%s</a><a class="b2" href="/%s/countries.html">%s</a></div>' % ('/' if l == 'en' else '/%s/' % l, t['calc'], l, t['all']))
         out.append('<p style="font-size:0.85rem">%s <a href="/%s/vignettes-tolls.html">%s</a> · <a href="/%s/winter-tyres.html">%s</a> · <a href="/%s/car-equipment.html">%s</a></p>' % (t['more'], l, t['g_toll'], l, t['g_winter'], l, t['g_equip']))
         return '\n'.join(out)
 
     def shell(self, l, fname, title, desc, h1, meta, body):
         s = open(os.path.join(ROOT, l, 'ev-charging.html'), encoding='utf-8').read()
         a = s.index('<div class="lang-section active"'); b = s.index('  <p class="subnav"')
-        back = '/%s/countries.html' % l if fname != 'countries.html' else '/index.html?lang=%s' % l
+        back = '/%s/countries.html' % l if fname != 'countries.html' else ('/' if l == 'en' else '/%s/' % l)
         backtxt = '← ' + (L[l]['hub_link'] if fname != 'countries.html' else 'TankSmart')
         s = re.sub(r'<a href="[^"]*" class="back-link" id="back-link">[^<]*</a>', '<a href="%s" class="back-link" id="back-link">%s</a>' % (back, esc(backtxt)), s, count=1)
         s = s.replace("  document.getElementById('back-link').textContent = backTexts[l];\n", '').replace("  document.getElementById('back-link').href = '/' + l + '/guides.html';\n", '').replace("  document.title = pageTitles[l] || pageTitles.en;\n", '')

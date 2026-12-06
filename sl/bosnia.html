@@ -130,7 +130,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <body>
 
 <header>
-  <a href="/index.html?lang=sl" class="logo lang-link" aria-label="TankSmart">
+  <a href="/sl/" class="logo lang-link" aria-label="TankSmart">
     <img src="/assets/logo/header-square-38.svg" width="38" height="38" alt="" style="flex-shrink:0">
     <span class="logo-text">Tank<span class="accent">Smart</span></span>
   </a>
@@ -173,7 +173,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <h2>Zimska oprema</h2><p><strong>Fiksni datumi.</strong> Zimska oprema je obvezna od 1. 11. do 1. 4., ne glede na vreme. Sprejete so zimske pnevmatike na vseh kolesih, zimske pnevmatike na pogonskih kolesih in snežne verige ali letne pnevmatike z vsaj 4 mm profila in snežne verige.</p>
 <h2>Obvezna oprema v avtu</h2><div class="eq"><div class="eq-req"><span>✔</span> Odsevni jopič<small>obvezno</small></div><div class="eq-req"><span>✔</span> Varnostni trikotnik<small>obvezno</small></div><div class="eq-req"><span>✔</span> Prva pomoč<small>obvezno</small></div><div class="eq-rec"><span>★</span> Gasilni aparat<small>priporočljivo</small></div><div class="eq-req"><span>✔</span> Rezervne žarnice<small>obvezno (razen za ksenonske in LED luči)</small></div><div class="eq-req"><span>✔</span> Luči podnevi<small>obvezno vse leto</small></div></div>
 <a class="ev-line" href="/sl/ev-charging.html">⚡ Voziš električni avto? <b>Zemljevid polnilnic in kako plačati →</b></a>
-<div class="ct-btns"><a class="b1" href="/index.html?lang=sl">Izračunaj strošek poti</a><a class="b2" href="/sl/countries.html">Cene v vseh 42 državah</a></div>
+<div class="ct-btns"><a class="b1" href="/sl/">Izračunaj strošek poti</a><a class="b2" href="/sl/countries.html">Cene v vseh 42 državah</a></div>
 <p style="font-size:0.85rem">Več: <a href="/sl/vignettes-tolls.html">Vinjete in cestnine po Evropi</a> · <a href="/sl/winter-tyres.html">Zimske gume po Evropi</a> · <a href="/sl/car-equipment.html">Obvezna oprema v avtu</a></p>
 </div>
 </div>
@@ -201,7 +201,7 @@ function setLang(l) {
   document.getElementById('section-'+l).classList.add('active');
   const backTexts = {en:'← Back to travel guides', sl:'← Nazaj na vodnike za pot', hr:'← Natrag na vodiče za put', de:'← Zurück zu den Reiseratgebern', es:'← Volver a las guías de viaje', it:'← Torna alle guide di viaggio', cs:'← Zpět na cestovní průvodce', uk:'← Назад до дорожніх порад'};
   document.documentElement.lang = l;
-  document.querySelectorAll('.lang-link').forEach(a => { a.href = '/index.html?lang=' + l; });
+  document.querySelectorAll('.lang-link').forEach(a => { a.href = (l === 'en' ? '/' : '/' + l + '/'); });
   var _pl = {en:'Privacy', sl:'Zasebnost', hr:'Privatnost', de:'Datenschutz', es:'Privacidad', it:'Privacy', cs:'Ochrana soukromí', uk:'Конфіденційність'};
   document.getElementById('privacy-link').textContent = _pl[l] || _pl.en;
   document.getElementById('privacy-link').href = '/' + l + '/privacy.html';

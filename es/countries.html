@@ -130,7 +130,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <body>
 
 <header>
-  <a href="/index.html?lang=es" class="logo lang-link" aria-label="TankSmart">
+  <a href="/es/" class="logo lang-link" aria-label="TankSmart">
     <img src="/assets/logo/header-square-38.svg" width="38" height="38" alt="" style="flex-shrink:0">
     <span class="logo-text">Tank<span class="accent">Smart</span></span>
   </a>
@@ -150,9 +150,9 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <div class="road-line"></div>
 
 <main>
-  <a href="/index.html?lang=es" class="back-link" id="back-link">← TankSmart</a>
+  <a href="/es/" class="back-link" id="back-link">← TankSmart</a>
 
-    <div<div class="lang-section active" id="section-es">
+    <div class="lang-se<div class="lang-section active" id="section-es">
 <h1 class="article-title">Precios del combustible por país</h1>
 <div class="article-meta">Precios actualizados: 2 dic 2026</div>
 <div class="article-body">
@@ -167,7 +167,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <div class="hub-reg"><h2>Europa del Este (fuera de la UE)</h2><div class="hub-list"><div class="hub-head"><span></span><span>Gasolina 95</span></div><a href="/es/belarus.html"><span>🇧🇾 Bielorrusia</span><b>0,827 €</b></a><a href="/es/moldova.html"><span>🇲🇩 Moldavia</span><b>1,373 €</b></a><a href="/es/ukraine.html"><span>🇺🇦 Ucrania</span><b>1,629 €</b></a></div></div>
 </div>
 </div>
- class="subnav" style="text-align:center;margin-top:40px;font-size:0.8rem;color:var(--text3)"><a href="guides.html" id="guides-link" style="color:var(--text3);text-decoration:underline;text-underline-offset:2px">Travel guides</a><span style="display:inline-block;width:1px;height:0.85em;background:var(--border);margin:0 12px;vertical-align:middle"></span><a href="privacy.html" id="privacy-link" style="color:var(--text3);text-decoration:underline;text-underline-offset:2px">Privacy</a></p>
+ style="text-align:center;margin-top:40px;font-size:0.8rem;color:var(--text3)"><a href="guides.html" id="guides-link" style="color:var(--text3);text-decoration:underline;text-underline-offset:2px">Travel guides</a><span style="display:inline-block;width:1px;height:0.85em;background:var(--border);margin:0 12px;vertical-align:middle"></span><a href="privacy.html" id="privacy-link" style="color:var(--text3);text-decoration:underline;text-underline-offset:2px">Privacy</a></p>
 </main>
 
 <script>
@@ -190,7 +190,7 @@ function setLang(l) {
   document.getElementById('section-'+l).classList.add('active');
   const backTexts = {en:'← Back to travel guides', sl:'← Nazaj na vodnike za pot', hr:'← Natrag na vodiče za put', de:'← Zurück zu den Reiseratgebern', es:'← Volver a las guías de viaje', it:'← Torna alle guide di viaggio', cs:'← Zpět na cestovní průvodce', uk:'← Назад до дорожніх порад'};
   document.documentElement.lang = l;
-  document.querySelectorAll('.lang-link').forEach(a => { a.href = '/index.html?lang=' + l; });
+  document.querySelectorAll('.lang-link').forEach(a => { a.href = (l === 'en' ? '/' : '/' + l + '/'); });
   var _pl = {en:'Privacy', sl:'Zasebnost', hr:'Privatnost', de:'Datenschutz', es:'Privacidad', it:'Privacy', cs:'Ochrana soukromí', uk:'Конфіденційність'};
   document.getElementById('privacy-link').textContent = _pl[l] || _pl.en;
   document.getElementById('privacy-link').href = '/' + l + '/privacy.html';

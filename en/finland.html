@@ -130,7 +130,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <body>
 
 <header>
-  <a href="/index.html?lang=en" class="logo lang-link" aria-label="TankSmart">
+  <a href="/" class="logo lang-link" aria-label="TankSmart">
     <img src="/assets/logo/header-square-38.svg" width="38" height="38" alt="" style="flex-shrink:0">
     <span class="logo-text">Tank<span class="accent">Smart</span></span>
   </a>
@@ -172,7 +172,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <h2>Winter equipment</h2><p><strong>In winter conditions.</strong> Winter equipment is mandatory from 1 Nov to 31 Mar whenever there is snow, ice or slush on the road. Studded tyres or tyres with the Alpine symbol count. Since December 2024 M+S alone is not enough. This also applies to foreign cars.</p>
 <h2>Required car equipment</h2><div class="eq"><div class="eq-rec"><span>★</span> Hi-vis vest<small>recommended</small></div><div class="eq-req"><span>✔</span> Warning triangle<small>required</small></div><div class="eq-no"><span>–</span> First-aid kit<small>not required</small></div><div class="eq-no"><span>–</span> Fire extinguisher<small>not required</small></div><div class="eq-rec"><span>★</span> Spare bulbs<small>recommended</small></div><div class="eq-req"><span>✔</span> Lights by day<small>required all year</small></div></div>
 <a class="ev-line" href="/en/ev-charging.html">⚡ Driving an electric car? <b>Charging map and how to pay →</b></a>
-<div class="ct-btns"><a class="b1" href="/index.html?lang=en">Calculate trip cost</a><a class="b2" href="/en/countries.html">Prices in all 42 countries</a></div>
+<div class="ct-btns"><a class="b1" href="/">Calculate trip cost</a><a class="b2" href="/en/countries.html">Prices in all 42 countries</a></div>
 <p style="font-size:0.85rem">More: <a href="/en/vignettes-tolls.html">Vignettes and tolls in Europe</a> · <a href="/en/winter-tyres.html">Winter tyres in Europe</a> · <a href="/en/car-equipment.html">Required car equipment</a></p>
 </div>
 </div>
@@ -202,7 +202,7 @@ function setLang(l) {
   document.getElementById('section-'+l).classList.add('active');
   const backTexts = {en:'← Back to travel guides', sl:'← Nazaj na vodnike za pot', hr:'← Natrag na vodiče za put', de:'← Zurück zu den Reiseratgebern', es:'← Volver a las guías de viaje', it:'← Torna alle guide di viaggio', cs:'← Zpět na cestovní průvodce', uk:'← Назад до дорожніх порад'};
   document.documentElement.lang = l;
-  document.querySelectorAll('.lang-link').forEach(a => { a.href = '/index.html?lang=' + l; });
+  document.querySelectorAll('.lang-link').forEach(a => { a.href = (l === 'en' ? '/' : '/' + l + '/'); });
   var _pl = {en:'Privacy', sl:'Zasebnost', hr:'Privatnost', de:'Datenschutz', es:'Privacidad', it:'Privacy', cs:'Ochrana soukromí', uk:'Конфіденційність'};
   document.getElementById('privacy-link').textContent = _pl[l] || _pl.en;
   document.getElementById('privacy-link').href = '/' + l + '/privacy.html';

@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TankSmart: Fuel Price Calculator for Europe</title>
-<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="assets/logo/favicon-180.png">
+<link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/logo/favicon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#13161b">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,7 +18,7 @@
 <meta property="og:title" content="TankSmart: Fuel Price Calculator for Europe">
 <meta property="og:description" content="Compare fuel prices across 42 European countries, calculate your trip cost, split it with passengers, and check tolls. Updated weekly from official sources.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://tanksmart.eu">
+<meta property="og:url" content="https://tanksmart.eu/">
 <meta name="google-site-verification" content="acx_DVhwnb23Ej65PcwssD-63N3sdqYMKsiMqGZiBKE" />
 <meta name="google-site-verification" content="vXxjpm2MInLPAoBD0eWskdH50QsaMvK0BpokGEbnQEw" />
 <!-- Google tag (gtag.js) -->
@@ -29,7 +29,16 @@
   gtag('js', new Date());
   gtag('config', 'G-89GFL248FV');
 </script>
-<link rel="canonical" href="https://tanksmart.eu">
+<link rel="canonical" href="https://tanksmart.eu/">
+<link rel="alternate" hreflang="en" href="https://tanksmart.eu/">
+<link rel="alternate" hreflang="sl" href="https://tanksmart.eu/sl/">
+<link rel="alternate" hreflang="hr" href="https://tanksmart.eu/hr/">
+<link rel="alternate" hreflang="de" href="https://tanksmart.eu/de/">
+<link rel="alternate" hreflang="es" href="https://tanksmart.eu/es/">
+<link rel="alternate" hreflang="it" href="https://tanksmart.eu/it/">
+<link rel="alternate" hreflang="cs" href="https://tanksmart.eu/cs/">
+<link rel="alternate" hreflang="uk" href="https://tanksmart.eu/uk/">
+<link rel="alternate" hreflang="x-default" href="https://tanksmart.eu/">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3494450722238693" crossorigin="anonymous"></script>
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/big-shoulders-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -244,12 +253,12 @@ input.invalid{border-color:var(--red)!important}
 </head>
 <body>
 <header>
-  <a href="index.html" class="logo" aria-label="TankSmart">
-    <img src="assets/logo/header-square-38.svg" width="38" height="38" alt="" style="flex-shrink:0">
+  <a href="/" class="logo" aria-label="TankSmart">
+    <img src="/assets/logo/header-square-38.svg" width="38" height="38" alt="" style="flex-shrink:0">
     <span class="logo-text">Tank<span class="accent">Smart</span></span>
   </a>
   <div class="lang-select-wrap">
-    <select class="lang-select" id="lang-select" aria-label="Language" onchange="setLang(this.value)">
+    <select class="lang-select" id="lang-select" aria-label="Language" onchange="goLang(this.value)">
       <option value="en">English</option>
       <option value="sl">Slovenščina</option>
       <option value="hr">Hrvatski / Srpski / Bosanski</option>
@@ -278,7 +287,7 @@ input.invalid{border-color:var(--red)!important}
 
 <main>
 <div class="pwa-cta" id="pwa-cta">
-  <img class="pwa-cta-icon" src="assets/logo/icon-192.png" alt="">
+  <img class="pwa-cta-icon" src="/assets/logo/icon-192.png" alt="">
   <div class="pwa-cta-text">
     <div class="pwa-cta-title" id="pwa-title"></div>
     <div class="pwa-cta-desc" id="pwa-desc"></div>
@@ -1399,6 +1408,10 @@ var T = {
   }
 };
 
+function goLang(v) {
+  try { localStorage.setItem('ts_lang', v); } catch(e) {}
+  location.href = (v === 'en' ? '/' : '/' + v + '/') + location.hash;
+}
 function setLang(l) {
   lang = l;
   var sel = document.getElementById('lang-select');
@@ -1627,7 +1640,7 @@ function flagImgHtml(flag, size) {
   var iso = isoFromFlag(flag);
   if (!iso) return flag;
   var w = size || 16, h = Math.round(w * 0.75);
-  return '<img src="assets/flags/'+iso+'.svg" width="'+w+'" height="'+h+'" alt="" loading="lazy" style="border-radius:1px;vertical-align:middle;margin-right:2px;display:inline-block;object-fit:cover">';
+  return '<img src="/assets/flags/'+iso+'.svg" width="'+w+'" height="'+h+'" alt="" loading="lazy" style="border-radius:1px;vertical-align:middle;margin-right:2px;display:inline-block;object-fit:cover">';
 }
 
 function priceDeltaHtml(k, ft, t) {
@@ -1718,7 +1731,7 @@ function renderTips() {
   document.getElementById('tipsList').innerHTML = t.tips.map(function(item){
     var iso = isoFromFlag(item.flag);
     var flagImg = iso ?
-      '<img src="assets/flags/'+iso+'.svg" width="24" height="18" alt="" loading="lazy" style="border-radius:2px;flex-shrink:0;margin-top:2px;object-fit:cover">' :
+      '<img src="/assets/flags/'+iso+'.svg" width="24" height="18" alt="" loading="lazy" style="border-radius:2px;flex-shrink:0;margin-top:2px;object-fit:cover">' :
       '<span style="font-size:1.1rem;flex-shrink:0">'+item.flag+'</span>';
     var codeBadge = iso ?
       '<span style="font-size:0.68rem;font-weight:700;letter-spacing:0.04em;color:var(--text3);margin-right:6px">'+iso.toUpperCase()+'</span>' : '';
@@ -1930,9 +1943,14 @@ document.addEventListener('DOMContentLoaded',function(){
   var urlLang = null;
   try { urlLang = new URLSearchParams(window.location.search).get('lang'); } catch(e) {}
   var stored = null; try { stored = localStorage.getItem('ts_lang'); } catch(e) {}
-  if (['en','sl','hr','de','es','it','cs','uk'].indexOf(urlLang) !== -1) { setLang(urlLang); }
-  else if (['en','sl','hr','de','es','it','cs','uk'].indexOf(stored) !== -1) { setLang(stored); }
-  else { setLang('en'); }
+  var LL = ['en','sl','hr','de','es','it','cs','uk'];
+  if (window.TS_PAGE_LANG) { setLang(window.TS_PAGE_LANG); }
+  else {
+    // the root page is English; other languages have their own address (/sl/, /hr/ ...)
+    var want = LL.indexOf(urlLang) !== -1 ? urlLang : (LL.indexOf(stored) !== -1 ? stored : 'en');
+    if (want !== 'en') { location.replace('/' + want + '/' + location.hash); return; }
+    setLang('en');
+  }
   if (location.hash && TABS.indexOf(location.hash.slice(1)) > 0) showTab(location.hash.slice(1), true);
 });
 </script>

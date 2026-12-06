@@ -130,7 +130,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <body>
 
 <header>
-  <a href="/index.html?lang=de" class="logo lang-link" aria-label="TankSmart">
+  <a href="/de/" class="logo lang-link" aria-label="TankSmart">
     <img src="/assets/logo/header-square-38.svg" width="38" height="38" alt="" style="flex-shrink:0">
     <span class="logo-text">Tank<span class="accent">Smart</span></span>
   </a>
@@ -173,7 +173,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <h2>Winterausrüstung</h2><p><strong>Bei Winterwetter.</strong> Vom 1.11. bis 31.3. sind Winterreifen Pflicht, wenn eine geschlossene Schnee-, Eis- oder Reifschicht auf der Straße liegt oder das Wetter sie erwarten lässt. Pflicht auch überall dort, wo das Schild für Winterausrüstung (zimní výbava) steht.</p>
 <h2>Pflichtausrüstung im Auto</h2><div class="eq"><div class="eq-req"><span>✔</span> Warnweste<small>Pflicht</small></div><div class="eq-req"><span>✔</span> Warndreieck<small>Pflicht</small></div><div class="eq-req"><span>✔</span> Verbandskasten<small>Pflicht</small></div><div class="eq-no"><span>–</span> Feuerlöscher<small>keine Pflicht</small></div><div class="eq-no"><span>–</span> Ersatzlampen<small>keine Pflicht</small></div><div class="eq-req"><span>✔</span> Licht am Tag<small>ganzjährig Pflicht</small></div></div>
 <a class="ev-line" href="/de/ev-charging.html">⚡ Du fährst elektrisch? <b>Ladekarte und wie du bezahlst →</b></a>
-<div class="ct-btns"><a class="b1" href="/index.html?lang=de">Fahrtkosten berechnen</a><a class="b2" href="/de/countries.html">Preise in allen 42 Ländern</a></div>
+<div class="ct-btns"><a class="b1" href="/de/">Fahrtkosten berechnen</a><a class="b2" href="/de/countries.html">Preise in allen 42 Ländern</a></div>
 <p style="font-size:0.85rem">Mehr: <a href="/de/vignettes-tolls.html">Vignetten und Maut in Europa</a> · <a href="/de/winter-tyres.html">Winterreifen in Europa</a> · <a href="/de/car-equipment.html">Pflichtausrüstung im Auto</a></p>
 </div>
 </div>
@@ -202,7 +202,7 @@ function setLang(l) {
   document.getElementById('section-'+l).classList.add('active');
   const backTexts = {en:'← Back to travel guides', sl:'← Nazaj na vodnike za pot', hr:'← Natrag na vodiče za put', de:'← Zurück zu den Reiseratgebern', es:'← Volver a las guías de viaje', it:'← Torna alle guide di viaggio', cs:'← Zpět na cestovní průvodce', uk:'← Назад до дорожніх порад'};
   document.documentElement.lang = l;
-  document.querySelectorAll('.lang-link').forEach(a => { a.href = '/index.html?lang=' + l; });
+  document.querySelectorAll('.lang-link').forEach(a => { a.href = (l === 'en' ? '/' : '/' + l + '/'); });
   var _pl = {en:'Privacy', sl:'Zasebnost', hr:'Privatnost', de:'Datenschutz', es:'Privacidad', it:'Privacy', cs:'Ochrana soukromí', uk:'Конфіденційність'};
   document.getElementById('privacy-link').textContent = _pl[l] || _pl.en;
   document.getElementById('privacy-link').href = '/' + l + '/privacy.html';

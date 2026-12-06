@@ -130,7 +130,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <body>
 
 <header>
-  <a href="/index.html?lang=es" class="logo lang-link" aria-label="TankSmart">
+  <a href="/es/" class="logo lang-link" aria-label="TankSmart">
     <img src="/assets/logo/header-square-38.svg" width="38" height="38" alt="" style="flex-shrink:0">
     <span class="logo-text">Tank<span class="accent">Smart</span></span>
   </a>
@@ -170,7 +170,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <h2>Equipo de invierno</h2><p><strong>Sin obligación general.</strong> No hay una obligación general de neumáticos de invierno. No hay fechas fijas, pero el coche debe estar equipado para conducir en invierno. Del 1 nov al 14 abr los neumáticos necesitan al menos 3 mm de dibujo.</p>
 <h2>Equipo obligatorio en el coche</h2><div class="eq"><div class="eq-rec"><span>★</span> Chaleco reflectante<small>recomendado</small></div><div class="eq-req"><span>✔</span> Triángulo de emergencia<small>obligatorio</small></div><div class="eq-rec"><span>★</span> Botiquín<small>recomendado</small></div><div class="eq-rec"><span>★</span> Extintor<small>recomendado</small></div><div class="eq-rec"><span>★</span> Bombillas de repuesto<small>recomendado</small></div><div class="eq-req"><span>✔</span> Luces de día<small>obligatorio todo el año</small></div></div>
 <a class="ev-line" href="/es/ev-charging.html">⚡ ¿Conduces un eléctrico? <b>Mapa de puntos de carga y cómo pagar →</b></a>
-<div class="ct-btns"><a class="b1" href="/index.html?lang=es">Calcular el coste del viaje</a><a class="b2" href="/es/countries.html">Precios en los 42 países</a></div>
+<div class="ct-btns"><a class="b1" href="/es/">Calcular el coste del viaje</a><a class="b2" href="/es/countries.html">Precios en los 42 países</a></div>
 <p style="font-size:0.85rem">Más: <a href="/es/vignettes-tolls.html">Viñetas y peajes en Europa</a> · <a href="/es/winter-tyres.html">Neumáticos de invierno en Europa</a> · <a href="/es/car-equipment.html">Equipo obligatorio en el coche</a></p>
 </div>
 </div>
@@ -199,7 +199,7 @@ function setLang(l) {
   document.getElementById('section-'+l).classList.add('active');
   const backTexts = {en:'← Back to travel guides', sl:'← Nazaj na vodnike za pot', hr:'← Natrag na vodiče za put', de:'← Zurück zu den Reiseratgebern', es:'← Volver a las guías de viaje', it:'← Torna alle guide di viaggio', cs:'← Zpět na cestovní průvodce', uk:'← Назад до дорожніх порад'};
   document.documentElement.lang = l;
-  document.querySelectorAll('.lang-link').forEach(a => { a.href = '/index.html?lang=' + l; });
+  document.querySelectorAll('.lang-link').forEach(a => { a.href = (l === 'en' ? '/' : '/' + l + '/'); });
   var _pl = {en:'Privacy', sl:'Zasebnost', hr:'Privatnost', de:'Datenschutz', es:'Privacidad', it:'Privacy', cs:'Ochrana soukromí', uk:'Конфіденційність'};
   document.getElementById('privacy-link').textContent = _pl[l] || _pl.en;
   document.getElementById('privacy-link').href = '/' + l + '/privacy.html';
