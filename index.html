@@ -226,6 +226,15 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 @media (max-width:899px){.prc-tank,.prc-label,.prc-delta,.mover-chip .ctry,.mover-label,.toll-badge,.badge{font-size:0.75rem}.mover-chip .tag{font-size:0.7rem}.kofi-cta-desc,.calc-cta-desc,.pwa-cta-desc,.toll-note{font-size:0.78rem}}
 /* desktop: wider and larger */
 @media (min-width:900px){html{font-size:112.5%}.hero,.tabs,main{max-width:840px}.hero p{max-width:560px}}
+.field-err{color:var(--red);font-size:.82rem;margin-top:4px}
+.field-err:empty{display:none}
+input.invalid{border-color:var(--red)!important}
+.trip-toggle{display:flex;gap:6px;margin-top:10px}
+.trip-opt{flex:1;padding:9px 8px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text2);font:inherit;font-size:.88rem;cursor:pointer}
+.trip-opt.active{background:var(--orange);color:#13161b;border-color:var(--orange);font-weight:600}
+.no-tolls{font-size:.85rem;color:var(--text2);margin:10px 0 0}
+.no-tolls a{color:var(--orange);text-decoration:underline}
+.price-date{font-size:.8rem;color:var(--text2);margin:10px 0 2px}
 </style>
 </head>
 <body>
@@ -297,6 +306,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
       <option value="diesel">Diesel</option>
     </select>
     <input type="text" id="priceSearch" class="search-input" placeholder="Poišči državo..." oninput="renderPrices()">
+    <p class="price-date" id="price-date"></p>
     <div id="pricesGrid"></div>
     <a class="ev-line" id="hub-line" href="/en/countries.html"></a>
     <a class="ev-line" id="ev-line" href="/en/ev-charging.html"></a>
@@ -316,7 +326,8 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
     <div class="row2" style="margin-top:12px">
       <div>
         <label id="lbl-cons">Poraba (L/100km)</label>
-        <input type="number" id="consumption" aria-labelledby="lbl-cons" placeholder="npr. 6.5" step="0.1" min="1">
+        <input type="text" id="consumption" aria-labelledby="lbl-cons" oninput="fieldErr(this.id,'')" aria-describedby="err-cons" placeholder="npr. 6,5" inputmode="decimal" autocomplete="off">
+        <div class="field-err" id="err-cons" role="alert"></div>
       </div>
       <div>
         <label id="lbl-ftype">Vrsta goriva</label>
@@ -331,14 +342,19 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
   <div class="card">
     <div class="card-title" id="lbl-trip">Podrobnosti poti</div>
     <label id="lbl-km">Razdalja (km)</label>
-    <input type="number" id="km" aria-labelledby="lbl-km" placeholder="npr. 350" min="1">
+    <input type="text" id="km" aria-labelledby="lbl-km" oninput="fieldErr(this.id,'')" aria-describedby="err-km" placeholder="npr. 350" inputmode="numeric" autocomplete="off">
+    <div class="field-err" id="err-km" role="alert"></div>
+    <div class="trip-toggle" role="group" aria-label="trip">
+      <button type="button" class="trip-opt active" id="trip-one" aria-pressed="true" onclick="setTrip(1)">V eno smer</button>
+      <button type="button" class="trip-opt" id="trip-round" aria-pressed="false" onclick="setTrip(2)">Tja in nazaj</button>
+    </div>
     <label id="lbl-country">Država točenja</label>
     <select id="country" aria-labelledby="lbl-country"></select>
     <hr class="divider">
     <label id="lbl-pass">Število potnikov (delitev stroška)</label>
     <select id="passengers" aria-labelledby="lbl-pass" onchange="updateNames()">
-      <option value="1">1 (sam/a)</option>
-      <option value="2" selected>2 osebi</option>
+      <option value="1" selected>1 oseba</option>
+      <option value="2">2 osebi</option>
       <option value="3">3 osebe</option>
       <option value="4">4 osebe</option>
       <option value="5">5 oseb</option>
@@ -354,6 +370,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
       <div class="detail" id="costDetail"></div>
       <div class="split-grid" id="splitBox"></div>
     </div>
+    <p class="no-tolls"><span id="no-tolls-txt">Cestnine in vinjete niso vključene.</span> <a href="#tolls" id="no-tolls-link" onclick="showTab('tolls');return false;">Poglej cestnine</a></p>
     <p class="notice" id="notice-calc">Cene so informativne. Pred potjo preveri aktualne cene.</p>
   </div>
 </div>
@@ -400,7 +417,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
   </p>
 </footer>
 
-<button class="fb-btn" id="fb-open-btn" onclick="fbOpen()">💬 Feedback</button>
+<button class="fb-btn" id="fb-open-btn" onclick="fbOpen()">💬 <span id="fb-open-txt">Feedback</span></button>
 
 <div class="fb-overlay" id="fb-overlay" onclick="if(event.target===this)fbClose()">
   <div class="fb-modal">
@@ -570,7 +587,7 @@ var motorway = {
 var tolls = [
   {flag:'🇦🇱', type:'free', sl:{name:'Albanija',badge:'Skoraj brezplačno',prices:'Večina cest brezplačnih.<br><strong>Tunel Kalimash</strong>: 5 €',note:'Edina cestnina je tunel na poti proti Kosovu.'}, en:{name:'Albania',badge:'Almost free',prices:'Most roads free.<br><strong>Kalimash Tunnel</strong>: €5',note:'Only toll is the tunnel towards Kosovo.'}, hr:{name:'Albanija',badge:'Gotovo besplatno',prices:'Većina cesta besplatna.<br><strong>Tunel Kalimash</strong>: 5 €',note:'Jedina cestarina je tunel prema Kosovu.'}, de:{name:'Albanien',badge:'Fast kostenlos',prices:'Die meisten Straßen sind kostenlos.<br><strong>Kalimash-Tunnel</strong>: 5 €',note:'Die einzige Maut ist der Tunnel Richtung Kosovo.'}, es:{name:'Albania',badge:'Casi gratis',prices:'La mayoría de las carreteras son gratuitas.<br><strong>Túnel de Kalimash</strong>: 5 €',note:'El único peaje es el túnel hacia Kosovo.'}, it:{name:'Albania',badge:'Quasi gratuito',prices:'La maggior parte delle strade è gratuita.<br><strong>Tunnel di Kalimash</strong>: 5 €',note:'L\'unico pedaggio è il tunnel verso il Kosovo.'}, cs:{name:'Albánie',badge:'Téměř zdarma',prices:'Většina silnic je zdarma.<br><strong>Tunel Kalimash</strong>: 5 €',note:'Jediné mýtné je tunel směrem na Kosovo.'}, uk:{name:'Албанія',badge:'Майже безкоштовно',prices:'Більшість доріг безкоштовні.<br><strong>Тунель Калімаш</strong>: 5 €',note:'Єдина платна ділянка це тунель у напрямку Косова.'}},
   {flag:'🇦🇩', type:'free', sl:{name:'Andora',badge:'Skoraj brezplačno',prices:'Ni avtocest.<br><strong>Predor Envalira</strong>: 8,10 €',note:'Nizek davek (4,5 % IGI) naredi gorivo precej cenejše kot v Franciji ali Španiji. Priljubljena destinacija za "gorivni turizem".'}, en:{name:'Andorra',badge:'Almost free',prices:'No motorways.<br><strong>Envalira tunnel</strong>: €8.10',note:'Low tax (4.5% IGI) makes fuel much cheaper than in France or Spain. A popular "fuel tourism" destination.'}, hr:{name:'Andora',badge:'Gotovo besplatno',prices:'Nema autocesta.<br><strong>Tunel Envalira</strong>: 8,10 €',note:'Nizak porez (4,5% IGI) čini gorivo znatno jeftinijim nego u Francuskoj ili Španjolskoj. Popularna destinacija za "gorivni turizam".'}, de:{name:'Andorra',badge:'Fast kostenlos',prices:'Keine Autobahnen.<br><strong>Envalira-Tunnel</strong>: 8,10 €',note:'Die niedrige Steuer (4,5 % IGI) macht Kraftstoff deutlich günstiger als in Frankreich oder Spanien. Ein beliebtes Ziel für "Tanktourismus".'}, es:{name:'Andorra',badge:'Casi gratis',prices:'No hay autopistas.<br><strong>Túnel de Envalira</strong>: 8,10 €',note:'El impuesto bajo (4,5% IGI) hace que el combustible sea mucho más barato que en Francia o España. Un destino popular para el "turismo de combustible".'}, it:{name:'Andorra',badge:'Quasi gratuito',prices:'Nessuna autostrada.<br><strong>Tunnel d\'Envalira</strong>: 8,10 €',note:'La bassa tassazione (4,5% IGI) rende il carburante molto più economico che in Francia o Spagna. Una meta popolare per il "turismo del carburante".'}, cs:{name:'Andorra',badge:'Téměř zdarma',prices:'Žádné dálnice.<br><strong>Tunel Envalira</strong>: 8,10 €',note:'Nízká daň (4,5 % IGI) dělá palivo mnohem levnější než ve Francii nebo Španělsku. Oblíbená destinace pro "palivovou turistiku".'}, uk:{name:'Андорра',badge:'Майже безкоштовно',prices:'Автомагістралей немає.<br><strong>Тунель Енваліра</strong>: 8,10 €',note:'Низький податок (4,5% IGI) робить пальне значно дешевшим, ніж у Франції чи Іспанії. Популярне місце для "паливного туризму".'}},
-  {flag:'🇦🇹', type:'vignette', sl:{name:'Avstrija',badge:'Vinjeta',prices:'<strong>1 dan:</strong> 9,60 €<br><strong>10 dni:</strong> 12,80 €<br><strong>2 meseca:</strong> 32 €<br><strong>Letna:</strong> 106,80 €',note:'Kupiš na <a href="https://shop.asfinag.at" target="_blank">shop.asfinag.at</a> ali na prodajnem mestu. Letna in 2-mesečna digitalna vinjeta, kupljena prek spleta, velja šele od 18. dne. Posebna cestnina: Brenner (A13) 12,50 €, Ture (A10) 15 €, predor Karavanke (A11) 9 €. <strong>Od 1. 1. 2027:</strong> samo digitalna vinjeta, nalepke ni več. Letna 2027 stane 108,90 € in velja od 1. 12. 2026 do 31. 1. 2028.'}, en:{name:'Austria',badge:'Vignette',prices:'<strong>1 day:</strong> €9.60<br><strong>10 days:</strong> €12.80<br><strong>2 months:</strong> €32<br><strong>Annual:</strong> €106.80',note:'Buy at <a href="https://shop.asfinag.at" target="_blank">shop.asfinag.at</a> or at a sales point. An annual or 2-month digital vignette bought online is only valid from day 18. Extra section tolls: Brenner (A13) €12.50, Tauern (A10) €15, Karawanken tunnel (A11) €9. <strong>From 1 Jan 2027:</strong> digital vignette only, no more stickers. The 2027 annual vignette costs €108.90 and is valid from 1 Dec 2026 to 31 Jan 2028.'}, hr:{name:'Austrija',badge:'Vinjeta',prices:'<strong>1 dan:</strong> 9,60 €<br><strong>10 dana:</strong> 12,80 €<br><strong>2 mjeseca:</strong> 32 €<br><strong>Godišnja:</strong> 106,80 €',note:'Kupi na <a href="https://shop.asfinag.at" target="_blank">shop.asfinag.at</a> ili na prodajnom mjestu. Godišnja i dvomjesečna digitalna vinjeta kupljena preko interneta vrijedi tek od 18. dana. Posebna cestarina: Brenner (A13) 12,50 €, Tauern (A10) 15 €, tunel Karavanke (A11) 9 €. <strong>Od 1. 1. 2027.:</strong> samo digitalna vinjeta, naljepnice više nema. Godišnja za 2027. stoji 108,90 € i vrijedi od 1. 12. 2026. do 31. 1. 2028.'}, de:{name:'Österreich',badge:'Vignette',prices:'<strong>1 Tag:</strong> 9,60 €<br><strong>10 Tage:</strong> 12,80 €<br><strong>2 Monate:</strong> 32 €<br><strong>Jahr:</strong> 106,80 €',note:'Kauf bei <a href="https://shop.asfinag.at" target="_blank">shop.asfinag.at</a> oder an einer Verkaufsstelle. Eine online gekaufte digitale Jahres- oder 2-Monats-Vignette gilt erst ab dem 18. Tag. Streckenmaut: Brenner (A13) 12,50 €, Tauern (A10) 15 €, Karawankentunnel (A11) 9 €. <strong>Ab 1. 1. 2027:</strong> nur noch digitale Vignette, keine Klebevignette mehr. Die Jahresvignette 2027 kostet 108,90 € und gilt vom 1. 12. 2026 bis 31. 1. 2028.'}, es:{name:'Austria',badge:'Viñeta',prices:'<strong>1 día:</strong> 9,60 €<br><strong>10 días:</strong> 12,80 €<br><strong>2 meses:</strong> 32 €<br><strong>Anual:</strong> 106,80 €',note:'Se compra en <a href="https://shop.asfinag.at" target="_blank">shop.asfinag.at</a> o en un punto de venta. La viñeta digital anual o de 2 meses comprada por internet solo vale desde el día 18. Peajes especiales: Brennero (A13) 12,50 €, Tauern (A10) 15 €, túnel Karawanken (A11) 9 €. <strong>Desde el 1/1/2027:</strong> solo viñeta digital, ya no hay adhesivo. La viñeta anual 2027 cuesta 108,90 € y vale del 1/12/2026 al 31/1/2028.'}, it:{name:'Austria',badge:'Vignetta',prices:'<strong>1 giorno:</strong> 9,60 €<br><strong>10 giorni:</strong> 12,80 €<br><strong>2 mesi:</strong> 32 €<br><strong>Annuale:</strong> 106,80 €',note:'Si acquista su <a href="https://shop.asfinag.at" target="_blank">shop.asfinag.at</a> o in un punto vendita. La vignetta digitale annuale o di 2 mesi comprata online vale solo dal 18° giorno. Pedaggi speciali: Brennero (A13) 12,50 €, Tauri (A10) 15 €, tunnel delle Caravanche (A11) 9 €. <strong>Dal 1/1/2027:</strong> solo vignetta digitale, niente più adesivo. La vignetta annuale 2027 costa 108,90 € e vale dal 1/12/2026 al 31/1/2028.'}, cs:{name:'Rakousko',badge:'Dálniční známka',prices:'<strong>1 den:</strong> 9,60 €<br><strong>10 dní:</strong> 12,80 €<br><strong>2 měsíce:</strong> 32 €<br><strong>Roční:</strong> 106,80 €',note:'Koupíš na <a href="https://shop.asfinag.at" target="_blank">shop.asfinag.at</a> nebo na prodejním místě. Roční a dvouměsíční digitální známka koupená online platí až od 18. dne. Zvláštní mýto: Brenner (A13) 12,50 €, Taury (A10) 15 €, tunel Karavanky (A11) 9 €. <strong>Od 1. 1. 2027:</strong> jen digitální známka, nálepka končí. Roční známka 2027 stojí 108,90 € a platí od 1. 12. 2026 do 31. 1. 2028.'}, uk:{name:'Австрія',badge:'Вінєтка',prices:'<strong>1 день:</strong> 9,60 €<br><strong>10 днів:</strong> 12,80 €<br><strong>2 місяці:</strong> 32 €<br><strong>Рік:</strong> 106,80 €',note:'Купуєш на <a href="https://shop.asfinag.at" target="_blank">shop.asfinag.at</a> або в пункті продажу. Річна і 2-місячна цифрова вінєтка, куплена онлайн, діє лише з 18-го дня. Окреме мито: Бреннер (A13) 12,50 €, Тауерн (A10) 15 €, тунель Караванке (A11) 9 €. <strong>З 1.1.2027:</strong> лише цифрова вінєтка, наліпок більше немає. Річна вінєтка 2027 коштує 108,90 € і діє з 1.12.2026 до 31.1.2028.'}},
+  {flag:'🇦🇹', type:'vignette', sl:{name:'Avstrija',badge:'Vinjeta',prices:'<strong>1 dan:</strong> 9,60 €<br><strong>10 dni:</strong> 12,80 €<br><strong>2 meseca:</strong> 32 €<br><strong>Letna:</strong> 106,80 €',note:'Kupiš na <a href="https://shop.asfinag.at" target="_blank">shop.asfinag.at</a> ali na prodajnem mestu. Od 1. 12. 2026 se prodaja samo digitalna vinjeta, nalepka za 2026 pa velja do 31. 1. 2027. Letna in 2-mesečna vinjeta, kupljena kot fizična oseba v spletni trgovini ali aplikaciji ASFINAG, velja šele od 18. dne. Kupljena na prodajnem mestu (bencinska črpalka, trafika, avtoklub) velja takoj. Posebna cestnina: Brenner (A13) 12,50 €, Ture (A10) 15 €, predor Karavanke (A11) 9 €. <strong>Letna vinjeta 2027</strong> velja od 1. 12. 2026 do 31. 1. 2028. Do 31. 12. 2026 stane 106,80 €, od 1. 1. 2027 pa 108,90 €.'}, en:{name:'Austria',badge:'Vignette',prices:'<strong>1 day:</strong> €9.60<br><strong>10 days:</strong> €12.80<br><strong>2 months:</strong> €32<br><strong>Annual:</strong> €106.80',note:'Buy at <a href="https://shop.asfinag.at" target="_blank">shop.asfinag.at</a> or at a sales point. Since 1 Dec 2026 only the digital vignette is sold; the 2026 sticker stays valid until 31 Jan 2027. An annual or 2-month vignette bought as a private person in the ASFINAG web shop or app is only valid from day 18. Bought at a sales point (petrol station, tobacconist, motoring club) it is valid straight away. Extra section tolls: Brenner (A13) €12.50, Tauern (A10) €15, Karawanken tunnel (A11) €9. <strong>Annual vignette 2027</strong> is valid from 1 Dec 2026 to 31 Jan 2028. It costs €106.80 until 31 Dec 2026 and €108.90 from 1 Jan 2027.'}, hr:{name:'Austrija',badge:'Vinjeta',prices:'<strong>1 dan:</strong> 9,60 €<br><strong>10 dana:</strong> 12,80 €<br><strong>2 mjeseca:</strong> 32 €<br><strong>Godišnja:</strong> 106,80 €',note:'Kupi na <a href="https://shop.asfinag.at" target="_blank">shop.asfinag.at</a> ili na prodajnom mjestu. Od 1. 12. 2026. prodaje se samo digitalna vinjeta, a naljepnica za 2026. vrijedi do 31. 1. 2027. Godišnja i dvomjesečna vinjeta kupljena kao fizička osoba u web trgovini ili aplikaciji ASFINAG vrijedi tek od 18. dana. Kupljena na prodajnom mjestu (benzinska postaja, trafika, autoklub) vrijedi odmah. Posebna cestarina: Brenner (A13) 12,50 €, Tauern (A10) 15 €, tunel Karavanke (A11) 9 €. <strong>Godišnja vinjeta 2027.</strong> vrijedi od 1. 12. 2026. do 31. 1. 2028. Do 31. 12. 2026. stoji 106,80 €, od 1. 1. 2027. 108,90 €.'}, de:{name:'Österreich',badge:'Vignette',prices:'<strong>1 Tag:</strong> 9,60 €<br><strong>10 Tage:</strong> 12,80 €<br><strong>2 Monate:</strong> 32 €<br><strong>Jahr:</strong> 106,80 €',note:'Kauf bei <a href="https://shop.asfinag.at" target="_blank">shop.asfinag.at</a> oder an einer Verkaufsstelle. Seit 1. 12. 2026 wird nur noch die digitale Vignette verkauft, die Klebevignette 2026 gilt bis 31. 1. 2027. Eine Jahres- oder 2-Monats-Vignette, als Privatperson im ASFINAG-Webshop oder in der App gekauft, gilt erst ab dem 18. Tag. An einer Verkaufsstelle (Tankstelle, Trafik, Autofahrerclub) gekauft gilt sie sofort. Streckenmaut: Brenner (A13) 12,50 €, Tauern (A10) 15 €, Karawankentunnel (A11) 9 €. <strong>Jahresvignette 2027</strong> gilt vom 1. 12. 2026 bis 31. 1. 2028. Bis 31. 12. 2026 kostet sie 106,80 €, ab 1. 1. 2027 108,90 €.'}, es:{name:'Austria',badge:'Viñeta',prices:'<strong>1 día:</strong> 9,60 €<br><strong>10 días:</strong> 12,80 €<br><strong>2 meses:</strong> 32 €<br><strong>Anual:</strong> 106,80 €',note:'Se compra en <a href="https://shop.asfinag.at" target="_blank">shop.asfinag.at</a> o en un punto de venta. Desde el 1/12/2026 solo se vende la viñeta digital; el adhesivo de 2026 vale hasta el 31/1/2027. La viñeta anual o de 2 meses comprada como particular en la tienda web o la app de ASFINAG solo vale desde el día 18. Comprada en un punto de venta (gasolinera, estanco, club automovilístico) vale al momento. Peajes especiales: Brennero (A13) 12,50 €, Tauern (A10) 15 €, túnel Karawanken (A11) 9 €. <strong>Viñeta anual 2027</strong>: vale del 1/12/2026 al 31/1/2028. Hasta el 31/12/2026 cuesta 106,80 € y desde el 1/1/2027, 108,90 €.'}, it:{name:'Austria',badge:'Vignetta',prices:'<strong>1 giorno:</strong> 9,60 €<br><strong>10 giorni:</strong> 12,80 €<br><strong>2 mesi:</strong> 32 €<br><strong>Annuale:</strong> 106,80 €',note:'Si acquista su <a href="https://shop.asfinag.at" target="_blank">shop.asfinag.at</a> o in un punto vendita. Dal 1/12/2026 si vende solo la vignetta digitale; l\'adesivo 2026 vale fino al 31/1/2027. La vignetta annuale o di 2 mesi comprata da privato nel negozio online o nell\'app ASFINAG vale solo dal 18° giorno. Comprata in un punto vendita (distributore, tabaccheria, automobile club) vale subito. Pedaggi speciali: Brennero (A13) 12,50 €, Tauri (A10) 15 €, tunnel delle Caravanche (A11) 9 €. <strong>Vignetta annuale 2027</strong>: vale dal 1/12/2026 al 31/1/2028. Fino al 31/12/2026 costa 106,80 €, dal 1/1/2027 108,90 €.'}, cs:{name:'Rakousko',badge:'Dálniční známka',prices:'<strong>1 den:</strong> 9,60 €<br><strong>10 dní:</strong> 12,80 €<br><strong>2 měsíce:</strong> 32 €<br><strong>Roční:</strong> 106,80 €',note:'Koupíš na <a href="https://shop.asfinag.at" target="_blank">shop.asfinag.at</a> nebo na prodejním místě. Od 1. 12. 2026 se prodává jen digitální známka, nálepka 2026 platí do 31. 1. 2027. Roční a dvouměsíční známka koupená jako fyzická osoba v e-shopu nebo aplikaci ASFINAG platí až od 18. dne. Koupená na prodejním místě (čerpací stanice, trafika, autoklub) platí hned. Zvláštní mýto: Brenner (A13) 12,50 €, Taury (A10) 15 €, tunel Karavanky (A11) 9 €. <strong>Roční známka 2027</strong> platí od 1. 12. 2026 do 31. 1. 2028. Do 31. 12. 2026 stojí 106,80 €, od 1. 1. 2027 108,90 €.'}, uk:{name:'Австрія',badge:'Вінєтка',prices:'<strong>1 день:</strong> 9,60 €<br><strong>10 днів:</strong> 12,80 €<br><strong>2 місяці:</strong> 32 €<br><strong>Рік:</strong> 106,80 €',note:'Купуєш на <a href="https://shop.asfinag.at" target="_blank">shop.asfinag.at</a> або в пункті продажу. З 1.12.2026 продається лише цифрова вінєтка, наліпка 2026 діє до 31.1.2027. Річна і 2-місячна вінєтка, куплена як фізична особа в онлайн-магазині чи застосунку ASFINAG, діє лише з 18-го дня. Куплена в пункті продажу (АЗС, тютюновий кіоск, автоклуб) діє одразу. Окреме мито: Бреннер (A13) 12,50 €, Тауерн (A10) 15 €, тунель Караванке (A11) 9 €. <strong>Річна вінєтка 2027</strong> діє з 1.12.2026 до 31.1.2028. До 31.12.2026 коштує 106,80 €, з 1.1.2027 коштує 108,90 €.'}},
   {flag:'🇧🇪', type:'free', sl:{name:'Belgija',badge:'Skoraj brezplačno',prices:'Avtoceste brezplačne za osebna vozila.<br><strong>Predor Liefkenshoek</strong> (Antwerpen): 6,20 € s kartico, 8 € gotovina',note:'Digitalna vinjeta za vozila do 3,5 t je načrtovana za 1. 5. 2027, a še ni dokončno potrjena.'}, en:{name:'Belgium',badge:'Almost free',prices:'Motorways free for passenger vehicles.<br><strong>Liefkenshoek tunnel</strong> (Antwerp): €6.20 by card, €8 cash',note:'A digital vignette for vehicles up to 3.5 t is planned for 1 May 2027 but not yet final.'}, hr:{name:'Belgija',badge:'Gotovo besplatno',prices:'Autoceste besplatne za osobna vozila.<br><strong>Tunel Liefkenshoek</strong> (Antwerpen): 6,20 € karticom, 8 € gotovinom',note:'Digitalna vinjeta za vozila do 3,5 t planirana je za 1. 5. 2027., ali još nije konačna.'}, de:{name:'Belgien',badge:'Fast kostenlos',prices:'Autobahnen für Pkw kostenlos.<br><strong>Liefkenshoektunnel</strong> (Antwerpen): 6,20 € mit Karte, 8 € bar',note:'Eine digitale Vignette für Fahrzeuge bis 3,5 t ist für den 1. 5. 2027 geplant, aber noch nicht endgültig.'}, es:{name:'Bélgica',badge:'Casi gratis',prices:'Autopistas gratis para turismos.<br><strong>Túnel Liefkenshoek</strong> (Amberes): 6,20 € con tarjeta, 8 € en efectivo',note:'Hay prevista una viñeta digital para vehículos de hasta 3,5 t a partir del 1 de mayo de 2027, aún no definitiva.'}, it:{name:'Belgio',badge:'Quasi gratuito',prices:'Autostrade gratuite per le auto.<br><strong>Tunnel Liefkenshoek</strong> (Anversa): 6,20 € con carta, 8 € in contanti',note:'Una vignetta digitale per veicoli fino a 3,5 t è prevista dal 1° maggio 2027, ma non è ancora definitiva.'}, cs:{name:'Belgie',badge:'Téměř zdarma',prices:'Dálnice pro osobní auta zdarma.<br><strong>Tunel Liefkenshoek</strong> (Antverpy): 6,20 € kartou, 8 € hotově',note:'Digitální známka pro vozidla do 3,5 t je plánovaná od 1. 5. 2027, zatím ale není definitivní.'}, uk:{name:'Бельгія',badge:'Майже безкоштовно',prices:'Автомагістралі безкоштовні для легкових авто.<br><strong>Тунель Лівкенсгук</strong> (Антверпен): 6,20 € карткою, 8 € готівкою',note:'Цифрову вінєтку для авто до 3,5 т планують з 1 травня 2027, але це ще не остаточно.'}},
   {flag:'🇧🇾', type:'toll', sl:{name:'Belorusija',badge:'Cestnina',prices:'Elektronska cestnina BelToll za avtomobile, registrirane zunaj EAEU:<br><strong>0,04 €/km</strong> na plačljivih cestah',note:'Potrebuješ napravo BelToll (s pologom). Kazen 50 do 260 €. Zaradi mednarodnih sankcij pred potjo preveri veljavne omejitve potovanja.'}, en:{name:'Belarus',badge:'Toll',prices:'BelToll electronic toll for cars registered outside the EAEU:<br><strong>€0.04/km</strong> on toll roads',note:'You need a BelToll on-board unit (deposit). Fine €50 to €260. Because of international sanctions, check current travel restrictions before planning a trip.'}, hr:{name:'Bjelorusija',badge:'Cestarina',prices:'Elektronička cestarina BelToll za automobile registrirane izvan EAEU:<br><strong>0,04 €/km</strong> na naplatnim cestama',note:'Trebaš uređaj BelToll (uz polog). Kazna 50 do 260 €. Zbog međunarodnih sankcija prije puta provjeri važeća ograničenja putovanja.'}, de:{name:'Belarus',badge:'Maut',prices:'Elektronische Maut BelToll für Autos, die außerhalb der EAWU zugelassen sind:<br><strong>0,04 €/km</strong> auf Mautstraßen',note:'Du brauchst ein BelToll-Gerät (gegen Pfand). Strafe 50 bis 260 €. Wegen internationaler Sanktionen vor der Reise die geltenden Reisebeschränkungen prüfen.'}, es:{name:'Bielorrusia',badge:'Peaje',prices:'Peaje electrónico BelToll para coches matriculados fuera de la UEEA:<br><strong>0,04 €/km</strong> en carreteras de peaje',note:'Necesitas un dispositivo BelToll (con depósito). Multa de 50 a 260 €. Por las sanciones internacionales, consulta las restricciones de viaje antes de planificar.'}, it:{name:'Bielorussia',badge:'Pedaggio',prices:'Pedaggio elettronico BelToll per auto immatricolate fuori dall\'UEE:<br><strong>0,04 €/km</strong> sulle strade a pedaggio',note:'Serve un apparato BelToll (con deposito). Multa da 50 a 260 €. Per le sanzioni internazionali, verifica le restrizioni di viaggio prima di partire.'}, cs:{name:'Bělorusko',badge:'Mýtné',prices:'Elektronické mýto BelToll pro auta registrovaná mimo EAEU:<br><strong>0,04 €/km</strong> na zpoplatněných silnicích',note:'Potřebuješ jednotku BelToll (za zálohu). Pokuta 50 až 260 €. Kvůli mezinárodním sankcím si před cestou ověř platná omezení.'}, uk:{name:'Білорусь',badge:'Платна дорога',prices:'Електронна плата BelToll для авто, зареєстрованих поза ЄАЕС:<br><strong>0,04 €/км</strong> на платних дорогах',note:'Потрібен пристрій BelToll (під заставу). Штраф від 50 до 260 €. Через міжнародні санкції перед поїздкою перевір чинні обмеження.'}},
   {flag:'🇧🇬', type:'vignette', sl:{name:'Bolgarija',badge:'Vinjeta',prices:'<strong>1 dan:</strong> 5,30 €<br><strong>Teden:</strong> 10 €<br><strong>1 mesec:</strong> 19,90 €<br><strong>Letna:</strong> 64,50 €',note:'Kupiš na <a href="https://www.bgtoll.bg" target="_blank">bgtoll.bg</a>. 100% digitalno.'}, en:{name:'Bulgaria',badge:'Vignette',prices:'<strong>1 day:</strong> €5.30<br><strong>1 week:</strong> €10<br><strong>1 month:</strong> €19.90<br><strong>Annual:</strong> €64.50',note:'Buy at <a href="https://www.bgtoll.bg" target="_blank">bgtoll.bg</a>. 100% digital.'}, hr:{name:'Bugarska',badge:'Vinjeta',prices:'<strong>1 dan:</strong> 5,30 €<br><strong>Tjedan:</strong> 10 €<br><strong>1 mjesec:</strong> 19,90 €<br><strong>Godišnja:</strong> 64,50 €',note:'Kupi na <a href="https://www.bgtoll.bg" target="_blank">bgtoll.bg</a>. 100% digitalno.'}, de:{name:'Bulgarien',badge:'Vignette',prices:'<strong>1 Tag:</strong> 5,30 €<br><strong>Woche:</strong> 10 €<br><strong>1 Monat:</strong> 19,90 €<br><strong>Jahr:</strong> 64,50 €',note:'Kauf bei <a href="https://www.bgtoll.bg" target="_blank">bgtoll.bg</a>. 100 % digital.'}, es:{name:'Bulgaria',badge:'Viñeta',prices:'<strong>1 día:</strong> 5,30 €<br><strong>Semana:</strong> 10 €<br><strong>1 mes:</strong> 19,90 €<br><strong>Anual:</strong> 64,50 €',note:'Se compra en <a href="https://www.bgtoll.bg" target="_blank">bgtoll.bg</a>. 100% digital.'}, it:{name:'Bulgaria',badge:'Vignetta',prices:'<strong>1 giorno:</strong> 5,30 €<br><strong>Settimana:</strong> 10 €<br><strong>1 mese:</strong> 19,90 €<br><strong>Annuale:</strong> 64,50 €',note:'Si acquista su <a href="https://www.bgtoll.bg" target="_blank">bgtoll.bg</a>. 100% digitale.'}, cs:{name:'Bulharsko',badge:'Dálniční známka',prices:'<strong>1 den:</strong> 5,30 €<br><strong>Týden:</strong> 10 €<br><strong>1 měsíc:</strong> 19,90 €<br><strong>Roční:</strong> 64,50 €',note:'Koupíš na <a href="https://www.bgtoll.bg" target="_blank">bgtoll.bg</a>. 100% digitálně.'}, uk:{name:'Болгарія',badge:'Вінєтка',prices:'<strong>1 день:</strong> 5,30 €<br><strong>Тиждень:</strong> 10 €<br><strong>1 місяць:</strong> 19,90 €<br><strong>Рік:</strong> 64,50 €',note:'Купуєш на <a href="https://www.bgtoll.bg" target="_blank">bgtoll.bg</a>. 100% онлайн.'}},
@@ -638,7 +655,7 @@ var T = {
     vsLastWeek:'v primerjavi s prejšnjim tednom',
     ctaTitle:'Greš s prijatelji na pot?', ctaDesc:'Izračunaj strošek goriva in ga enostavno razdeli med sopotnike.', ctaBtn:'Izračunaj',
     kofiTitle:'Pomagaj mi do aplikacije', kofiDesc:'Stran ostaja brezplačna. Zbiram za razvoj aplikacije za Android in iOS.', kofiBtn:'Podpri',
-    tank50:'poln tank (50L)',
+    tank50:'ocena za 50 l',
     personLabel:'Oseba', litres:'litrov', distance:'Razdalja', cons:'Poraba',
     noData:'Ni podatka za to vrsto goriva.',
     f95:'Bencin 95', f98:'Bencin 98/100', fd:'Diesel',
@@ -734,7 +751,7 @@ var T = {
     vsLastWeek:'vs. last week',
     ctaTitle:'Going on a trip with friends?', ctaDesc:'Calculate the fuel cost and easily split it among your travel companions.', ctaBtn:'Calculate',
     kofiTitle:'Help me build the app', kofiDesc:'The site stays free. I\'m raising funds for an Android and iOS app.', kofiBtn:'Support',
-    tank50:'full tank (50L)',
+    tank50:'estimate for 50 l',
     personLabel:'Person', litres:'litres', distance:'Distance', cons:'Consumption',
     noData:'No data for this fuel type.',
     f95:'Petrol 95', f98:'Petrol 98/100', fd:'Diesel',
@@ -828,7 +845,7 @@ var T = {
     vsLastWeek:'u odnosu na prošlu sedmicu',
     ctaTitle:'Ideš s prijateljima na put?', ctaDesc:'Izračunaj trošak goriva i jednostavno ga podijeli među suputnicima.', ctaBtn:'Izračunaj',
     kofiTitle:'Pomozi mi do aplikacije', kofiDesc:'Stranica ostaje besplatna. Skupljam sredstva za razvoj aplikacije za Android i iOS.', kofiBtn:'Podrži',
-    tank50:'pun tank (50L)',
+    tank50:'procjena za 50 l',
     personLabel:'Osoba', litres:'litara', distance:'Udaljenost', cons:'Potrošnja',
     noData:'Nema podataka za ovu vrstu goriva.',
     f95:'Benzin 95', f98:'Benzin 98/100', fd:'Diesel',
@@ -924,7 +941,7 @@ var T = {
     vsLastWeek:'im Vergleich zur Vorwoche',
     ctaTitle:'Unterwegs mit Freunden?', ctaDesc:'Berechne die Kraftstoffkosten und teile sie einfach mit deinen Mitfahrern.', ctaBtn:'Berechnen',
     kofiTitle:'Hilf mir bei der App', kofiDesc:'Die Seite bleibt kostenlos. Ich sammle für die Entwicklung einer App für Android und iOS.', kofiBtn:'Unterstützen',
-    tank50:'volle Tankfüllung (50L)',
+    tank50:'Schätzung für 50 l',
     personLabel:'Person', litres:'Liter', distance:'Distanz', cons:'Verbrauch',
     noData:'Keine Daten für diese Kraftstoffart.',
     f95:'Benzin 95', f98:'Benzin 98/100', fd:'Diesel',
@@ -1020,7 +1037,7 @@ var T = {
     vsLastWeek:'respecto a la semana pasada',
     ctaTitle:'¿Vas de viaje con amigos?', ctaDesc:'Calcula el coste del combustible y repártelo fácilmente entre tus acompañantes.', ctaBtn:'Calcular',
     kofiTitle:'Ayúdame a crear la app', kofiDesc:'El sitio sigue siendo gratis. Estoy recaudando para desarrollar una app para Android y iOS.', kofiBtn:'Apoyar',
-    tank50:'depósito lleno (50L)',
+    tank50:'estimación para 50 l',
     personLabel:'Persona', litres:'litros', distance:'Distancia', cons:'Consumo',
     noData:'No hay datos para este tipo de combustible.',
     f95:'Gasolina 95', f98:'Gasolina 98/100', fd:'Diésel',
@@ -1115,7 +1132,7 @@ var T = {
     vsLastWeek:'rispetto alla settimana scorsa',
     ctaTitle:'Vai in viaggio con gli amici?', ctaDesc:'Calcola il costo del carburante e dividilo facilmente tra i tuoi compagni di viaggio.', ctaBtn:'Calcola',
     kofiTitle:'Aiutami a creare l\'app', kofiDesc:'Il sito resta gratuito. Sto raccogliendo fondi per sviluppare un\'app per Android e iOS.', kofiBtn:'Sostieni',
-    tank50:'pieno (50L)',
+    tank50:'stima per 50 l',
     personLabel:'Persona', litres:'litri', distance:'Distanza', cons:'Consumo',
     noData:'Nessun dato per questo tipo di carburante.',
     f95:'Benzina 95', f98:'Benzina 98/100', fd:'Diesel',
@@ -1210,7 +1227,7 @@ var T = {
     vsLastWeek:'ve srovnání s minulým týdnem',
     ctaTitle:'Jedeš na výlet s přáteli?', ctaDesc:'Spočítej náklady na palivo a jednoduše je rozděl mezi spolucestující.', ctaBtn:'Spočítat',
     kofiTitle:'Pomoz mi s aplikací', kofiDesc:'Web zůstává zdarma. Sbírám na vývoj aplikace pro Android a iOS.', kofiBtn:'Podpořit',
-    tank50:'plná nádrž (50L)',
+    tank50:'odhad pro 50 l',
     personLabel:'Osoba', litres:'litrů', distance:'Vzdálenost', cons:'Spotřeba',
     noData:'Pro tento druh paliva nejsou k dispozici žádná data.',
     f95:'Benzin 95', f98:'Benzin 98/100', fd:'Nafta',
@@ -1305,7 +1322,7 @@ var T = {
     vsLastWeek:'порівняно з минулим тижнем',
     ctaTitle:'Їдеш у подорож з друзями?', ctaDesc:'Розрахуй вартість пального і легко поділи її між попутниками.', ctaBtn:'Розрахувати',
     kofiTitle:'Допоможи мені зробити застосунок', kofiDesc:'Сайт залишається безкоштовним. Я збираю кошти на розробку застосунку для Android та iOS.', kofiBtn:'Підтримати',
-    tank50:'повний бак (50л)',
+    tank50:'оцінка для 50 л',
     personLabel:'Особа', litres:'літрів', distance:'Відстань', cons:'Витрата',
     noData:'Немає даних для цього типу пального.',
     f95:'Бензин 95', f98:'Бензин 98/100', fd:'Дизель',
@@ -1559,6 +1576,7 @@ function applyLang() {
   populateCountries();
   renderSavedVehicles();
   updateNames();
+  applyCX();
 }
 
 function renderHeroStat() {
@@ -1676,6 +1694,7 @@ function renderPrices() {
   }
   document.getElementById('pricesGrid').innerHTML = html;
   document.getElementById('notice-prices').innerHTML = t.noticePrices;
+  var pd = document.getElementById('price-date'); if (pd) pd.textContent = String(t.noticePrices).split('<br>')[0].split(' · ')[0];
 }
 
 function isoFromFlag(flag) {
@@ -1777,11 +1796,11 @@ function updateNames() {
 
 function saveVehicle() {
   var name = document.getElementById('vName').value.trim();
-  var cons = document.getElementById('consumption').value;
+  var cons = readNum('consumption');
   var ft = document.getElementById('fuelType').value;
-  if(!name||!cons) return;
+  if(!name||!(cons>0)) return;
   savedVehicles = savedVehicles.filter(function(x){return x.name!==name;});
-  savedVehicles.unshift({name:name,cons:parseFloat(cons),ft:ft});
+  savedVehicles.unshift({name:name,cons:cons,ft:ft});
   if(savedVehicles.length>5) savedVehicles.pop();
   try{localStorage.setItem('ts_v',JSON.stringify(savedVehicles));}catch(e){}
   renderSavedVehicles();
@@ -1789,41 +1808,94 @@ function saveVehicle() {
 
 function renderSavedVehicles() {
   document.getElementById('savedVehicles').innerHTML = savedVehicles.map(function(v,i){
-    return '<div class="v-chip" onclick="loadVehicle('+i+')">'+v.name+'</div>';
+    return '<div class="v-chip" role="button" tabindex="0" onclick="loadVehicle('+i+')" onkeydown="if(event.key===\'Enter\')loadVehicle('+i+')">'+esc(v.name)+'</div>';
   }).join('');
 }
 
 function loadVehicle(i) {
   var v = savedVehicles[i];
   document.getElementById('vName').value = v.name;
-  document.getElementById('consumption').value = v.cons;
+  document.getElementById('consumption').value = lang==='en' ? String(v.cons) : String(v.cons).replace('.',',');
   document.getElementById('fuelType').value = v.ft;
   document.querySelectorAll('.v-chip').forEach(function(c,j){c.classList.toggle('selected',j===i);});
 }
 
+var CX = {
+  sl:{pass:'Koliko vas je v avtu? (štejejo vsi, tudi kdor vozi)',p1:'1 oseba',one:'V eno smer',round:'Tja in nazaj',errKm:'Vpiši razdaljo, večjo od 0 km.',errCons:'Vpiši porabo, večjo od 0 l/100 km.',used:'Upoštevano',roundNote:'tja in nazaj',noTolls:'Cestnine in vinjete niso vključene.',tollsLink:'Poglej cestnine'},
+  en:{pass:'How many people are in the car? (including the driver)',p1:'1 person',one:'One way',round:'Round trip',errKm:'Enter a distance greater than 0 km.',errCons:'Enter a consumption greater than 0 l/100 km.',used:'Counted',roundNote:'round trip',noTolls:'Tolls and vignettes are not included.',tollsLink:'See tolls'},
+  hr:{pass:'Koliko vas je u autu? (računaju se svi, i onaj tko vozi)',p1:'1 osoba',one:'U jednom smjeru',round:'Tamo i natrag',errKm:'Upiši udaljenost veću od 0 km.',errCons:'Upiši potrošnju veću od 0 l/100 km.',used:'Uračunato',roundNote:'tamo i natrag',noTolls:'Cestarine i vinjete nisu uključene.',tollsLink:'Pogledaj cestarine'},
+  de:{pass:'Wie viele Personen sind im Auto? (alle, auch wer fährt)',p1:'1 Person',one:'Einfach',round:'Hin und zurück',errKm:'Gib eine Strecke über 0 km ein.',errCons:'Gib einen Verbrauch über 0 l/100 km ein.',used:'Berechnet',roundNote:'hin und zurück',noTolls:'Maut und Vignetten sind nicht enthalten.',tollsLink:'Maut ansehen'},
+  es:{pass:'¿Cuántas personas van en el coche? (contando a quien conduce)',p1:'1 persona',one:'Solo ida',round:'Ida y vuelta',errKm:'Introduce una distancia mayor que 0 km.',errCons:'Introduce un consumo mayor que 0 l/100 km.',used:'Calculado',roundNote:'ida y vuelta',noTolls:'Peajes y viñetas no incluidos.',tollsLink:'Ver peajes'},
+  it:{pass:'Quante persone ci sono in auto? (compreso chi guida)',p1:'1 persona',one:'Solo andata',round:'Andata e ritorno',errKm:'Inserisci una distanza maggiore di 0 km.',errCons:'Inserisci un consumo maggiore di 0 l/100 km.',used:'Considerati',roundNote:'andata e ritorno',noTolls:'Pedaggi e vignette non inclusi.',tollsLink:'Vedi pedaggi'},
+  cs:{pass:'Kolik vás je v autě? (počítají se všichni, i ten, kdo řídí)',p1:'1 osoba',one:'Jedním směrem',round:'Tam i zpět',errKm:'Zadej vzdálenost větší než 0 km.',errCons:'Zadej spotřebu větší než 0 l/100 km.',used:'Započteno',roundNote:'tam i zpět',noTolls:'Mýto a dálniční známky nejsou zahrnuty.',tollsLink:'Zobrazit mýto'},
+  uk:{pass:'Скільки людей в авто? (разом із тим, хто кермує)',p1:'1 особа',one:'В один бік',round:'Туди й назад',errKm:'Введи відстань більше 0 км.',errCons:'Введи витрату більше 0 л/100 км.',used:'Враховано',roundNote:'туди й назад',noTolls:'Мито і вінєтки не враховано.',tollsLink:'Дивитися мито'}
+};
+var tripMult = 1;
+function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function setTrip(m){
+  tripMult = m;
+  [['trip-one',1],['trip-round',2]].forEach(function(x){var b=document.getElementById(x[0]);if(!b)return;b.classList.toggle('active',x[1]===m);b.setAttribute('aria-pressed',x[1]===m?'true':'false');});
+}
+var TITLES = {en:'TankSmart: Fuel Price Calculator for Europe',sl:'TankSmart: cene goriva in kalkulator poti po Evropi',hr:'TankSmart: cijene goriva i kalkulator puta po Europi',de:'TankSmart: Spritpreise und Fahrtkostenrechner für Europa',es:'TankSmart: precios de combustible y calculadora de viaje en Europa',it:'TankSmart: prezzi del carburante e calcolatore di viaggio in Europa',cs:'TankSmart: ceny paliva a kalkulačka cesty po Evropě',uk:'TankSmart: ціни на пальне та калькулятор поїздки Європою'};
+var FBTXT = {en:'Feedback',sl:'Mnenje',hr:'Mišljenje',de:'Feedback',es:'Opinión',it:'Opinione',cs:'Zpětná vazba',uk:'Відгук'};
+function applyCX(){
+  document.documentElement.lang = lang;
+  if (TITLES[lang]) document.title = TITLES[lang];
+  var fbt=document.getElementById('fb-open-txt'); if(fbt) fbt.textContent = FBTXT[lang]||FBTXT.en;
+  var c = CX[lang]||CX.en;
+  var set=function(id,txt){var el=document.getElementById(id);if(el)el.textContent=txt;};
+  set('lbl-pass',c.pass); set('trip-one',c.one); set('trip-round',c.round);
+  set('no-tolls-txt',c.noTolls); set('no-tolls-link',c.tollsLink);
+  var eg={sl:'npr.',en:'e.g.',hr:'npr.',de:'z. B.',es:'p. ej.',it:'es.',cs:'např.',uk:'напр.'}[lang]||'e.g.';
+  var ph=function(id,v){var el=document.getElementById(id);if(el)el.placeholder=eg+' '+v;};
+  ph('km','350'); ph('consumption',lang==='en'?'6.5':'6,5'); ph('vName','VW Golf');
+  var ps=document.getElementById('passengers'); if(ps&&ps.options[0]) ps.options[0].text=c.p1;
+  ['km','consumption'].forEach(function(id){fieldErr(id,'');});
+}
+function fieldErr(id,msg){
+  var inp=document.getElementById(id), box=document.getElementById('err-'+(id==='consumption'?'cons':id));
+  if(box) box.textContent=msg;
+  if(inp){inp.classList.toggle('invalid',!!msg); if(msg) inp.setAttribute('aria-invalid','true'); else inp.removeAttribute('aria-invalid');}
+}
+function readNum(id){
+  var el=document.getElementById(id);
+  if(el.validity&&el.validity.badInput) return NaN;
+  var v=String(el.value).trim().replace(/\s/g,'').replace(',','.');
+  if(v===''||!/^-?\d*\.?\d+$/.test(v)) return NaN;
+  return Number(v);
+}
 function calculate() {
-  var km = parseFloat(document.getElementById('km').value);
-  var cons = parseFloat(document.getElementById('consumption').value);
+  var c = CX[lang]||CX.en, t = T[lang];
+  var kmOne = readNum('km'), cons = readNum('consumption');
+  var okKm = isFinite(kmOne)&&kmOne>0, okCons = isFinite(cons)&&cons>0;
+  fieldErr('km', okKm?'':c.errKm);
+  fieldErr('consumption', okCons?'':c.errCons);
+  if(!okCons){document.getElementById('consumption').focus();}
+  else if(!okKm){document.getElementById('km').focus();}
+  if(!okKm||!okCons){document.getElementById('results').classList.remove('show');return;}
   var ft = document.getElementById('fuelType').value;
   var country = document.getElementById('country').value;
-  var n = parseInt(document.getElementById('passengers').value);
-  var t = T[lang];
-  if(!km||!cons){alert(lang==='en'?'Please enter distance and consumption.':lang==='sl'?'Vnesi razdaljo in porabo.':'Unesi udaljenost i potrošnju.');return;}
-  var pricePerL = prices[country][ft];
-  if(!pricePerL){alert(t.noData);return;}
+  var n = parseInt(document.getElementById('passengers').value,10)||1;
+  var pricePerL = prices[country]&&prices[country][ft];
+  if(!pricePerL){fieldErr('km',t.noData);return;}
+  var km = kmOne*tripMult;
   var litres = (km/100)*cons;
-  var total = litres*pricePerL;
-  var perPerson = total/n;
-  document.getElementById('totalCost').textContent = total.toFixed(2)+' €';
+  var totalCents = Math.round(litres*pricePerL*100);
+  var dec = lang==='en' ? '.' : ',';
+  var nf=function(x,d){return Number(x).toFixed(d).replace('.',dec);};
+  var fmt=function(cents){return nf(cents/100,2)+' €';};
+  document.getElementById('totalCost').textContent = fmt(totalCents);
+  var cname = t.countries[country]||country;
   document.getElementById('costDetail').innerHTML =
-    litres.toFixed(1)+' '+t.litres+' × '+pricePerL.toFixed(3)+' €/l ('+(t.countries[country]||country)+')<br>'+
-    t.distance+': '+km+' km · '+t.cons+': '+cons+' l/100km';
+    esc(nf(litres,1)+' '+t.litres+' × '+nf(pricePerL,3)+' €/l ('+cname+')')+'<br>'+
+    esc(c.used+': '+String(km).replace('.',dec)+' km'+(tripMult===2?' ('+c.roundNote+', 2 × '+String(kmOne).replace('.',dec)+' km)':'')+' · '+t.cons+': '+String(cons).replace('.',dec)+' l/100 km');
   var splitBox = document.getElementById('splitBox');
   if(n>=2){
+    var base=Math.floor(totalCents/n), rest=totalCents-base*n;
     splitBox.innerHTML = Array.from({length:n},function(_,i){
       var el = document.getElementById('name'+i);
-      var name = el&&el.value ? el.value : t.personLabel+' '+(i+1);
-      return '<div class="split-person"><div class="amt">'+perPerson.toFixed(2)+' €</div><div class="nm">'+name+'</div></div>';
+      var name = el&&el.value.trim() ? el.value.trim() : t.personLabel+' '+(i+1);
+      return '<div class="split-person"><div class="amt">'+fmt(base+(i<rest?1:0))+'</div><div class="nm">'+esc(name)+'</div></div>';
     }).join('');
   } else {splitBox.innerHTML='';}
   var res = document.getElementById('results');
@@ -1831,11 +1903,20 @@ function calculate() {
   res.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
-function showTab(name) {
-  var tabs = ['compare','calc','tolls','tips','faq'];
-  document.querySelectorAll('.tab').forEach(function(t,i){t.classList.toggle('active',tabs[i]===name);});
-  document.querySelectorAll('.tab-content').forEach(function(c,i){c.classList.toggle('active',tabs[i]===name);});
+var TABS = ['compare','calc','tolls','tips','faq'];
+function showTab(name, fromHash) {
+  if (TABS.indexOf(name) === -1) name = 'compare';
+  document.querySelectorAll('.tab').forEach(function(t,i){t.classList.toggle('active',TABS[i]===name);t.setAttribute('aria-selected',TABS[i]===name?'true':'false');});
+  document.querySelectorAll('.tab-content').forEach(function(c,i){c.classList.toggle('active',TABS[i]===name);});
+  if (!fromHash) {
+    var cur = (location.hash||'').replace('#','') || 'compare';
+    if (cur !== name) {
+      try { history.pushState(null, '', location.pathname + location.search + (name==='compare' ? '' : '#'+name)); } catch(e) {}
+    }
+  }
 }
+window.addEventListener('popstate', function(){ showTab((location.hash||'').replace('#','')||'compare', true); });
+window.addEventListener('hashchange', function(){ showTab((location.hash||'').replace('#','')||'compare', true); });
 
 document.addEventListener('DOMContentLoaded',function(){
   var urlLang = null;
@@ -1844,6 +1925,7 @@ document.addEventListener('DOMContentLoaded',function(){
   if (['en','sl','hr','de','es','it','cs','uk'].indexOf(urlLang) !== -1) { setLang(urlLang); }
   else if (['en','sl','hr','de','es','it','cs','uk'].indexOf(stored) !== -1) { setLang(stored); }
   else { setLang('en'); }
+  if (location.hash && TABS.indexOf(location.hash.slice(1)) > 0) showTab(location.hash.slice(1), true);
 });
 </script>
 </body>
