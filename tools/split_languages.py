@@ -9,8 +9,10 @@ deploy (netlify.toml), so the language pages always match the sources.
 Standard library only.
 """
 import html
+import json
 import os
 import re
+import subprocess
 import sys
 from datetime import date
 
@@ -131,7 +133,77 @@ def build(src, l, s, secs):
     # language menu opens the same page in the other language
     p = p.replace('onchange="setLang(this.value)"', "onchange=\"location.href='/'+this.value+'/%s'\"" % src)
     p = p.replace(INIT, "setLang('%s');" % l)
+    p = p.replace('aria-label="Language"', 'aria-label="%s"' % LANG_LABEL[l])
     p = p.replace('<option value="%s">' % l, '<option value="%s" selected>' % l, 1)
+    return p
+
+
+LANG_LABEL = {'en': 'Language', 'sl': 'Jezik', 'hr': 'Jezik', 'de': 'Sprache', 'es': 'Idioma', 'it': 'Lingua', 'cs': 'Jazyk', 'uk': 'Мова'}
+NAV = {'en': ['About', 'Weekly price news', 'Travel guides', 'Privacy'], 'sl': ['O TankSmartu', 'Tedenske novice', 'Vodniki za pot', 'Zasebnost'], 'hr': ['O TankSmartu', 'Tjedne vijesti', 'Vodiči za put', 'Privatnost'], 'de': ['Über TankSmart', 'Wöchentliche News', 'Reiseratgeber', 'Datenschutz'], 'es': ['Sobre TankSmart', 'Noticias semanales', 'Guías de viaje', 'Privacidad'], 'it': ['Su TankSmart', 'Notizie settimanali', 'Guide di viaggio', 'Privacy'], 'cs': ['O TankSmartu', 'Týdenní novinky', 'Cestovní průvodci', 'Ochrana soukromí'], 'uk': ['Про TankSmart', 'Щотижневі новини', 'Дорожні поради', 'Конфіденційність']}
+
+
+def texts():
+    """Interface texts from index.html (via tools/dump_texts.js), or None if node is missing."""
+    try:
+        out = subprocess.run(['node', os.path.join(ROOT, 'tools', 'dump_texts.js')], capture_output=True, text=True, check=True).stdout
+        return json.loads(out)
+    except Exception as e:
+        print('split_languages: no prerender (%s)' % e)
+        return None
+
+
+def set_inner(p, el_id, value, as_html=False):
+    """Replace the content of the element with this id (simple elements only)."""
+    v = value if as_html else html.escape(value, quote=False)
+    pat = re.compile(r'(<([a-z0-9]+)\b[^>]*\bid="%s"[^>]*>)(.*?)(</\2>)' % re.escape(el_id), re.S)
+    return pat.sub(lambda m: m.group(1) + v + m.group(4), p, count=1)
+
+
+def prerender(p, l, src, D):
+    """Write the language's texts into the static HTML, so the page reads right before JavaScript runs."""
+    if not D:
+        return p
+    t = D['T'][l]
+    for el_id, kind, key in re.findall(r"document\.getElementById\('([\w-]+)'\)\.(textContent|innerHTML) = t\.(\w+);", src):
+        if isinstance(t.get(key), str):
+            p = set_inner(p, el_id, t[key], kind == 'innerHTML')
+    for el_id, key in (('hub-line', 'hubLine'), ('ev-line', 'evLine')):
+        if t.get(key):
+            p = set_inner(p, el_id, t[key], True)
+    if t.get('noticePrices'):
+        p = set_inner(p, 'notice-prices', t['noticePrices'], True)
+        p = set_inner(p, 'price-date', re.split(r'<br>', t['noticePrices'])[0].split(' · ')[0])
+    c = (D.get('CX') or {}).get(l) or {}
+    for el_id, key in (('lbl-pass', 'pass'), ('trip-one', 'one'), ('trip-round', 'round'), ('no-tolls-txt', 'noTolls'), ('no-tolls-link', 'tollsLink')):
+        if c.get(key):
+            p = set_inner(p, el_id, c[key])
+    f = (D.get('fbTexts') or {}).get(l) or {}
+    for el_id, key in (('fb-title', 'title'), ('fb-shot-btn', 'shot'), ('fb-cancel-btn', 'cancel'), ('fb-submit-btn', 'submit'), ('fb-thanks', 'thanks')):
+        if f.get(key):
+            p = set_inner(p, el_id, f[key])
+    if (D.get('FBTXT') or {}).get(l):
+        p = set_inner(p, 'fb-open-txt', D['FBTXT'][l])
+    for el_id, name in zip(('about-link', 'blog-link', 'guides-link', 'privacy-link'), NAV[l]):
+        p = set_inner(p, el_id, name)
+    # fuel options and search placeholder
+    for v, key in (('b95', 'f95'), ('b98', 'f98'), ('diesel', 'fd')):
+        if t.get(key):
+            p = re.sub(r'(<option value="%s"[^>]*>)[^<]*(</option>)' % v, lambda m: m.group(1) + html.escape(t[key], quote=False) + m.group(2), p)
+    if t.get('searchPh'):
+        p = re.sub(r'(id="priceSearch"[^>]*placeholder=")[^"]*', lambda m: m.group(1) + html.escape(t['searchPh']), p, count=1)
+        p = set_inner(p, 'lbl-search', re.sub(r'(\.+|…)$', '', t['searchPh']))
+    if isinstance(t.get('pass'), list):
+        opts = list(t['pass'])
+        if c.get('p1'):
+            opts[0] = c['p1']
+        for i, txt in enumerate(opts):
+            p = re.sub(r'(<option value="%d"[^>]*>)[^<]*(</option>)' % (i + 1), lambda m: m.group(1) + html.escape(txt, quote=False) + m.group(2), p, count=1)
+    eg = {'sl': 'npr.', 'en': 'e.g.', 'hr': 'npr.', 'de': 'z. B.', 'es': 'p. ej.', 'it': 'es.', 'cs': 'např.', 'uk': 'напр.'}[l]
+    for el_id, v in (('km', '350'), ('consumption', '6.5' if l == 'en' else '6,5'), ('vName', 'VW Golf')):
+        p = re.sub(r'(id="%s"[^>]*placeholder=")[^"]*' % el_id, lambda m: m.group(1) + eg + ' ' + v, p, count=1)
+    a = (D.get('ARIA') or {}).get(l)
+    if a:
+        p = p.replace('aria-label="Close"', 'aria-label="%s"' % a[1]).replace('aria-label="trip"', 'aria-label="%s"' % a[2])
     return p
 
 
@@ -150,7 +222,7 @@ IDESC = {
 }
 
 
-def build_index(s, l):
+def build_index(s, l, D=None):
     """/<lang>/index.html: the home page with that language fixed (English stays at /)."""
     m = re.search(r"var TITLES = \{(.*?)\};", s, re.S)
     tm = re.search(r"\b%s:'((?:[^'\\]|\\.)*)'" % l, m.group(1)) if m else None
@@ -169,7 +241,9 @@ def build_index(s, l):
     p = p.replace('<a href="/" class="logo"', '<a href="%s" class="logo"' % home(l), 1)
     p = p.replace('<option value="%s">' % l, '<option value="%s" selected>' % l, 1)
     p = p.replace('</head>', '<script>window.TS_PAGE_LANG=%r;</script>\n</head>' % l, 1)
-    return p
+    p = p.replace('aria-label="Language"', 'aria-label="%s"' % LANG_LABEL[l])
+    m2 = re.search(r'function applyLang\(\) \{.*?\n\}', s, re.S)
+    return prerender(p, l, m2.group(0) if m2 else '', D)
 
 
 def redirects(pages):
@@ -226,11 +300,17 @@ def main():
             write('%s/%s' % (l, src), build(src, l, s, secs))
             n += 1
     idx = read('index.html')
+    D = texts()
     if 'var TITLES = {' in idx:
         for l in LANGS:
             if l != 'en':
-                write('%s/index.html' % l, build_index(idx, l))
+                write('%s/index.html' % l, build_index(idx, l, D))
                 n += 1
+        # the root page is English: write the English texts into its static HTML too
+        m2 = re.search(r'function applyLang\(\) \{.*?\n\}', idx, re.S)
+        root = prerender(idx, 'en', m2.group(0) if m2 else '', D)
+        if root != idx:
+            write('index.html', root)
     write('_redirects', redirects(pages))
     sm = sitemap(pages)
     write('sitemap.xml', sm)

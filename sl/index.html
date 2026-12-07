@@ -259,7 +259,7 @@ input.invalid{border-color:var(--red)!important}
     <span class="logo-text">Tank<span class="accent">Smart</span></span>
   </a>
   <div class="lang-select-wrap">
-    <select class="lang-select" id="lang-select" aria-label="Language" onchange="goLang(this.value)">
+    <select class="lang-select" id="lang-select" aria-label="Jezik" onchange="goLang(this.value)">
       <option value="en">English</option>
       <option value="sl" selected>Slovenščina</option>
       <option value="hr">Hrvatski / Srpski / Bosanski</option>
@@ -294,7 +294,7 @@ input.invalid{border-color:var(--red)!important}
     <div class="pwa-cta-desc" id="pwa-desc"></div>
   </div>
   <button class="pwa-cta-btn" id="pwa-btn" style="display:none"></button>
-  <button class="pwa-cta-x" id="pwa-x" aria-label="Close">×</button>
+  <button class="pwa-cta-x" id="pwa-x" aria-label="Zapri">×</button>
 </div>
 <div class="tab-content active" id="content-compare">
   <div class="card">
@@ -302,7 +302,7 @@ input.invalid{border-color:var(--red)!important}
     <select id="fuelTypeCompare" aria-labelledby="lbl-fueltype" onchange="renderPrices();renderHeroStat()">
       <option value="b95">Bencin 95</option>
       <option value="b98">Bencin 98/100</option>
-      <option value="diesel">Diesel</option>
+      <option value="diesel">Dizel</option>
     </select>
     <label for="priceSearch" id="lbl-search" class="search-label">Poišči državo</label>
     <input type="text" id="priceSearch" class="search-input" placeholder="Poišči državo..." oninput="renderPrices()">
@@ -310,15 +310,15 @@ input.invalid{border-color:var(--red)!important}
       <span class="calc-cta-icon" aria-hidden="true">🧮</span>
       <span class="calc-cta-text">
         <span class="calc-cta-title" id="cta-title">Koliko te bo stala pot?</span>
-        <span class="calc-cta-desc" id="cta-desc"></span>
+        <span class="calc-cta-desc" id="cta-desc">Izračunaj strošek goriva in ga po želji razdeli med sopotnike.</span>
       </span>
       <span class="calc-cta-btn" id="cta-btn" aria-hidden="true">Izračunaj</span>
     </button>
-    <p class="price-date" id="price-date"></p>
+    <p class="price-date" id="price-date">Cene nazadnje posodobljene: 2. 12. 2026</p>
     <div id="pricesGrid"></div>
-    <a class="ev-line" id="hub-line" href="/en/countries.html"></a>
-    <a class="ev-line" id="ev-line" href="/en/ev-charging.html"></a>
-    <p class="notice" id="notice-prices"></p>
+    <a class="ev-line" id="hub-line" href="/en/countries.html">🗺️ Vsaka država posebej: <b>cene, kje natočiti, cestnine in pravila →</b></a>
+    <a class="ev-line" id="ev-line" href="/en/ev-charging.html">⚡ Voziš električni avto? <b>Zemljevid polnilnic in kako plačati →</b></a>
+    <p class="notice" id="notice-prices">Cene nazadnje posodobljene: 2. 12. 2026 · Cene posodabljam vsak teden<br>Vir: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">tedenski naftni bilten Evropske komisije</a> in nacionalni viri, npr. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Prikazani znesek je ocena za 50 l, ne strošek polnjenja rezervoarja tvojega vozila.</p>
   </div>
 </div>
 
@@ -342,7 +342,7 @@ input.invalid{border-color:var(--red)!important}
         <select id="fuelType" aria-labelledby="lbl-ftype" onchange="liveRecalc()">
           <option value="b95">Bencin 95</option>
           <option value="b98">Bencin 98/100</option>
-          <option value="diesel">Diesel</option>
+          <option value="diesel">Dizel</option>
         </select>
       </div>
     </div>
@@ -352,14 +352,15 @@ input.invalid{border-color:var(--red)!important}
     <label id="lbl-km">Razdalja (km)</label>
     <input type="text" id="km" aria-labelledby="lbl-km" oninput="fieldErr(this.id,'');liveRecalc()" aria-describedby="err-km" placeholder="npr. 350" inputmode="numeric" autocomplete="off">
     <div class="field-err" id="err-km" role="alert"></div>
-    <div class="trip-toggle" role="group" aria-label="trip" id="trip-group">
+    <div class="trip-toggle" role="group" aria-label="Trip direction" id="trip-group">
       <button type="button" class="trip-opt active" id="trip-one" aria-pressed="true" onclick="setTrip(1)">V eno smer</button>
       <button type="button" class="trip-opt" id="trip-round" aria-pressed="false" onclick="setTrip(2)">Tja in nazaj</button>
     </div>
     <label id="lbl-country">Kje točiš gorivo?</label>
-    <select id="country" aria-labelledby="lbl-country" onchange="liveRecalc()"></select>
+    <select id="country" aria-labelledby="lbl-country" aria-describedby="err-price" onchange="liveRecalc()"></select>
+    <div class="field-err" id="err-price" role="alert"></div>
     <hr class="divider">
-    <label id="lbl-pass">Število potnikov (delitev stroška)</label>
+    <label id="lbl-pass">Koliko vas je v avtu? (štejejo vsi, tudi kdor vozi)</label>
     <select id="passengers" aria-labelledby="lbl-pass" onchange="updateNames();liveRecalc()">
       <option value="1" selected>1 oseba</option>
       <option value="2">2 osebi</option>
@@ -415,10 +416,10 @@ input.invalid{border-color:var(--red)!important}
 <div class="kofi-cta">
   <span class="kofi-cta-icon">☕</span>
   <div class="kofi-cta-text">
-    <div class="kofi-cta-title" id="kofi-title">Help me build the app</div>
-    <div class="kofi-cta-desc" id="kofi-desc">The site stays free. I'm raising funds for an Android and iOS app.</div>
+    <div class="kofi-cta-title" id="kofi-title">Pomagaj mi do aplikacije</div>
+    <div class="kofi-cta-desc" id="kofi-desc">Stran ostaja brezplačna. Zbiram za razvoj aplikacije za Android in iOS.</div>
   </div>
-  <a href="https://ko-fi.com/tanksmart" target="_blank" rel="noopener" class="kofi-cta-btn" id="kofi-btn">Support</a>
+  <a href="https://ko-fi.com/tanksmart" target="_blank" rel="noopener" class="kofi-cta-btn" id="kofi-btn">Podpri</a>
 </div>
 </main>
 
@@ -426,14 +427,14 @@ input.invalid{border-color:var(--red)!important}
   <div class="movers" style="text-align:left;margin-bottom:18px">
     <div id="moverChips"></div>
   </div>
-  <p id="footer-about" style="font-size:0.85rem;color:var(--text2);line-height:1.6;margin-bottom:10px"></p>
-  <nav class="ft-nav"><a href="/en/about.html" id="about-link">About</a><a href="/en/blog.html" id="blog-link">Weekly price news</a><a href="/en/guides.html" id="guides-link">Travel guides</a><a href="/en/privacy.html" id="privacy-link">Privacy</a></nav>
+  <p id="footer-about" style="font-size:0.85rem;color:var(--text2);line-height:1.6;margin-bottom:10px">TankSmart je brezplačen kalkulator cen goriva in stroškov poti za vso Evropo, posodobljen vsak teden.</p>
+  <nav class="ft-nav"><a href="/en/about.html" id="about-link">O TankSmartu</a><a href="/en/blog.html" id="blog-link">Tedenske novice</a><a href="/en/guides.html" id="guides-link">Vodniki za pot</a><a href="/en/privacy.html" id="privacy-link">Zasebnost</a></nav>
   <p style="font-size:0.78rem;color:var(--text3);margin-top:16px">
-    <span id="footer-contact-label"></span> <a href="mailto:tank-smart@pm.me" style="color:var(--orange);text-decoration:none">tank-smart@pm.me</a>
+    <span id="footer-contact-label">Vprašanja, predlogi ali napačna cena?</span> <a href="mailto:tank-smart@pm.me" style="color:var(--orange);text-decoration:none">tank-smart@pm.me</a>
   </p>
 </footer>
 
-<button class="fb-btn" id="fb-open-btn" onclick="fbOpen()">💬 <span id="fb-open-txt">Feedback</span></button>
+<button class="fb-btn" id="fb-open-btn" onclick="fbOpen()">💬 <span id="fb-open-txt">Mnenje</span></button>
 
 <div class="fb-overlay" id="fb-overlay" onclick="if(event.target===this)fbClose()">
   <div class="fb-modal">
@@ -665,7 +666,7 @@ var T = {
     noticeCalc:'Cene so informativne. Pred potjo preveri aktualne cene.',
     hubLine:'🗺️ Vsaka država posebej: <b>cene, kje natočiti, cestnine in pravila →</b>',
     evLine:'⚡ Voziš električni avto? <b>Zemljevid polnilnic in kako plačati →</b>',
-    noticePrices:'Cene nazadnje posodobljene: 2. 12. 2026 · Cene posodabljam vsak teden<br>Vir: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">tedenski naftni bilten Evropske komisije</a> in nacionalni viri, npr. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Poln tank (50L) je povprečna ocena za orientacijo, ne dejanska kapaciteta tvojega vozila.',
+    noticePrices:'Cene nazadnje posodobljene: 2. 12. 2026 · Cene posodabljam vsak teden<br>Vir: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">tedenski naftni bilten Evropske komisije</a> in nacionalni viri, npr. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Prikazani znesek je ocena za 50 l, ne strošek polnjenja rezervoarja tvojega vozila.',
     cheapest:'najcenejše', priciest:'najdražje',
     roadLabel:'Zunaj avtoceste', mwLabel:'Avtocesta ~',
     vsLastWeek:'v primerjavi s prejšnjim tednom',
@@ -761,7 +762,7 @@ var T = {
     noticeCalc:'Prices are indicative. Always verify current prices before your trip.',
     hubLine:'🗺️ Country guides: <b>fuel prices, where to fill up, tolls and driving rules →</b>',
     evLine:'⚡ Driving an electric car? <b>Find chargers and learn how to pay →</b>',
-    noticePrices:'Prices last updated: 2 Dec 2026 · Updated weekly<br>Sources: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">Weekly Oil Bulletin of the European Commission</a> and national sources, e.g. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Full tank (50L) is an average estimate for reference, not your vehicle\'s actual capacity.',
+    noticePrices:'Prices last updated: 2 Dec 2026 · Updated weekly<br>Sources: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">Weekly Oil Bulletin of the European Commission</a> and national sources, e.g. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* The amount shown is an estimate for 50 l, not the cost of filling your own car\'s tank.',
     cheapest:'cheapest', priciest:'priciest',
     roadLabel:'Off the motorway', mwLabel:'Motorway ~',
     vsLastWeek:'vs. last week',
@@ -855,7 +856,7 @@ var T = {
     noticeCalc:'Cijene su informativne. Provjeri aktualne cijene prije puta.',
     hubLine:'🗺️ Svaka država zasebno: <b>cijene, gdje natočiti, cestarine i pravila →</b>',
     evLine:'⚡ Voziš električni auto? <b>Karta punionica i kako platiti →</b>',
-    noticePrices:'Cijene zadnji put ažurirane: 2. 12. 2026. · Ažuriranje jednom tjednom<br>Izvor: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">tjedni bilten o nafti Europske komisije</a> i nacionalni izvori, npr. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Pun tank (50L) je prosječna procjena za orijentaciju, ne stvarni kapacitet tvog vozila.',
+    noticePrices:'Cijene zadnji put ažurirane: 2. 12. 2026. · Ažuriranje jednom tjednom<br>Izvor: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">tjedni bilten o nafti Europske komisije</a> i nacionalni izvori, npr. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Prikazani iznos je procjena za 50 l, a ne trošak punjenja spremnika tvog vozila.',
     cheapest:'najjeftinije', priciest:'najskuplje',
     roadLabel:'Izvan autoceste', mwLabel:'Autocesta ~',
     vsLastWeek:'u odnosu na prošlu sedmicu',
@@ -951,7 +952,7 @@ var T = {
     noticeCalc:'Die Preise sind Richtwerte. Prüfe vor der Fahrt die aktuellen Preise.',
     hubLine:'🗺️ Länderratgeber: <b>Spritpreise, Tanktipps, Maut und Verkehrsregeln →</b>',
     evLine:'⚡ Du fährst elektrisch? <b>Ladesäulen finden und richtig bezahlen →</b>',
-    noticePrices:'Preise zuletzt aktualisiert: 2.12.2026 · Wöchentliche Aktualisierung<br>Quellen: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">wöchentliches Öl-Bulletin der Europäischen Kommission</a> und nationale Quellen, z. B. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Die Angabe für eine volle Tankfüllung (50L) ist ein Durchschnittswert zur Orientierung, nicht das tatsächliche Volumen deines Fahrzeugs.',
+    noticePrices:'Preise zuletzt aktualisiert: 2.12.2026 · Wöchentliche Aktualisierung<br>Quellen: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">wöchentliches Öl-Bulletin der Europäischen Kommission</a> und nationale Quellen, z. B. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Der angezeigte Betrag ist eine Schätzung für 50 l, nicht die Kosten für eine Tankfüllung deines Fahrzeugs.',
     cheapest:'günstigste', priciest:'teuerste',
     roadLabel:'Abseits der Autobahn', mwLabel:'Autobahn ~',
     vsLastWeek:'im Vergleich zur Vorwoche',
@@ -1047,7 +1048,7 @@ var T = {
     noticeCalc:'Los precios son orientativos. Verifica los precios actuales antes de tu viaje.',
     hubLine:'🗺️ Cada país en su página: <b>precios, dónde repostar, peajes y normas →</b>',
     evLine:'⚡ ¿Conduces un eléctrico? <b>Encuentra puntos de recarga y consulta cómo pagar →</b>',
-    noticePrices:'Precios actualizados por última vez: 2/12/2026 · Actualización semanal<br>Fuentes: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">boletín petrolero semanal de la Comisión Europea</a> y fuentes nacionales, p. ej. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* El depósito lleno (50L) es una estimación media de referencia, no la capacidad real de tu vehículo.',
+    noticePrices:'Precios actualizados por última vez: 2/12/2026 · Actualización semanal<br>Fuentes: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">boletín petrolero semanal de la Comisión Europea</a> y fuentes nacionales, p. ej. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* El importe que ves es una estimación para 50 l, no lo que cuesta llenar el depósito de tu vehículo.',
     cheapest:'más barato', priciest:'más caro',
     roadLabel:'Fuera de autopista', mwLabel:'Autopista ~',
     vsLastWeek:'respecto a la semana pasada',
@@ -1142,7 +1143,7 @@ var T = {
     noticeCalc:'I prezzi sono indicativi. Verifica i prezzi attuali prima del viaggio.',
     hubLine:'🗺️ Ogni paese nella sua pagina: <b>prezzi, dove fare il pieno, pedaggi e regole →</b>',
     evLine:'⚡ Guidi un\'auto elettrica? <b>Trova le colonnine e scopri come pagare →</b>',
-    noticePrices:'Prezzi aggiornati l\'ultima volta: 2/12/2026 · Aggiornamento settimanale<br>Fonti: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">bollettino petrolifero settimanale della Commissione europea</a> e fonti nazionali, ad es. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Il pieno (50L) è una stima media di riferimento, non la capacità reale del tuo veicolo.',
+    noticePrices:'Prezzi aggiornati l\'ultima volta: 2/12/2026 · Aggiornamento settimanale<br>Fonti: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">bollettino petrolifero settimanale della Commissione europea</a> e fonti nazionali, ad es. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* L\'importo indicato è una stima per 50 l, non il costo del pieno del tuo veicolo.',
     cheapest:'più economico', priciest:'più caro',
     roadLabel:'Fuori autostrada', mwLabel:'Autostrada ~',
     vsLastWeek:'rispetto alla settimana scorsa',
@@ -1237,7 +1238,7 @@ var T = {
     noticeCalc:'Ceny jsou orientační. Před cestou si ověř aktuální ceny.',
     hubLine:'🗺️ Každá země zvlášť: <b>ceny, kde tankovat, mýto a pravidla →</b>',
     evLine:'⚡ Jezdíš elektromobilem? <b>Kde dobít a jak zaplatit →</b>',
-    noticePrices:'Ceny naposledy aktualizovány: 2. 12. 2026 · Aktualizace jednou týdně<br>Zdroje: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">týdenní ropný bulletin Evropské komise</a> a národní zdroje, např. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Plná nádrž (50L) je průměrný odhad pro orientaci, nikoli skutečný objem tvého vozidla.',
+    noticePrices:'Ceny naposledy aktualizovány: 2. 12. 2026 · Aktualizace jednou týdně<br>Zdroje: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">týdenní ropný bulletin Evropské komise</a> a národní zdroje, např. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Zobrazená částka je odhad pro 50 l, ne cena za natankování plné nádrže tvého vozidla.',
     cheapest:'nejlevnější', priciest:'nejdražší',
     roadLabel:'Mimo dálnici', mwLabel:'Dálnice ~',
     vsLastWeek:'ve srovnání s minulým týdnem',
@@ -1332,7 +1333,7 @@ var T = {
     noticeCalc:'Ціни орієнтовні. Перед поїздкою перевір актуальні ціни.',
     hubLine:'🗺️ Кожна країна окремо: <b>ціни, де заправитися, платні дороги і правила →</b>',
     evLine:'⚡ Їздиш на електромобілі? <b>Де зарядитися і як оплатити заряджання →</b>',
-    noticePrices:'Ціни востаннє оновлено: 02.12.2026 · Оновлення щотижня<br>Джерела: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">щотижневий нафтовий бюлетень Європейської комісії</a> та національні джерела, напр. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Повний бак (50л) це середня орієнтовна оцінка, а не реальний об\'єм бака твого автомобіля.',
+    noticePrices:'Ціни востаннє оновлено: 02.12.2026 · Оновлення щотижня<br>Джерела: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">щотижневий нафтовий бюлетень Європейської комісії</a> та національні джерела, напр. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Показана сума це оцінка для 50 л, а не вартість заправки повного бака твого авто.',
     cheapest:'найдешевше', priciest:'найдорожче',
     roadLabel:'Поза автомагістраллю', mwLabel:'Автомагістраль ~',
     vsLastWeek:'порівняно з минулим тижнем',
@@ -1854,9 +1855,9 @@ var CX = {
 };
 var tripMult = 1;
 function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var calcDone = false;
 function liveRecalc(){
-  var r=document.getElementById('results');
-  if(r && r.classList.contains('show')) calculate(true);
+  if(calcDone) calculate(true);
 }
 function setTrip(m){
   tripMult = m;
@@ -1897,6 +1898,7 @@ function readNum(id){
 }
 function calculate(quiet) {
   var c = CX[lang]||CX.en, t = T[lang];
+  if(!quiet) calcDone = true;
   var kmOne = readNum('km'), cons = readNum('consumption');
   var okKm = isFinite(kmOne)&&kmOne>0, okCons = isFinite(cons)&&cons>0;
   fieldErr('km', okKm?'':c.errKm);
@@ -1908,7 +1910,9 @@ function calculate(quiet) {
   var country = document.getElementById('country').value;
   var n = parseInt(document.getElementById('passengers').value,10)||1;
   var pricePerL = prices[country]&&prices[country][ft];
-  if(!pricePerL){fieldErr('km',t.noData);return;}
+  var ep=document.getElementById('err-price');
+  if(!pricePerL){ if(ep) ep.textContent=t.noData; document.getElementById('results').classList.remove('show'); return; }
+  if(ep) ep.textContent='';
   var km = kmOne*tripMult;
   var litres = (km/100)*cons;
   var totalCents = Math.round(litres*pricePerL*100);
