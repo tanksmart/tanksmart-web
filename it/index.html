@@ -1819,6 +1819,8 @@ function loadVehicle(i) {
   document.getElementById('consumption').value = lang==='en' ? String(v.cons) : String(v.cons).replace('.',',');
   document.getElementById('fuelType').value = v.ft;
   document.querySelectorAll('.v-chip').forEach(function(c,j){c.classList.toggle('selected',j===i);});
+  fieldErr('consumption','');
+  liveRecalc();
 }
 
 var CX = {
@@ -1900,7 +1902,7 @@ function calculate(quiet) {
   document.getElementById('totalCost').textContent = fmt(totalCents);
   var cname = t.countries[country]||country;
   document.getElementById('costDetail').innerHTML =
-    esc(nf(litres,1)+' '+t.litres+' × '+nf(pricePerL,3)+' €/l ('+cname+')')+'<br>'+
+    esc('≈ '+nf(litres,2)+' '+t.litres+' × '+nf(pricePerL,3)+' €/l ('+cname+')')+'<br>'+
     esc(c.used+': '+String(km).replace('.',dec)+' km'+(tripMult===2?' ('+c.roundNote+', 2 × '+String(kmOne).replace('.',dec)+' km)':'')+' · '+t.cons+': '+String(cons).replace('.',dec)+' l/100 km');
   var splitBox = document.getElementById('splitBox');
   if(n>=2){

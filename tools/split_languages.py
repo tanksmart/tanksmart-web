@@ -135,6 +135,18 @@ def build(src, l, s, secs):
     p = p.replace(INIT, "setLang('%s');" % l)
     p = p.replace('aria-label="Language"', 'aria-label="%s"' % LANG_LABEL[l])
     p = p.replace('<option value="%s">' % l, '<option value="%s" selected>' % l, 1)
+    # static texts in the language of the page (JavaScript sets the same texts again)
+    pt = page_texts(src)
+    if pt.get('back') and pt['back'].get(l):
+        p = set_inner(p, 'back-link', pt['back'][l])
+    if pt.get('kofi') and pt['kofi'].get(l):
+        k = pt['kofi'][l]
+        for el_id, key in (('kofi-title', 'title'), ('kofi-desc', 'desc'), ('kofi-btn', 'btn')):
+            if k.get(key):
+                p = set_inner(p, el_id, k[key])
+    for el_id, key in (('privacy-link', 'pl'), ('guides-link', 'gl')):
+        if pt.get(key) and pt[key].get(l):
+            p = set_inner(p, el_id, pt[key][l])
     return p
 
 
@@ -205,6 +217,19 @@ def prerender(p, l, src, D):
     if a:
         p = p.replace('aria-label="Close"', 'aria-label="%s"' % a[1]).replace('aria-label="trip"', 'aria-label="%s"' % a[2])
     return p
+
+
+_PT = {}
+
+
+def page_texts(src):
+    if src not in _PT:
+        try:
+            out = subprocess.run(['node', os.path.join(ROOT, 'tools', 'page_texts.js'), os.path.join(ROOT, src)], capture_output=True, text=True, check=True).stdout
+            _PT[src] = json.loads(out)
+        except Exception:
+            _PT[src] = {}
+    return _PT[src]
 
 
 def home(l):
