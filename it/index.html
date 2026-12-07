@@ -275,7 +275,7 @@ input.invalid{border-color:var(--red)!important}
 
 <div class="hero">
   <h1 id="hero-title"><span>TankSmart</span>: cene goriva po Evropi</h1>
-  <p id="hero-sub">Primerjaj cene, izračunaj strošek poti in najdi, kje je najcenejše točenje.</p>
+  <p id="hero-sub">Primerjaj cene goriva po Evropi. Poglej, kje se najbolj splača natočiti, in izračunaj strošek poti.</p>
 </div>
 
 <div class="tabs">
@@ -324,7 +324,7 @@ input.invalid{border-color:var(--red)!important}
 
 <div class="tab-content" id="content-calc">
   <div class="card">
-    <div class="card-title" id="lbl-vehicle">Vaše vozilo</div>
+    <div class="card-title" id="lbl-vehicle">Vozilo</div>
     <label id="lbl-vname">Ime vozila (neobvezno)</label>
     <div class="vehicle-row">
       <input type="text" id="vName" placeholder="npr. VW Golf">
@@ -356,7 +356,7 @@ input.invalid{border-color:var(--red)!important}
       <button type="button" class="trip-opt active" id="trip-one" aria-pressed="true" onclick="setTrip(1)">V eno smer</button>
       <button type="button" class="trip-opt" id="trip-round" aria-pressed="false" onclick="setTrip(2)">Tja in nazaj</button>
     </div>
-    <label id="lbl-country">Država točenja</label>
+    <label id="lbl-country">Kje točiš gorivo?</label>
     <select id="country" aria-labelledby="lbl-country" onchange="liveRecalc()"></select>
     <hr class="divider">
     <label id="lbl-pass">Število potnikov (delitev stroška)</label>
@@ -385,8 +385,8 @@ input.invalid{border-color:var(--red)!important}
 
 <div class="tab-content" id="content-tolls">
   <div class="card">
-    <div class="card-title" id="lbl-tolls">🛣️ Cestnine & vinjete</div>
-    <p style="font-size:0.8rem;color:var(--text2);margin-bottom:14px" id="toll-subtitle">Stroški avtocest za osebna vozila · Posodobljeno november 2026</p>
+    <div class="card-title" id="lbl-tolls">🛣️ Cestnine in vinjete</div>
+    <p style="font-size:0.8rem;color:var(--text2);margin-bottom:14px" id="toll-subtitle">Stroški avtocest za osebna vozila · Posodobljeno novembra 2026</p>
     <input type="text" id="tollSearch" class="search-input" placeholder="Poišči državo..." oninput="renderTolls()">
     <div class="toll-filter">
       <button class="toll-btn active" onclick="filterTolls('all',this)" id="toll-btn-all">Vse</button>
@@ -395,7 +395,7 @@ input.invalid{border-color:var(--red)!important}
       <button class="toll-btn" onclick="filterTolls('toll',this)" id="toll-btn-toll">🟠 Cestnina</button>
     </div>
     <div id="toll-grid-wrap"></div>
-    <p class="notice" style="margin-top:12px" id="toll-footer">Podatki veljavni za osebna vozila · Posodobljeno november 2026 · Cene se lahko spremenijo</p>
+    <p class="notice" style="margin-top:12px" id="toll-footer">Podatki veljavni za osebna vozila · Posodobljeno novembra 2026 · Cene se lahko spremenijo</p>
   </div>
 </div>
 
@@ -445,7 +445,7 @@ input.invalid{border-color:var(--red)!important}
       <input type="hidden" name="lang" id="fb-lang-field" value="en">
       <textarea name="message" id="fb-message" placeholder="Napiši sem..." required></textarea>
       <div class="fb-row">
-        <button type="button" class="fb-shot-btn" id="fb-shot-btn" onclick="fbCaptureShot()">📸 Dodaj screenshot strani</button>
+        <button type="button" class="fb-shot-btn" id="fb-shot-btn" onclick="fbCaptureShot()">📸 Dodaj posnetek zaslona</button>
       </div>
       <img class="fb-shot-preview" id="fb-shot-preview" alt="screenshot preview">
       <input type="file" name="screenshot" id="fb-shot-file" accept="image/png" style="display:none">
@@ -648,7 +648,7 @@ var tolls = [
 var T = {
   sl:{
     heroTitle:'<span>TankSmart</span>: cene goriva po Evropi',
-    heroSub:'Primerjaj cene, izračunaj strošek poti in najdi, kje je najcenejše točenje.',
+    heroSub:'Primerjaj cene goriva po Evropi. Poglej, kje se najbolj splača natočiti, in izračunaj strošek poti.',
     heroStatLabel:'danes v Evropi',
     heroCheapestWord:'Najcenejši',
     heroRiseLabel:'največja podražitev ta teden',
@@ -656,25 +656,25 @@ var T = {
     heroNoRise:'nikjer se ni podražilo',
     heroNoDrop:'nikjer se ni pocenilo',
     tabCompare:'🗺 Primerjava cen', tabCalc:'🧮 Kalkulator poti', tabTolls:'🛣️ Cestnine', tabTips:'💡 Koristno vedeti', tabFaq:'❓ FAQ',
-    lblFueltype:'Vrsta goriva', lblVehicle:'Vaše vozilo', lblVname:'Ime vozila (neobvezno)',
+    lblFueltype:'Vrsta goriva', lblVehicle:'Vozilo', lblVname:'Ime vozila (neobvezno)',
     btnSaveV:'Shrani', lblCons:'Poraba (L/100km)', lblFtype:'Vrsta goriva',
-    lblTrip:'Podrobnosti poti', lblKm:'Razdalja (km)', lblCountry:'Država točenja',
+    lblTrip:'Podrobnosti poti', lblKm:'Razdalja (km)', lblCountry:'Kje točiš gorivo?',
     lblPass:'Število potnikov (delitev stroška)',
     pass:['1 (sam/a)','2 osebi','3 osebe','4 osebe','5 oseb','6 oseb'],
     btnCalc:'Izračunaj', lblTotal:'Skupni strošek goriva',
     noticeCalc:'Cene so informativne. Pred potjo preveri aktualne cene.',
     hubLine:'🗺️ Vsaka država posebej: <b>cene, kje natočiti, cestnine in pravila →</b>',
     evLine:'⚡ Voziš električni avto? <b>Zemljevid polnilnic in kako plačati →</b>',
-    noticePrices:'Cene nazadnje posodobljene: 2. dec 2026 · Posodobitev enkrat tedensko<br>Vir: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">tedenski naftni bilten Evropske komisije</a> in nacionalni viri, npr. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Poln tank (50L) je povprečna ocena za orientacijo, ne dejanska kapaciteta tvojega vozila.',
+    noticePrices:'Cene nazadnje posodobljene: 2. dec 2026 · Cene posodabljam vsak teden<br>Vir: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">tedenski naftni bilten Evropske komisije</a> in nacionalni viri, npr. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Poln tank (50L) je povprečna ocena za orientacijo, ne dejanska kapaciteta tvojega vozila.',
     cheapest:'najcenejše', priciest:'najdražje',
-    roadLabel:'Navadna cesta', mwLabel:'Avtocesta ~',
+    roadLabel:'Zunaj avtoceste', mwLabel:'Avtocesta ~',
     vsLastWeek:'v primerjavi s prejšnjim tednom',
     ctaTitle:'Koliko te bo stala pot?', ctaDesc:'Izračunaj strošek goriva in ga po želji razdeli med sopotnike.', ctaBtn:'Izračunaj',
     kofiTitle:'Pomagaj mi do aplikacije', kofiDesc:'Stran ostaja brezplačna. Zbiram za razvoj aplikacije za Android in iOS.', kofiBtn:'Podpri',
     tank50:'ocena za 50 l',
     personLabel:'Oseba', litres:'litrov', distance:'Razdalja', cons:'Poraba',
     noData:'Ni podatka za to vrsto goriva.',
-    f95:'Bencin 95', f98:'Bencin 98/100', fd:'Diesel',
+    f95:'Bencin 95', f98:'Bencin 98/100', fd:'Dizel',
     tipsTitle:'💡 Koristno vedeti',
     tips:[
       {flag:'🇦🇱',c:'Albanija',t:'Prava avtocestna mreža je še zelo omejena, zato razlike med lokacijami niso velike. Cene so opazno višje v bližini meje z Grčijo.'},
@@ -718,15 +718,15 @@ var T = {
       {flag:'🇺🇦',c:'Ukrajina',t:'Zaradi vojne so cene izjemno nestanovitne in se lahko spremenijo iz dneva v dan, ponekod prihaja tudi do pomanjkanja goriva. Cena na strani je zgolj trenutni okviren podatek.'},
       {flag:'🇬🇧',c:'Velika Britanija',t:'Cene se med supermarketi (Tesco, Asda) in avtocestnimi servisi lahko razlikujejo tudi za 20+ penijev na liter. Supermarketi so skoraj vedno cenejši.'}
     ],
-    tollTitle:'🛣️ Cestnine & vinjete', tollSub:'Stroški avtocest za osebna vozila · Posodobljeno november 2026',
-    tollFooter:'Podatki veljavni za osebna vozila · Posodobljeno november 2026 · Cene se lahko spremenijo',
+    tollTitle:'🛣️ Cestnine in vinjete', tollSub:'Stroški avtocest za osebna vozila · Posodobljeno novembra 2026',
+    tollFooter:'Podatki veljavni za osebna vozila · Posodobljeno novembra 2026 · Cene se lahko spremenijo',
     tollAll:'Vse', tollFree:'🟢 Brezplačno', tollVignette:'🔵 Vinjeta', tollToll:'🟠 Cestnina',
     aboutTitle:'O TankSmart',
     about:'TankSmart sem najprej naredila zase, ker sem iskala nekaj takšnega in tega nisem našla. Ko je začel nastajati, sem ugotovila, da bi lahko bil uporaben tudi za druge, ki se pogosto vozijo po Balkanu in okoliških državah.<br><br>Želela sem eno preprosto spletno stran, kjer lahko hitro preverim aktualne cene goriva in izračunam strošek poti, ne da bi morala odpirati več različnih spletnih strani. Poleg primerjave cen goriva lahko izračunaš tudi strošek poti glede na razdaljo, porabo svojega avtomobila in trenutne cene goriva. Če na pot ne greš sam, lahko strošek goriva preprosto razdeliš med sopotnike.<br><br>Cene posodabljam enkrat na teden, iz uradnih virov posamezne države. Če opaziš kakšno napako ali imaš predlog za izboljšavo, mi lahko vedno pišeš. 😊',
     faq:[
       {q:'Ali kalkulator upošteva tudi cestnine in vinjete?',a:'Ne. Strošek cestnin je ločen od stroška goriva, ker se preveč razlikuje glede na natančno pot in vozilo. Poglej zavihek Cestnine, kjer najdeš cene vinjet in cestnin za vsako državo.'},
       {q:'Kako izračunam pot tja in nazaj?',a:'Vpiši razdaljo v eno smer in izberi »Tja in nazaj«. Kalkulator bo za povratno pot štel dvakrat toliko kilometrov.'},
-      {q:'Zakaj se prikazana cena razlikuje od tiste na črpalki?',a:'Cene se med posameznimi črpalkami znotraj iste države lahko razlikujejo tudi za nekaj centov, poleg tega jih posodabljam enkrat tedensko. Prikazana cena je dober okviren vodič, ne pa zagotovljena cena na vsaki črpalki.'},
+      {q:'Zakaj se prikazana cena razlikuje od tiste na črpalki?',a:'Cene se med posameznimi črpalkami znotraj iste države lahko razlikujejo tudi za nekaj centov, poleg tega jih posodabljam enkrat tedensko. Prikazana cena je za orientacijo, na posamezni črpalki je lahko drugačna.'},
       {q:'Ali TankSmart shranjuje moje podatke o vozilu?',a:'Da, a samo lokalno v tvojem brskalniku. Podatki o vozilu ne gredo na noben strežnik in računa ne potrebuješ. Če počistiš podatke brskalnika, se shranjena vozila izbrišejo.'},
       {q:'Kako pogosto se cene posodabljajo?',a:'Enkrat na teden, ob sredah. Viri so uradni, na primer tedenski naftni bilten Evropske komisije, energetika-portal.si, hak.hr in nafta.hr. V nekaterih državah (npr. Srbiji) se cene menjajo vsak petek, v drugih vsakih 14 dni.'},
       {q:'Je TankSmart brezplačen?',a:'Ja, popolnoma. Brez registracije, brez naročnine.'},
@@ -743,7 +743,7 @@ var T = {
   },
   en:{
     heroTitle:'<span>TankSmart</span>: Fuel Prices Across Europe',
-    heroSub:'Compare prices, calculate trip costs, and find where it\'s cheapest to fill up.',
+    heroSub:'Compare fuel prices, work out your trip cost and find the cheapest place to fill up.',
     heroStatLabel:'in Europe today',
     heroCheapestWord:'Cheapest',
     heroRiseLabel:'biggest rise this week',
@@ -759,11 +759,11 @@ var T = {
     namePh:['Emma','James','Sophie','Noah','Olivia','Lucas'],
     btnCalc:'Calculate', lblTotal:'Total fuel cost',
     noticeCalc:'Prices are indicative. Always verify current prices before your trip.',
-    hubLine:'🗺️ Every country on its own page: <b>prices, where to fill up, tolls and rules →</b>',
-    evLine:'⚡ Driving an electric car? <b>Charging map and how to pay →</b>',
+    hubLine:'🗺️ Country guides: <b>fuel prices, where to fill up, tolls and driving rules →</b>',
+    evLine:'⚡ Driving an electric car? <b>Find chargers and learn how to pay →</b>',
     noticePrices:'Prices last updated: 2 Dec 2026 · Updated weekly<br>Sources: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">Weekly Oil Bulletin of the European Commission</a> and national sources, e.g. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Full tank (50L) is an average estimate for reference, not your vehicle\'s actual capacity.',
     cheapest:'cheapest', priciest:'priciest',
-    roadLabel:'Regular road', mwLabel:'Motorway ~',
+    roadLabel:'Off the motorway', mwLabel:'Motorway ~',
     vsLastWeek:'vs. last week',
     ctaTitle:'How much will your trip cost?', ctaDesc:'Calculate the fuel cost and split it with your passengers if you like.', ctaBtn:'Calculate',
     kofiTitle:'Help me build the app', kofiDesc:'The site stays free. I\'m raising funds for an Android and iOS app.', kofiBtn:'Support',
@@ -831,14 +831,14 @@ var T = {
     aboutLink:'Why was TankSmart created?',
     blogLink:'Weekly fuel price news',
     footerAbout:'TankSmart is a free fuel price and trip cost calculator for all of Europe, updated every week.',
-    footerContact:'Questions, suggestions, or a wrong price?',
+    footerContact:'Have a suggestion or spotted an incorrect price?',
     regions:{balkan:'Balkans',cee:'Central/East Europe',south:'Southern Europe',west:'Western Europe',nordic:'Scandinavia',baltic:'Baltics',micro:'Micro-states',east:'Eastern Europe (non-EU)'},
     searchPh:'Search for a country...', noResults:'No matches for that search.',
     countries:{"Slovenia":"Slovenia","Croatia":"Croatia","Bosnia":"Bosnia & Herz.","Serbia":"Serbia","N. Macedonia":"N. Macedonia","Montenegro":"Montenegro","Kosovo":"Kosovo","Albania":"Albania","Austria":"Austria","Italy":"Italy","Hungary":"Hungary","Bulgaria":"Bulgaria","Greece":"Greece","Romania":"Romania","Czechia":"Czechia","Slovakia":"Slovakia","Poland":"Poland","Germany":"Germany","Switzerland":"Switzerland","France":"France","Netherlands":"Netherlands","Belgium":"Belgium","UK":"United Kingdom","Ireland":"Ireland","Spain":"Spain","Portugal":"Portugal","Luxembourg":"Luxembourg","Denmark":"Denmark","Sweden":"Sweden","Norway":"Norway","Finland":"Finland","Iceland":"Iceland","Estonia":"Estonia","Latvia":"Latvia","Lithuania":"Lithuania","Malta":"Malta","San Marino":"San Marino","Andorra":"Andorra","Monaco":"Monaco","Ukraine":"Ukraine","Moldova":"Moldova","Belarus":"Belarus"}
   },
   hr:{
     heroTitle:'<span>TankSmart</span>: cijene goriva diljem Europe',
-    heroSub:'Usporedi cijene, izračunaj trošak puta i pronađi gdje je najjeftinije gorivo.',
+    heroSub:'Usporedi cijene goriva, provjeri gdje se najviše isplati natočiti i izračunaj trošak puta.',
     heroStatLabel:'danas u Europi',
     heroCheapestWord:'Najjeftiniji',
     heroRiseLabel:'najveće poskupljenje ovaj tjedan',
@@ -846,9 +846,9 @@ var T = {
     heroNoRise:'nigdje nije poskupjelo',
     heroNoDrop:'nigdje nije pojeftinilo',
     tabCompare:'🗺 Usporedi cijene', tabCalc:'🧮 Kalkulator puta', tabTolls:'🛣️ Cestarine', tabTips:'💡 Korisno znati', tabFaq:'❓ FAQ',
-    lblFueltype:'Vrsta goriva', lblVehicle:'Vaše vozilo', lblVname:'Naziv vozila (opcionalno)',
+    lblFueltype:'Vrsta goriva', lblVehicle:'Vozilo', lblVname:'Naziv vozila (opcionalno)',
     btnSaveV:'Spremi', lblCons:'Potrošnja (L/100km)', lblFtype:'Vrsta goriva',
-    lblTrip:'Detalji puta', lblKm:'Udaljenost (km)', lblCountry:'Zemlja punjenja',
+    lblTrip:'Detalji puta', lblKm:'Udaljenost (km)', lblCountry:'Gdje točiš gorivo?',
     lblPass:'Broj putnika (za podjelu troška)',
     pass:['1 (sam/a)','2 osobe','3 osobe','4 osobe','5 osoba','6 osoba'],
     btnCalc:'Izračunaj', lblTotal:'Ukupni trošak goriva',
@@ -857,14 +857,14 @@ var T = {
     evLine:'⚡ Voziš električni auto? <b>Karta punionica i kako platiti →</b>',
     noticePrices:'Cijene zadnji put ažurirane: 2. pro 2026 · Ažuriranje jednom tjednom<br>Izvor: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">tjedni bilten o nafti Europske komisije</a> i nacionalni izvori, npr. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Pun tank (50L) je prosječna procjena za orijentaciju, ne stvarni kapacitet tvog vozila.',
     cheapest:'najjeftinije', priciest:'najskuplje',
-    roadLabel:'Lokalna cesta', mwLabel:'Autocesta ~',
+    roadLabel:'Izvan autoceste', mwLabel:'Autocesta ~',
     vsLastWeek:'u odnosu na prošlu sedmicu',
     ctaTitle:'Koliko će te koštati put?', ctaDesc:'Izračunaj trošak goriva i po želji ga podijeli sa suputnicima.', ctaBtn:'Izračunaj',
-    kofiTitle:'Pomozi mi do aplikacije', kofiDesc:'Stranica ostaje besplatna. Skupljam sredstva za razvoj aplikacije za Android i iOS.', kofiBtn:'Podrži',
+    kofiTitle:'Podrži razvoj aplikacije', kofiDesc:'Stranica ostaje besplatna. Skupljam sredstva za razvoj aplikacije za Android i iOS.', kofiBtn:'Podrži',
     tank50:'procjena za 50 l',
     personLabel:'Osoba', litres:'litara', distance:'Udaljenost', cons:'Potrošnja',
     noData:'Nema podataka za ovu vrstu goriva.',
-    f95:'Benzin 95', f98:'Benzin 98/100', fd:'Diesel',
+    f95:'Benzin 95', f98:'Benzin 98/100', fd:'Dizel',
     tipsTitle:'💡 Korisno znati',
     tips:[
       {flag:'🇦🇱',c:'Albanija',t:'Prava mreža autocesta još je vrlo ograničena, pa se cijene malo razlikuju između lokacija. Cijene su primjetno više blizu grčke granice.'},
@@ -908,18 +908,18 @@ var T = {
       {flag:'🇬🇧',c:'Ujedinjeno Kraljevstvo',t:'Cijene se mogu razlikovati i za 20+ penija po litri između supermarketa (Tesco, Asda) i autocestnih postaja. Supermarketi su gotovo uvijek jeftiniji.'},
       {flag:'🇺🇦',c:'Ukrajina',t:'Zbog rata su cijene izrazito nestabilne i mogu se mijenjati iz dana u dan, a ponegdje dolazi i do nestašice goriva. Prikazana cijena samo je trenutna okvirna procjena.'}
     ],
-    tollTitle:'🛣️ Cestarine & vinjete', tollSub:'Troškovi autocesta za osobna vozila · Ažurirano studeni 2026',
-    tollFooter:'Podaci vrijede za osobna vozila · Ažurirano studeni 2026 · Cijene se mogu promijeniti',
+    tollTitle:'🛣️ Cestarine i vinjete', tollSub:'Troškovi autocesta za osobna vozila · Ažurirano u studenome 2026.',
+    tollFooter:'Podaci vrijede za osobna vozila · Ažurirano u studenome 2026. · Cijene se mogu promijeniti',
     tollAll:'Sve', tollFree:'🟢 Besplatno', tollVignette:'🔵 Vinjeta', tollToll:'🟠 Cestarina',
     aboutTitle:'O TankSmart',
     about:'TankSmart sam prvo napravila za sebe jer sam tražila nešto takvo, ali nisam uspjela pronaći. Kako je projekt počeo nastajati, shvatila sam da bi mogao biti koristan i drugim ljudima koji često putuju kroz Balkan i okolne zemlje.<br><br>Htjela sam napraviti jednu jednostavnu web stranicu na kojoj možeš brzo provjeriti aktualne cijene goriva i izračunati trošak putovanja, bez otvaranja nekoliko različitih web stranica. Osim usporedbe cijena goriva, možeš izračunati i trošak puta na temelju udaljenosti, potrošnje svog automobila i aktualnih cijena goriva. Ako ne putuješ sam, trošak goriva možeš jednostavno podijeliti sa suputnicima.<br><br>Cijene goriva ažuriram jednom tjedno, iz službenih izvora svake države. Ako primijetiš neku grešku ili imaš prijedlog kako poboljšati TankSmart, slobodno mi se javi. 😊',
     faq:[
       {q:'Uključuje li kalkulator i cestarine i vinjete?',a:'Ne. Trošak cestarina odvojen je od troška goriva jer previše ovisi o točnoj ruti i vozilu. Pogledaj karticu Cestarine, gdje su cijene vinjeta i cestarina za svaku državu.'},
       {q:'Kako izračunam put tamo i natrag?',a:'Upiši udaljenost u jednom smjeru, pa odaberi »Tamo i natrag«. Kalkulator će udvostručiti kilometražu.'},
-      {q:'Zašto se prikazana cijena razlikuje od one na pumpi?',a:'Cijene se mogu razlikovati i nekoliko centi između pojedinih pumpi unutar iste zemlje, a osim toga ih ažuriram jednom tjedno. Prikazana cijena je dobra okvirna smjernica, ali nije zajamčena cijena na svakoj pumpi.'},
+      {q:'Zašto se prikazana cijena razlikuje od one na pumpi?',a:'Cijene se mogu razlikovati i nekoliko centi između pojedinih pumpi unutar iste zemlje, a osim toga ih ažuriram jednom tjedno. Prikazana cijena služi za orijentaciju, a na pojedinoj pumpi može biti drukčija.'},
       {q:'Sprema li TankSmart podatke o mom vozilu?',a:'Da, ali samo lokalno u tvom pregledniku. Podaci o vozilu ne šalju se ni na jedan poslužitelj i ne trebaš račun. Ako obrišeš podatke preglednika, spremljena vozila se brišu.'},
-      {q:'Koliko često se cijene ažuriraju?',a:'Jednom tjedno, srijedom. Izvori su službeni, na primjer tjedni bilten o nafti Europske komisije, energetika-portal.si, hak.hr i nafta.hr. U nekim zemljama (npr. Srbiji) cijene se mijenjaju svaki petak, u drugima svakih 14 dana.'},
-      {q:'Je li TankSmart besplatan?',a:'Da, potpuno besplatno. Bez registracije, bez pretplate.'},
+      {q:'Koliko se često ažuriraju cijene?',a:'Jednom tjedno, srijedom. Izvori su službeni, na primjer tjedni bilten o nafti Europske komisije, energetika-portal.si, hak.hr i nafta.hr. U nekim zemljama (npr. Srbiji) cijene se mijenjaju svaki petak, u drugima svakih 14 dana.'},
+      {q:'Je li TankSmart besplatan?',a:'Da, potpuno je besplatan. Ne trebaš račun ni pretplatu.'},
       {q:'Mogu li predložiti funkciju ili prijaviti krivu cijenu?',a:'Rado! Piši mi na <a href="mailto:tank-smart@pm.me" style="color:var(--orange)">tank-smart@pm.me</a>.'}
     ],
     aboutLink:'Zašto je nastao TankSmart?',
@@ -933,7 +933,7 @@ var T = {
   },
   de:{
     heroTitle:'<span>TankSmart</span>: Kraftstoffpreise in Europa',
-    heroSub:'Vergleiche Preise, berechne die Fahrtkosten und finde, wo Tanken am günstigsten ist.',
+    heroSub:'Vergleiche Spritpreise, berechne deine Fahrtkosten und finde heraus, wo du am günstigsten tankst.',
     heroStatLabel:'heute in Europa',
     heroCheapestWord:'Günstigster',
     heroRiseLabel:'größter Anstieg diese Woche',
@@ -943,17 +943,17 @@ var T = {
     tabCompare:'🗺 Preisvergleich', tabCalc:'🧮 Fahrtrechner', tabTolls:'🛣️ Maut', tabTips:'💡 Gut zu wissen', tabFaq:'❓ FAQ',
     lblFueltype:'Kraftstoffart', lblVehicle:'Dein Fahrzeug', lblVname:'Fahrzeugname (optional)',
     btnSaveV:'Speichern', lblCons:'Verbrauch (L/100km)', lblFtype:'Kraftstoffart',
-    lblTrip:'Fahrtdetails', lblKm:'Distanz (km)', lblCountry:'Land des Tankens',
+    lblTrip:'Fahrtdetails', lblKm:'Distanz (km)', lblCountry:'Wo tankst du?',
     lblPass:'Anzahl Mitfahrer (Kosten teilen)',
     pass:['1 (allein)','2 Personen','3 Personen','4 Personen','5 Personen','6 Personen'],
     namePh:['Anna','Max','Lena','Tom','Mia','Jonas'],
     btnCalc:'Berechnen', lblTotal:'Gesamte Kraftstoffkosten',
     noticeCalc:'Die Preise sind Richtwerte. Prüfe vor der Fahrt die aktuellen Preise.',
-    hubLine:'🗺️ Jedes Land auf einer eigenen Seite: <b>Preise, wo tanken, Maut und Regeln →</b>',
-    evLine:'⚡ Du fährst elektrisch? <b>Ladekarte und wie du bezahlst →</b>',
+    hubLine:'🗺️ Länderratgeber: <b>Spritpreise, Tanktipps, Maut und Verkehrsregeln →</b>',
+    evLine:'⚡ Du fährst elektrisch? <b>Ladesäulen finden und richtig bezahlen →</b>',
     noticePrices:'Preise zuletzt aktualisiert: 2. Dez 2026 · Wöchentliche Aktualisierung<br>Quellen: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">wöchentliches Öl-Bulletin der Europäischen Kommission</a> und nationale Quellen, z. B. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Die Angabe für eine volle Tankfüllung (50L) ist ein Durchschnittswert zur Orientierung, nicht das tatsächliche Volumen deines Fahrzeugs.',
     cheapest:'günstigste', priciest:'teuerste',
-    roadLabel:'Normale Straße', mwLabel:'Autobahn ~',
+    roadLabel:'Abseits der Autobahn', mwLabel:'Autobahn ~',
     vsLastWeek:'im Vergleich zur Vorwoche',
     ctaTitle:'Was kostet deine Fahrt?', ctaDesc:'Berechne die Spritkosten und teile sie bei Bedarf mit deinen Mitfahrenden.', ctaBtn:'Berechnen',
     kofiTitle:'Hilf mir bei der App', kofiDesc:'Die Seite bleibt kostenlos. Ich sammle für die Entwicklung einer App für Android und iOS.', kofiBtn:'Unterstützen',
@@ -1004,8 +1004,8 @@ var T = {
       {flag:'🇺🇦',c:'Ukraine',t:'Wegen des Krieges sind die Preise extrem instabil und können sich von Tag zu Tag ändern, mancherorts kommt es auch zu Kraftstoffknappheit. Der angezeigte Preis ist nur eine aktuelle Richtgröße.'},
       {flag:'🇬🇧',c:'Vereinigtes Königreich',t:'Die Preise können zwischen Supermärkten (Tesco, Asda) und Autobahntankstellen um mehr als 20 Pence pro Liter variieren. Supermärkte sind fast immer günstiger.'}
     ],
-    tollTitle:'🛣️ Maut & Vignetten', tollSub:'Autobahnkosten für Pkw · Aktualisiert November 2026',
-    tollFooter:'Angaben gelten für Pkw · Aktualisiert November 2026 · Preise können sich ändern',
+    tollTitle:'🛣️ Maut und Vignetten', tollSub:'Autobahnkosten für Pkw · Stand: November 2026',
+    tollFooter:'Angaben gelten für Pkw · Stand: November 2026 · Preise können sich ändern',
     tollAll:'Alle', tollFree:'🟢 Kostenlos', tollVignette:'🔵 Vignette', tollToll:'🟠 Maut',
     aboutTitle:'Über TankSmart',
     about:'TankSmart habe ich zuerst für mich selbst gemacht, weil ich nach so etwas gesucht und nichts Passendes gefunden habe. Als das Projekt langsam Form annahm, wurde mir klar, dass es auch für andere nützlich sein könnte, die häufig durch den Balkan und die umliegenden Länder fahren.<br><br>Ich wollte eine einfache Website, auf der ich schnell aktuelle Kraftstoffpreise prüfen und die Fahrtkosten berechnen kann, ohne mehrere verschiedene Websites öffnen zu müssen. Neben dem Preisvergleich kannst du auch die Fahrtkosten anhand der Distanz, des Verbrauchs deines Autos und der aktuellen Kraftstoffpreise berechnen. Wenn du nicht allein unterwegs bist, kannst du die Kosten einfach mit deinen Mitfahrern teilen.<br><br>Die Preise aktualisiere ich einmal pro Woche anhand offizieller Quellen der jeweiligen Länder. Wenn dir ein Fehler auffällt oder du einen Verbesserungsvorschlag hast, schreib mir jederzeit gerne. 😊',
@@ -1021,7 +1021,7 @@ var T = {
     aboutLink:'Warum ich TankSmart gebaut habe',
     blogLink:'Wöchentliche Neuigkeiten zu Kraftstoffpreisen',
     footerAbout:'TankSmart ist ein kostenloser Rechner für Kraftstoffpreise und Fahrtkosten für ganz Europa, wöchentlich aktualisiert.',
-    footerContact:'Fragen, Vorschläge oder ein falscher Preis?',
+    footerContact:'Hast du eine Frage oder einen Vorschlag? Stimmt ein Preis nicht?',
     regions:{balkan:'Balkan',cee:'Mittel-/Osteuropa',south:'Südeuropa',west:'Westeuropa',nordic:'Skandinavien',baltic:'Baltikum',micro:'Kleinststaaten',east:'Osteuropa (außerhalb der EU)'},
     searchPh:'Land suchen...', noResults:'Keine Ergebnisse für diese Suche.',
     countries:{"Slovenia":"Slowenien","Croatia":"Kroatien","Bosnia":"Bosnien und H.","Serbia":"Serbien","N. Macedonia":"Nordmazedonien","Montenegro":"Montenegro","Kosovo":"Kosovo","Albania":"Albanien","Austria":"Österreich","Italy":"Italien","Hungary":"Ungarn","Bulgaria":"Bulgarien","Greece":"Griechenland","Romania":"Rumänien","Czechia":"Tschechien","Slovakia":"Slowakei","Poland":"Polen","Germany":"Deutschland","Switzerland":"Schweiz","France":"Frankreich","Netherlands":"Niederlande","Belgium":"Belgien","UK":"Vereinigtes Königreich","Ireland":"Irland","Spain":"Spanien","Portugal":"Portugal","Luxembourg":"Luxemburg","Denmark":"Dänemark","Sweden":"Schweden","Norway":"Norwegen","Finland":"Finnland","Iceland":"Island","Estonia":"Estland","Latvia":"Lettland","Lithuania":"Litauen","Malta":"Malta","San Marino":"San Marino","Andorra":"Andorra","Monaco":"Monaco","Ukraine":"Ukraine","Moldova":"Moldawien","Belarus":"Belarus"},
@@ -1029,7 +1029,7 @@ var T = {
   },
   es:{
     heroTitle:'<span>TankSmart</span>: precios de combustible en Europa',
-    heroSub:'Compara precios, calcula el coste del viaje y encuentra dónde repostar es más barato.',
+    heroSub:'Compara los precios del combustible, calcula cuánto gastarás en el viaje y descubre dónde te sale más barato repostar.',
     heroStatLabel:'hoy en Europa',
     heroCheapestWord:'Más barato',
     heroRiseLabel:'mayor subida esta semana',
@@ -1039,17 +1039,17 @@ var T = {
     tabCompare:'🗺 Comparar precios', tabCalc:'🧮 Calculadora de viaje', tabTolls:'🛣️ Peajes', tabTips:'💡 Bueno saber', tabFaq:'❓ FAQ',
     lblFueltype:'Tipo de combustible', lblVehicle:'Tu vehículo', lblVname:'Nombre del vehículo (opcional)',
     btnSaveV:'Guardar', lblCons:'Consumo (L/100km)', lblFtype:'Tipo de combustible',
-    lblTrip:'Detalles del viaje', lblKm:'Distancia (km)', lblCountry:'País de repostaje',
+    lblTrip:'Detalles del viaje', lblKm:'Distancia (km)', lblCountry:'¿Dónde vas a repostar?',
     lblPass:'Número de pasajeros (repartir el coste)',
     pass:['1 (solo/a)','2 personas','3 personas','4 personas','5 personas','6 personas'],
     namePh:['Ana','Carlos','Lucía','Pablo','Marta','Diego'],
     btnCalc:'Calcular', lblTotal:'Coste total de combustible',
     noticeCalc:'Los precios son orientativos. Verifica los precios actuales antes de tu viaje.',
     hubLine:'🗺️ Cada país en su página: <b>precios, dónde repostar, peajes y normas →</b>',
-    evLine:'⚡ ¿Conduces un eléctrico? <b>Mapa de puntos de carga y cómo pagar →</b>',
+    evLine:'⚡ ¿Conduces un eléctrico? <b>Encuentra puntos de recarga y consulta cómo pagar →</b>',
     noticePrices:'Precios actualizados por última vez: 2 dic 2026 · Actualización semanal<br>Fuentes: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">boletín petrolero semanal de la Comisión Europea</a> y fuentes nacionales, p. ej. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* El depósito lleno (50L) es una estimación media de referencia, no la capacidad real de tu vehículo.',
     cheapest:'más barato', priciest:'más caro',
-    roadLabel:'Carretera normal', mwLabel:'Autopista ~',
+    roadLabel:'Fuera de autopista', mwLabel:'Autopista ~',
     vsLastWeek:'respecto a la semana pasada',
     ctaTitle:'¿Cuánto te costará el viaje?', ctaDesc:'Calcula el coste del combustible y repártelo si quieres entre tus acompañantes.', ctaBtn:'Calcular',
     kofiTitle:'Ayúdame a crear la app', kofiDesc:'El sitio sigue siendo gratis. Estoy recaudando para desarrollar una app para Android y iOS.', kofiBtn:'Apoyar',
@@ -1100,8 +1100,8 @@ var T = {
       {flag:'🇺🇦',c:'Ucrania',t:'Por la guerra, los precios son extremadamente inestables y pueden cambiar de un día para otro; en algunos lugares también hay escasez de combustible. El precio mostrado es solo una cifra orientativa actual.'},
       {flag:'🇬🇧',c:'Reino Unido',t:'Los precios pueden variar más de 20 peniques por litro entre supermercados (Tesco, Asda) y estaciones de autopista. Los supermercados son casi siempre más baratos.'}
     ],
-    tollTitle:'🛣️ Peajes y viñetas', tollSub:'Costes de autopista para turismos · Actualizado noviembre 2026',
-    tollFooter:'Datos válidos para turismos · Actualizado noviembre 2026 · Los precios pueden cambiar',
+    tollTitle:'🛣️ Peajes y viñetas', tollSub:'Costes de autopista para turismos · Actualizado en noviembre de 2026',
+    tollFooter:'Datos válidos para turismos · Actualizado en noviembre de 2026 · Los precios pueden cambiar',
     tollAll:'Todos', tollFree:'🟢 Gratis', tollVignette:'🔵 Viñeta', tollToll:'🟠 Peaje',
     aboutTitle:'Sobre TankSmart',
     about:'TankSmart lo hice primero para mí misma, porque buscaba algo así y no lo encontré. Cuando el proyecto empezó a tomar forma, me di cuenta de que también podría ser útil para otras personas que viajan a menudo por los Balcanes y países cercanos.<br><br>Quería una sola web sencilla donde pudiera consultar rápidamente los precios actuales de combustible y calcular el coste del viaje, sin tener que abrir varias páginas diferentes. Además de comparar precios, también puedes calcular el coste del viaje según la distancia, el consumo de tu coche y los precios actuales. Si viajas con más gente, puedes repartir fácilmente el coste del combustible entre todos.<br><br>Actualizo los precios una vez por semana con las fuentes oficiales de cada país. Si notas algún error o tienes una sugerencia de mejora, siempre puedes escribirme. 😊',
@@ -1124,7 +1124,7 @@ var T = {
   },
   it:{
     heroTitle:'<span>TankSmart</span>: prezzi del carburante in Europa',
-    heroSub:'Confronta i prezzi, calcola il costo del viaggio e trova dove fare rifornimento costa meno.',
+    heroSub:'Confronta i prezzi del carburante, calcola quanto spenderai per il viaggio e scopri dove conviene fare rifornimento.',
     heroStatLabel:'oggi in Europa',
     heroCheapestWord:'Più economico',
     heroRiseLabel:'maggior aumento questa settimana',
@@ -1134,17 +1134,17 @@ var T = {
     tabCompare:'🗺 Confronta prezzi', tabCalc:'🧮 Calcolatore di viaggio', tabTolls:'🛣️ Pedaggi', tabTips:'💡 Buono a sapersi', tabFaq:'❓ FAQ',
     lblFueltype:'Tipo di carburante', lblVehicle:'Il tuo veicolo', lblVname:'Nome del veicolo (opzionale)',
     btnSaveV:'Salva', lblCons:'Consumo (L/100km)', lblFtype:'Tipo di carburante',
-    lblTrip:'Dettagli del viaggio', lblKm:'Distanza (km)', lblCountry:'Paese di rifornimento',
+    lblTrip:'Dettagli del viaggio', lblKm:'Distanza (km)', lblCountry:'Dove farai rifornimento?',
     lblPass:'Numero di passeggeri (dividere il costo)',
     pass:['1 (da solo/a)','2 persone','3 persone','4 persone','5 persone','6 persone'],
     namePh:['Anna','Marco','Giulia','Luca','Sara','Matteo'],
     btnCalc:'Calcola', lblTotal:'Costo totale del carburante',
     noticeCalc:'I prezzi sono indicativi. Verifica i prezzi attuali prima del viaggio.',
     hubLine:'🗺️ Ogni paese nella sua pagina: <b>prezzi, dove fare il pieno, pedaggi e regole →</b>',
-    evLine:'⚡ Guidi un\'auto elettrica? <b>Mappa delle colonnine e come pagare →</b>',
+    evLine:'⚡ Guidi un\'auto elettrica? <b>Trova le colonnine e scopri come pagare →</b>',
     noticePrices:'Prezzi aggiornati l\'ultima volta: 2 dic 2026 · Aggiornamento settimanale<br>Fonti: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">bollettino petrolifero settimanale della Commissione europea</a> e fonti nazionali, ad es. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Il pieno (50L) è una stima media di riferimento, non la capacità reale del tuo veicolo.',
     cheapest:'più economico', priciest:'più caro',
-    roadLabel:'Strada normale', mwLabel:'Autostrada ~',
+    roadLabel:'Fuori autostrada', mwLabel:'Autostrada ~',
     vsLastWeek:'rispetto alla settimana scorsa',
     ctaTitle:'Quanto ti costerà il viaggio?', ctaDesc:'Calcola il costo del carburante e, se vuoi, dividilo con chi viaggia con te.', ctaBtn:'Calcola',
     kofiTitle:'Aiutami a creare l\'app', kofiDesc:'Il sito resta gratuito. Sto raccogliendo fondi per sviluppare un\'app per Android e iOS.', kofiBtn:'Sostieni',
@@ -1195,15 +1195,15 @@ var T = {
       {flag:'🇺🇦',c:'Ucraina',t:'A causa della guerra, i prezzi sono estremamente instabili e possono cambiare di giorno in giorno; in alcune zone si verificano anche carenze di carburante. Il prezzo mostrato è solo un dato indicativo attuale.'},
       {flag:'🇬🇧',c:'Regno Unito',t:'I prezzi possono variare di oltre 20 pence al litro tra supermercati (Tesco, Asda) e stazioni autostradali. I supermercati sono quasi sempre più economici.'}
     ],
-    tollTitle:'🛣️ Pedaggi e vignette', tollSub:'Costi autostradali per auto · Aggiornato novembre 2026',
-    tollFooter:'Dati validi per auto · Aggiornato novembre 2026 · I prezzi possono cambiare',
+    tollTitle:'🛣️ Pedaggi e vignette', tollSub:'Costi autostradali per auto · Aggiornato a novembre 2026',
+    tollFooter:'Dati validi per auto · Aggiornato a novembre 2026 · I prezzi possono cambiare',
     tollAll:'Tutti', tollFree:'🟢 Gratuito', tollVignette:'🔵 Vignetta', tollToll:'🟠 Pedaggio',
     aboutTitle:'Info su TankSmart',
     about:'Ho creato TankSmart prima di tutto per me stessa, perché cercavo qualcosa del genere e non l\'ho trovato. Quando il progetto ha iniziato a prendere forma, ho capito che poteva essere utile anche ad altre persone che viaggiano spesso nei Balcani e nei paesi vicini.<br><br>Volevo un unico sito semplice dove poter controllare rapidamente i prezzi attuali del carburante e calcolare il costo del viaggio, senza dover aprire diversi siti web. Oltre al confronto dei prezzi, puoi anche calcolare il costo del viaggio in base alla distanza, al consumo della tua auto e ai prezzi attuali del carburante. Se viaggi in compagnia, puoi dividere facilmente il costo del carburante con i compagni di viaggio.<br><br>Aggiorno i prezzi una volta alla settimana, con le fonti ufficiali di ogni paese. Se noti un errore o hai un suggerimento per migliorare il sito, scrivimi pure quando vuoi. 😊',
     faq:[
       {q:'Il calcolatore tiene conto anche di pedaggi e vignette?',a:'No. Il costo dei pedaggi è separato dal costo del carburante perché dipende troppo dal percorso esatto e dal veicolo. Guarda la scheda Pedaggi, dove trovi i prezzi di vignette e pedaggi per ogni paese.'},
       {q:'Come calcolo il viaggio di andata e ritorno?',a:'Inserisci i chilometri dell’andata e seleziona «Andata e ritorno». Il calcolatore raddoppierà la distanza.'},
-      {q:'Perché il prezzo mostrato differisce da quello al distributore?',a:'I prezzi possono variare di alcuni centesimi tra le singole stazioni all\'interno dello stesso paese, e inoltre li aggiorno settimanalmente. Il prezzo mostrato è una buona guida indicativa, ma non un prezzo garantito in ogni distributore.'},
+      {q:'Perché il prezzo mostrato differisce da quello al distributore?',a:'I prezzi possono variare di alcuni centesimi tra le singole stazioni all\'interno dello stesso paese, e inoltre li aggiorno settimanalmente. Prendi il prezzo come riferimento: al distributore potresti trovare un importo diverso.'},
       {q:'TankSmart salva i dati del mio veicolo?',a:'Sì, ma solo localmente nel tuo browser. I dati del veicolo non vengono inviati a nessun server e non ti serve un account. Se cancelli i dati del browser, i veicoli salvati vengono eliminati.'},
       {q:'Con quale frequenza vengono aggiornati i prezzi?',a:'Una volta alla settimana, il mercoledì. Le fonti sono ufficiali, per esempio il bollettino petrolifero settimanale della Commissione europea, energetika-portal.si, hak.hr e nafta.hr. In alcuni paesi (ad es. Serbia) i prezzi cambiano ogni venerdì, in altri ogni 14 giorni.'},
       {q:'TankSmart è gratuito?',a:'Sì, completamente. Nessuna registrazione, nessun abbonamento.'},
@@ -1212,14 +1212,14 @@ var T = {
     aboutLink:'Perché ho creato TankSmart',
     blogLink:'Notizie settimanali sui prezzi del carburante',
     footerAbout:'TankSmart è un calcolatore gratuito di prezzi del carburante e costi di viaggio per tutta Europa, aggiornato ogni settimana.',
-    footerContact:'Domande, suggerimenti o un prezzo sbagliato?',
+    footerContact:'Hai una domanda o un suggerimento? Hai notato un prezzo errato?',
     regions:{balkan:'Balcani',cee:'Europa Centrale/Orientale',south:'Europa Meridionale',west:'Europa Occidentale',nordic:'Scandinavia',baltic:'Baltico',micro:'Microstati',east:'Europa dell\'Est (fuori UE)'},
     searchPh:'Cerca paese...', noResults:'Nessun risultato per questa ricerca.',
     countries:{"Slovenia":"Slovenia","Croatia":"Croazia","Bosnia":"Bosnia ed E.","Serbia":"Serbia","N. Macedonia":"Macedonia del Nord","Montenegro":"Montenegro","Kosovo":"Kosovo","Albania":"Albania","Austria":"Austria","Italy":"Italia","Hungary":"Ungheria","Bulgaria":"Bulgaria","Greece":"Grecia","Romania":"Romania","Czechia":"Cechia","Slovakia":"Slovacchia","Poland":"Polonia","Germany":"Germania","Switzerland":"Svizzera","France":"Francia","Netherlands":"Paesi Bassi","Belgium":"Belgio","UK":"Regno Unito","Ireland":"Irlanda","Spain":"Spagna","Portugal":"Portogallo","Luxembourg":"Lussemburgo","Denmark":"Danimarca","Sweden":"Svezia","Norway":"Norvegia","Finland":"Finlandia","Iceland":"Islanda","Estonia":"Estonia","Latvia":"Lettonia","Lithuania":"Lituania","Malta":"Malta","San Marino":"San Marino","Andorra":"Andorra","Monaco":"Monaco","Ukraine":"Ucraina","Moldova":"Moldavia","Belarus":"Bielorussia"}
   },
   cs:{
     heroTitle:'<span>TankSmart</span>: ceny pohonných hmot v Evropě',
-    heroSub:'Porovnej ceny, spočítej náklady na cestu a najdi, kde je tankování nejlevnější.',
+    heroSub:'Porovnej ceny paliv, spočítej si náklady na cestu a zjisti, kde natankuješ nejlevněji.',
     heroStatLabel:'dnes v Evropě',
     heroCheapestWord:'Nejlevnější',
     heroRiseLabel:'největší zdražení tento týden',
@@ -1229,17 +1229,17 @@ var T = {
     tabCompare:'🗺 Porovnání cen', tabCalc:'🧮 Kalkulačka cesty', tabTolls:'🛣️ Mýtné', tabTips:'💡 Dobré vědět', tabFaq:'❓ FAQ',
     lblFueltype:'Druh paliva', lblVehicle:'Tvoje vozidlo', lblVname:'Název vozidla (nepovinné)',
     btnSaveV:'Uložit', lblCons:'Spotřeba (L/100km)', lblFtype:'Druh paliva',
-    lblTrip:'Podrobnosti cesty', lblKm:'Vzdálenost (km)', lblCountry:'Země tankování',
+    lblTrip:'Podrobnosti cesty', lblKm:'Vzdálenost (km)', lblCountry:'Kde budeš tankovat?',
     lblPass:'Počet spolujezdců (rozdělení nákladů)',
     pass:['1 (sám/sama)','2 osoby','3 osoby','4 osoby','5 osob','6 osob'],
     namePh:['Petra','Jakub','Tereza','Tomáš','Eva','Martin'],
     btnCalc:'Spočítat', lblTotal:'Celkové náklady na palivo',
     noticeCalc:'Ceny jsou orientační. Před cestou si ověř aktuální ceny.',
     hubLine:'🗺️ Každá země zvlášť: <b>ceny, kde tankovat, mýto a pravidla →</b>',
-    evLine:'⚡ Jezdíš elektromobilem? <b>Mapa nabíječek a jak platit →</b>',
+    evLine:'⚡ Jezdíš elektromobilem? <b>Kde dobít a jak zaplatit →</b>',
     noticePrices:'Ceny naposledy aktualizovány: 2. pro 2026 · Aktualizace jednou týdně<br>Zdroje: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">týdenní ropný bulletin Evropské komise</a> a národní zdroje, např. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Plná nádrž (50L) je průměrný odhad pro orientaci, nikoli skutečný objem tvého vozidla.',
     cheapest:'nejlevnější', priciest:'nejdražší',
-    roadLabel:'Běžná silnice', mwLabel:'Dálnice ~',
+    roadLabel:'Mimo dálnici', mwLabel:'Dálnice ~',
     vsLastWeek:'ve srovnání s minulým týdnem',
     ctaTitle:'Kolik tě bude stát cesta?', ctaDesc:'Spočítej náklady na palivo a podle potřeby je rozděl mezi spolucestující.', ctaBtn:'Spočítat',
     kofiTitle:'Pomoz mi s aplikací', kofiDesc:'Web zůstává zdarma. Sbírám na vývoj aplikace pro Android a iOS.', kofiBtn:'Podpořit',
@@ -1290,8 +1290,8 @@ var T = {
       {flag:'🇺🇦',c:'Ukrajina',t:'Kvůli válce jsou ceny extrémně nestabilní a mohou se měnit den ode dne, místy dochází i k nedostatku paliva. Zobrazená cena je jen aktuální orientační údaj.'},
       {flag:'🇬🇧',c:'Spojené království',t:'Ceny se mezi supermarkety (Tesco, Asda) a dálničními stanicemi mohou lišit i o víc než 20 pencí na litr. Supermarkety jsou téměř vždy levnější.'}
     ],
-    tollTitle:'🛣️ Mýtné a dálniční známky', tollSub:'Náklady na dálnice pro osobní auta · Aktualizováno listopad 2026',
-    tollFooter:'Údaje platí pro osobní auta · Aktualizováno listopad 2026 · Ceny se mohou změnit',
+    tollTitle:'🛣️ Mýtné a dálniční známky', tollSub:'Náklady na dálnice pro osobní auta · Aktualizováno v listopadu 2026',
+    tollFooter:'Údaje platí pro osobní auta · Aktualizováno v listopadu 2026 · Ceny se mohou změnit',
     tollAll:'Vše', tollFree:'🟢 Zdarma', tollVignette:'🔵 Dálniční známka', tollToll:'🟠 Mýtné',
     aboutTitle:'O TankSmart',
     about:'TankSmart jsem nejdřív vytvořila pro sebe, protože jsem něco takového hledala a nenašla. Když projekt začal nabírat podobu, uvědomila jsem si, že by mohl být užitečný i pro ostatní, kteří často cestují po Balkánu a okolních zemích.<br><br>Chtěla jsem jedno jednoduché webové stránky, kde si mohu rychle zkontrolovat aktuální ceny paliva a spočítat náklady na cestu, aniž bych musela otevírat několik různých webů. Kromě porovnání cen paliva si můžeš spočítat i náklady na cestu podle vzdálenosti, spotřeby svého auta a aktuálních cen paliva. Když cestuješ s dalšími lidmi, můžeš náklady na palivo jednoduše rozdělit mezi spolucestující.<br><br>Ceny aktualizuji jednou týdně podle oficiálních zdrojů jednotlivých zemí. Pokud si všimneš nějaké chyby nebo máš návrh na zlepšení, klidně mi kdykoli napiš. 😊',
@@ -1302,19 +1302,19 @@ var T = {
       {q:'Ukládá TankSmart moje údaje o vozidle?',a:'Ano, ale jen lokálně v tvém prohlížeči. Údaje o vozidle se neposílají na žádný server a účet nepotřebuješ. Pokud vymažeš data prohlížeče, uložená vozidla se smažou.'},
       {q:'Jak často se ceny aktualizují?',a:'Jednou týdně, ve středu. Zdroje jsou oficiální, například týdenní ropný bulletin Evropské komise, energetika-portal.si, hak.hr a nafta.hr. V některých zemích (např. Srbsku) se ceny mění každý pátek, jinde každých 14 dní.'},
       {q:'Je TankSmart zdarma?',a:'Ano, úplně. Bez registrace, bez předplatného.'},
-      {q:'Můžu navrhnout funkci nebo nahlásit špatnou cenu?',a:'Rád/a! Napiš mi na <a href="mailto:tank-smart@pm.me" style="color:var(--orange)">tank-smart@pm.me</a>.'}
+      {q:'Můžu navrhnout funkci nebo nahlásit špatnou cenu?',a:'Určitě! Napiš mi na <a href="mailto:tank-smart@pm.me" style="color:var(--orange)">tank-smart@pm.me</a>.'}
     ],
     aboutLink:'Proč jsem vytvořila TankSmart',
     blogLink:'Týdenní novinky o cenách paliva',
     footerAbout:'TankSmart je bezplatná kalkulačka cen paliva a nákladů na cestu pro celou Evropu, aktualizovaná každý týden.',
-    footerContact:'Otázky, návrhy nebo špatná cena?',
+    footerContact:'Máš dotaz nebo nápad? Nesedí některá cena?',
     regions:{balkan:'Balkán',cee:'Střední/Východní Evropa',south:'Jižní Evropa',west:'Západní Evropa',nordic:'Skandinávie',baltic:'Pobaltí',micro:'Mikrostáty',east:'Východní Evropa (mimo EU)'},
     searchPh:'Hledat zemi...', noResults:'Žádné výsledky pro toto hledání.',
     countries:{"Slovenia":"Slovinsko","Croatia":"Chorvatsko","Bosnia":"Bosna a H.","Serbia":"Srbsko","N. Macedonia":"Severní Makedonie","Montenegro":"Černá Hora","Kosovo":"Kosovo","Albania":"Albánie","Austria":"Rakousko","Italy":"Itálie","Hungary":"Maďarsko","Bulgaria":"Bulharsko","Greece":"Řecko","Romania":"Rumunsko","Czechia":"Česko","Slovakia":"Slovensko","Poland":"Polsko","Germany":"Německo","Switzerland":"Švýcarsko","France":"Francie","Netherlands":"Nizozemsko","Belgium":"Belgie","UK":"Spojené království","Ireland":"Irsko","Spain":"Španělsko","Portugal":"Portugalsko","Luxembourg":"Lucembursko","Denmark":"Dánsko","Sweden":"Švédsko","Norway":"Norsko","Finland":"Finsko","Iceland":"Island","Estonia":"Estonsko","Latvia":"Lotyšsko","Lithuania":"Litva","Malta":"Malta","San Marino":"San Marino","Andorra":"Andorra","Monaco":"Monako","Ukraine":"Ukrajina","Moldova":"Moldavsko","Belarus":"Bělorusko"}
   },
   uk:{
     heroTitle:'<span>TankSmart</span>: ціни на пальне в Європі',
-    heroSub:'Порівнюй ціни, розраховуй вартість поїздки і знаходь, де заправитися дешевше.',
+    heroSub:'Порівняй ціни на пальне, розрахуй витрати на поїздку й дізнайся, де заправитися дешевше.',
     heroStatLabel:'сьогодні в Європі',
     heroCheapestWord:'Найдешевший',
     heroRiseLabel:'найбільше подорожчання цього тижня',
@@ -1323,18 +1323,18 @@ var T = {
     heroNoDrop:'ніде не подешевшало',
     tabCompare:'🗺 Порівняння цін', tabCalc:'🧮 Калькулятор поїздки', tabTolls:'🛣️ Платні дороги', tabTips:'💡 Корисно знати', tabFaq:'❓ FAQ',
     lblFueltype:'Тип пального', lblVehicle:'Твій автомобіль', lblVname:'Назва автомобіля (необов\'язково)',
-    btnSaveV:'Зберегти', lblCons:'Витрата (л/100км)', lblFtype:'Тип пального',
-    lblTrip:'Деталі поїздки', lblKm:'Відстань (км)', lblCountry:'Країна заправки',
+    btnSaveV:'Зберегти', lblCons:'Витрата пального (л/100 км)', lblFtype:'Тип пального',
+    lblTrip:'Деталі поїздки', lblKm:'Відстань (км)', lblCountry:'Де заправлятимешся?',
     lblPass:'Кількість пасажирів (поділ витрат)',
     pass:['1 (сам/сама)','2 особи','3 особи','4 особи','5 осіб','6 осіб'],
     namePh:['Олена','Іван','Марія','Андрій','Софія','Максим'],
     btnCalc:'Розрахувати', lblTotal:'Загальна вартість пального',
     noticeCalc:'Ціни орієнтовні. Перед поїздкою перевір актуальні ціни.',
     hubLine:'🗺️ Кожна країна окремо: <b>ціни, де заправитися, платні дороги і правила →</b>',
-    evLine:'⚡ Їздиш на електромобілі? <b>Карта зарядних станцій і як платити →</b>',
+    evLine:'⚡ Їздиш на електромобілі? <b>Де зарядитися і як оплатити заряджання →</b>',
     noticePrices:'Ціни востаннє оновлено: 2 груд 2026 · Оновлення щотижня<br>Джерела: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">щотижневий нафтовий бюлетень Європейської комісії</a> та національні джерела, напр. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Повний бак (50л) це середня орієнтовна оцінка, а не реальний об\'єм бака твого автомобіля.',
     cheapest:'найдешевше', priciest:'найдорожче',
-    roadLabel:'Звичайна дорога', mwLabel:'Автомагістраль ~',
+    roadLabel:'Поза автомагістраллю', mwLabel:'Автомагістраль ~',
     vsLastWeek:'порівняно з минулим тижнем',
     ctaTitle:'Скільки коштуватиме поїздка?', ctaDesc:'Розрахуй вартість пального і за бажанням поділи її між попутниками.', ctaBtn:'Розрахувати',
     kofiTitle:'Допоможи мені зробити застосунок', kofiDesc:'Сайт залишається безкоштовним. Я збираю кошти на розробку застосунку для Android та iOS.', kofiBtn:'Підтримати',
@@ -1350,9 +1350,9 @@ var T = {
       {flag:'🇧🇪',c:'Бельгія',t:'Ціни щодня коригуються відповідно до міжнародних біржових цін на нафтопродукти. Увечері перед оголошеним підвищенням часто утворюються довгі черги.'},
       {flag:'🇧🇾',c:'Білорусь',t:'Ціни на пальне офіційно дуже низькі через державні субсидії, але вважай це лише орієнтовним значенням, оскільки міжнародні санкції можуть впливати на доступ і умови для іноземних відвідувачів.'},
       {flag:'🇧🇦',c:'Боснія і Г.',t:'Ціни не регулюються, але маржа обмежена, тому різниця між локаціями невелика.'},
-      {flag:'🇨🇿',c:'Чехія',t:'Ціни на автомагістралях (наприклад, D1 Прага-Брно) можуть бути на 20% вищими, ніж у містах. Різниця між окремими заправками велика незалежно від локації.'},
+      {flag:'🇨🇿',c:'Чехія',t:'Ціни на автомагістралях (наприклад, D1 Прага-Брно) можуть бути до 20 % вищими, ніж у містах. Різниця між окремими заправками велика незалежно від локації.'},
       {flag:'🇲🇪',c:'Чорногорія',t:'Мережа автомагістралей дуже обмежена (по суті лише тунель Созіна), тому суттєвої різниці між локаціями немає.'},
-      {flag:'🇩🇰',c:'Данія',t:'Ціни на автомагістралях можуть бути на 20% вищими, ніж деінде, одна з найбільших різниць у Європі. Крім того, платними є великі мости (Стуребельт, Ересунн).'},
+      {flag:'🇩🇰',c:'Данія',t:'Ціни на автомагістралях можуть бути до 20 % вищими, ніж деінде, одна з найбільших різниць у Європі. Крім того, платними є великі мости (Стуребельт, Ересунн).'},
       {flag:'🇪🇪',c:'Естонія',t:'Різниця між цінами на автомагістралях і в містах одна з найменших у Європі (~10%). Немає платних доріг чи віньєток.'},
       {flag:'🇫🇷',c:'Франція',t:'Ціни на автомагістралях можуть бути помітно вищими, ніж у містах. Деякі мережі заправок пропонують стелю ціни, яка згладжує піки.'},
       {flag:'🇬🇷',c:'Греція',t:'Ціни на автомагістралях можуть бути на 25% вищими, ніж у сусідніх містах чи селах, одна з найбільших різниць у Європі. Заправся перед в\'їздом на автомагістраль.'},
@@ -1385,8 +1385,8 @@ var T = {
       {flag:'🇺🇦',c:'Україна',t:'Через війну ціни вкрай нестабільні і можуть змінюватися день у день, подекуди трапляється також дефіцит пального. Показана ціна це лише поточне орієнтовне значення.'},
       {flag:'🇬🇧',c:'Велика Британія',t:'Ціни можуть відрізнятися більш ніж на 20 пенсів за літр між супермаркетами (Tesco, Asda) і заправками на автомагістралях. Супермаркети майже завжди дешевші.'}
     ],
-    tollTitle:'🛣️ Платні дороги та віньєтки', tollSub:'Вартість автомагістралей для легкових авто · Оновлено листопад 2026',
-    tollFooter:'Дані дійсні для легкових авто · Оновлено листопад 2026 · Ціни можуть змінюватися',
+    tollTitle:'🛣️ Платні дороги та віньєтки', tollSub:'Вартість автомагістралей для легкових авто · Оновлено в листопаді 2026 року',
+    tollFooter:'Дані дійсні для легкових авто · Оновлено в листопаді 2026 року · Ціни можуть змінюватися',
     tollAll:'Усі', tollFree:'🟢 Безкоштовно', tollVignette:'🔵 Віньєтка', tollToll:'🟠 Платна дорога',
     aboutTitle:'Про TankSmart',
     about:'Спершу я створила TankSmart для себе, бо шукала щось подібне і не знайшла. Коли проєкт почав набувати форми, я зрозуміла, що він може бути корисним і для інших, хто часто подорожує Балканами й сусідніми країнами.<br><br>Я хотіла один простий сайт, де можна швидко перевірити актуальні ціни на пальне і розрахувати вартість поїздки, не відкриваючи кілька різних сайтів. Крім порівняння цін на пальне, можна також розрахувати вартість поїздки на основі відстані, витрати твого автомобіля та поточних цін на пальне. Якщо ти подорожуєш із попутниками, можеш легко поділити з ними вартість пального.<br><br>Я оновлюю ціни раз на тиждень за офіційними джерелами кожної країни. Якщо помітиш якусь помилку або маєш пропозицію для покращення, завжди можеш мені написати. 😊',
@@ -1401,7 +1401,7 @@ var T = {
     ],
     aboutLink:'Чому я створила TankSmart',
     blogLink:'Щотижневі новини про ціни на пальне',
-    footerAbout:'TankSmart це безкоштовний калькулятор цін на пальне та вартості поїздок для всієї Європи, що оновлюється щотижня.',
+    footerAbout:'TankSmart — це безкоштовний калькулятор цін на пальне та вартості поїздок для всієї Європи, що оновлюється щотижня.',
     footerContact:'Питання, пропозиції чи неправильна ціна?',
     regions:{balkan:'Балкани',cee:'Центральна/Східна Європа',south:'Південна Європа',west:'Західна Європа',nordic:'Скандинавія',baltic:'Балтія',micro:'Мікродержави',east:'Східна Європа (поза ЄС)'},
     searchPh:'Пошук країни...', noResults:'Немає результатів для цього пошуку.',
@@ -1447,14 +1447,14 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 
 
 var fbTexts = {
-  sl:{title:'Imaš predlog ali je kje napaka?', placeholder:'Napiši sem...', shot:'📸 Dodaj screenshot strani', cancel:'Prekliči', submit:'Pošlji', thanks:'Hvala za povratno informacijo! 🙌'},
-  en:{title:'Got a suggestion or found a bug?', placeholder:'Write here...', shot:'📸 Add a screenshot of the page', cancel:'Cancel', submit:'Send', thanks:'Thanks for the feedback! 🙌'},
-  hr:{title:'Imaš prijedlog ili je negdje greška?', placeholder:'Napiši ovdje...', shot:'📸 Dodaj screenshot stranice', cancel:'Odustani', submit:'Pošalji', thanks:'Hvala na povratnoj informaciji! 🙌'},
-  de:{title:'Hast du einen Vorschlag oder einen Fehler gefunden?', placeholder:'Hier schreiben...', shot:'📸 Screenshot der Seite hinzufügen', cancel:'Abbrechen', submit:'Senden', thanks:'Danke für dein Feedback! 🙌'},
-  es:{title:'¿Tienes una sugerencia o encontraste un error?', placeholder:'Escribe aquí...', shot:'📸 Añadir una captura de pantalla', cancel:'Cancelar', submit:'Enviar', thanks:'¡Gracias por tu opinión! 🙌'},
+  sl:{title:'Imaš predlog ali je kje napaka?', placeholder:'Napiši sem...', shot:'📸 Dodaj posnetek zaslona', cancel:'Prekliči', submit:'Pošlji', thanks:'Hvala za povratno informacijo! 🙌'},
+  en:{title:'Have a suggestion or spotted a problem?', placeholder:'Write here...', shot:'📸 Add a screenshot of the page', cancel:'Cancel', submit:'Send', thanks:'Thanks for the feedback! 🙌'},
+  hr:{title:'Imaš prijedlog ili želiš prijaviti pogrešku?', placeholder:'Napiši ovdje...', shot:'📸 Dodaj snimku zaslona', cancel:'Odustani', submit:'Pošalji', thanks:'Hvala na povratnoj informaciji! 🙌'},
+  de:{title:'Hast du einen Vorschlag? Ist dir ein Fehler aufgefallen?', placeholder:'Hier schreiben...', shot:'📸 Screenshot der Seite hinzufügen', cancel:'Abbrechen', submit:'Senden', thanks:'Danke für dein Feedback! 🙌'},
+  es:{title:'¿Tienes alguna sugerencia o has visto algún error?', placeholder:'Escribe aquí...', shot:'📸 Añadir una captura de pantalla', cancel:'Cancelar', submit:'Enviar', thanks:'¡Gracias por tu opinión! 🙌'},
   it:{title:'Hai un suggerimento o hai trovato un errore?', placeholder:'Scrivi qui...', shot:'📸 Aggiungi uno screenshot della pagina', cancel:'Annulla', submit:'Invia', thanks:'Grazie per il feedback! 🙌'},
-  cs:{title:'Máš návrh nebo je někde chyba?', placeholder:'Napiš sem...', shot:'📸 Přidat snímek stránky', cancel:'Zrušit', submit:'Odeslat', thanks:'Díky za zpětnou vazbu! 🙌'},
-  uk:{title:'Є пропозиція або помилка на сторінці?', placeholder:'Напиши тут...', shot:'📸 Додати скриншот сторінки', cancel:'Скасувати', submit:'Надіслати', thanks:'Дякую за відгук! 🙌'}
+  cs:{title:'Máš nápad? Chceš nahlásit chybu?', placeholder:'Napiš sem...', shot:'📸 Přidat snímek stránky', cancel:'Zrušit', submit:'Odeslat', thanks:'Díky za zpětnou vazbu! 🙌'},
+  uk:{title:'Маєш пропозицію чи хочеш повідомити про помилку?', placeholder:'Напиши тут...', shot:'📸 Додати скриншот сторінки', cancel:'Скасувати', submit:'Надіслати', thanks:'Дякую за відгук! 🙌'}
 };
 function fbApplyLang() {
   var ft = fbTexts[lang] || fbTexts.en;
@@ -1846,10 +1846,10 @@ var CX = {
   sl:{pass:'Koliko vas je v avtu? (štejejo vsi, tudi kdor vozi)',p1:'1 oseba',one:'V eno smer',round:'Tja in nazaj',errKm:'Vpiši razdaljo, večjo od 0 km.',errCons:'Vpiši porabo, večjo od 0 l/100 km.',used:'Upoštevano',roundNote:'tja in nazaj',noTolls:'Cestnine in vinjete niso vključene.',tollsLink:'Poglej cestnine'},
   en:{pass:'How many people are in the car? (including the driver)',p1:'1 person',one:'One way',round:'Round trip',errKm:'Enter a distance greater than 0 km.',errCons:'Enter a fuel consumption above 0 l/100 km.',used:'Total distance',roundNote:'round trip',noTolls:'Tolls and vignettes are not included.',tollsLink:'See tolls'},
   hr:{pass:'Koliko vas je u autu? (računaju se svi, i onaj tko vozi)',p1:'1 osoba',one:'U jednom smjeru',round:'Tamo i natrag',errKm:'Upiši udaljenost veću od 0 km.',errCons:'Upiši potrošnju veću od 0 l/100 km.',used:'Uračunato',roundNote:'tamo i natrag',noTolls:'Cestarine i vinjete nisu uključene.',tollsLink:'Pogledaj cestarine'},
-  de:{pass:'Wie viele Personen sind im Auto? (alle, auch wer fährt)',p1:'1 Person',one:'Nur Hinfahrt',round:'Hin- und Rückfahrt',errKm:'Gib eine Strecke über 0 km ein.',errCons:'Gib einen Verbrauch über 0 l/100 km ein.',used:'Berechnet',roundNote:'hin und zurück',noTolls:'Maut und Vignetten sind nicht enthalten.',tollsLink:'Maut ansehen'},
+  de:{pass:'Wie viele Personen sind im Auto? (inkl. Fahrer oder Fahrerin)',p1:'1 Person',one:'Nur Hinfahrt',round:'Hin- und Rückfahrt',errKm:'Gib eine Strecke über 0 km ein.',errCons:'Gib einen Verbrauch über 0 l/100 km ein.',used:'Berechnet',roundNote:'hin und zurück',noTolls:'Maut und Vignetten sind nicht enthalten.',tollsLink:'Maut ansehen'},
   es:{pass:'¿Cuántas personas van en el coche? (contando a quien conduce)',p1:'1 persona',one:'Solo ida',round:'Ida y vuelta',errKm:'Introduce una distancia mayor que 0 km.',errCons:'Introduce un consumo mayor que 0 l/100 km.',used:'Distancia total',roundNote:'ida y vuelta',noTolls:'Peajes y viñetas no incluidos.',tollsLink:'Ver peajes'},
-  it:{pass:'Quante persone ci sono in auto? (compreso chi guida)',p1:'1 persona',one:'Solo andata',round:'Andata e ritorno',errKm:'Inserisci una distanza maggiore di 0 km.',errCons:'Inserisci un consumo maggiore di 0 l/100 km.',used:'Distanza totale',roundNote:'andata e ritorno',noTolls:'Pedaggi e vignette non inclusi.',tollsLink:'Vedi pedaggi'},
-  cs:{pass:'Kolik vás je v autě? (počítají se všichni, i ten, kdo řídí)',p1:'1 osoba',one:'Jedním směrem',round:'Tam i zpět',errKm:'Zadej vzdálenost větší než 0 km.',errCons:'Zadej spotřebu větší než 0 l/100 km.',used:'Započteno',roundNote:'tam i zpět',noTolls:'Mýto a dálniční známky nejsou zahrnuty.',tollsLink:'Zobrazit mýto'},
+  it:{pass:'Quante persone viaggiano in auto? (conta anche chi guida)',p1:'1 persona',one:'Solo andata',round:'Andata e ritorno',errKm:'Inserisci una distanza maggiore di 0 km.',errCons:'Inserisci un consumo maggiore di 0 l/100 km.',used:'Distanza totale',roundNote:'andata e ritorno',noTolls:'Pedaggi e vignette non inclusi.',tollsLink:'Vedi pedaggi'},
+  cs:{pass:'Kolik vás jede v autě? (včetně toho, kdo řídí)',p1:'1 osoba',one:'Jedním směrem',round:'Tam i zpět',errKm:'Zadej vzdálenost větší než 0 km.',errCons:'Zadej spotřebu větší než 0 l/100 km.',used:'Započteno',roundNote:'tam i zpět',noTolls:'Mýto a dálniční známky nejsou zahrnuty.',tollsLink:'Zobrazit mýto'},
   uk:{pass:'Скільки людей в авто? (разом із тим, хто кермує)',p1:'1 особа',one:'В один бік',round:'Туди й назад',errKm:'Вкажи відстань понад 0 км.',errCons:'Вкажи витрату пального понад 0 л/100 км.',used:'Враховано',roundNote:'туди й назад',noTolls:'Плату за проїзд і вартість віньєток не враховано.',tollsLink:'Переглянути тарифи на проїзд'}
 };
 var tripMult = 1;
