@@ -436,7 +436,7 @@ input.invalid{border-color:var(--red)!important}
 
 <div class="fb-overlay" id="fb-overlay" onclick="if(event.target===this)fbClose()">
   <div class="fb-modal">
-    <h3 id="fb-title">Imaš predlog ali si našel napako?</h3>
+    <h3 id="fb-title">Imaš predlog ali je kje napaka?</h3>
     <form name="feedback" method="POST" data-netlify="true" netlify-honeypot="fb-bot-field" enctype="multipart/form-data" id="fb-form">
       <input type="hidden" name="form-name" value="feedback">
       <p style="display:none"><label>Ne izpolni: <input name="fb-bot-field"></label></p>
@@ -1446,14 +1446,14 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 
 
 var fbTexts = {
-  sl:{title:'Imaš predlog ali si našel napako?', placeholder:'Napiši sem...', shot:'📸 Dodaj screenshot strani', cancel:'Prekliči', submit:'Pošlji', thanks:'Hvala za povratno informacijo! 🙌'},
+  sl:{title:'Imaš predlog ali je kje napaka?', placeholder:'Napiši sem...', shot:'📸 Dodaj screenshot strani', cancel:'Prekliči', submit:'Pošlji', thanks:'Hvala za povratno informacijo! 🙌'},
   en:{title:'Got a suggestion or found a bug?', placeholder:'Write here...', shot:'📸 Add a screenshot of the page', cancel:'Cancel', submit:'Send', thanks:'Thanks for the feedback! 🙌'},
-  hr:{title:'Imaš prijedlog ili si pronašao grešku?', placeholder:'Napiši ovdje...', shot:'📸 Dodaj screenshot stranice', cancel:'Odustani', submit:'Pošalji', thanks:'Hvala na povratnoj informaciji! 🙌'},
+  hr:{title:'Imaš prijedlog ili je negdje greška?', placeholder:'Napiši ovdje...', shot:'📸 Dodaj screenshot stranice', cancel:'Odustani', submit:'Pošalji', thanks:'Hvala na povratnoj informaciji! 🙌'},
   de:{title:'Hast du einen Vorschlag oder einen Fehler gefunden?', placeholder:'Hier schreiben...', shot:'📸 Screenshot der Seite hinzufügen', cancel:'Abbrechen', submit:'Senden', thanks:'Danke für dein Feedback! 🙌'},
   es:{title:'¿Tienes una sugerencia o encontraste un error?', placeholder:'Escribe aquí...', shot:'📸 Añadir una captura de pantalla', cancel:'Cancelar', submit:'Enviar', thanks:'¡Gracias por tu opinión! 🙌'},
   it:{title:'Hai un suggerimento o hai trovato un errore?', placeholder:'Scrivi qui...', shot:'📸 Aggiungi uno screenshot della pagina', cancel:'Annulla', submit:'Invia', thanks:'Grazie per il feedback! 🙌'},
-  cs:{title:'Máš návrh nebo jsi našel chybu?', placeholder:'Napiš sem...', shot:'📸 Přidat snímek stránky', cancel:'Zrušit', submit:'Odeslat', thanks:'Díky za zpětnou vazbu! 🙌'},
-  uk:{title:'Є пропозиція чи знайшов помилку?', placeholder:'Напиши тут...', shot:'📸 Додати скриншот сторінки', cancel:'Скасувати', submit:'Надіслати', thanks:'Дякую за відгук! 🙌'}
+  cs:{title:'Máš návrh nebo je někde chyba?', placeholder:'Napiš sem...', shot:'📸 Přidat snímek stránky', cancel:'Zrušit', submit:'Odeslat', thanks:'Díky za zpětnou vazbu! 🙌'},
+  uk:{title:'Є пропозиція або помилка на сторінці?', placeholder:'Напиши тут...', shot:'📸 Додати скриншот сторінки', cancel:'Скасувати', submit:'Надіслати', thanks:'Дякую за відгук! 🙌'}
 };
 function fbApplyLang() {
   var ft = fbTexts[lang] || fbTexts.en;
