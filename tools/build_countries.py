@@ -415,6 +415,7 @@ class Site:
         s = re.sub(r'<a href="[^"]*" class="back-link" id="back-link">[^<]*</a>', '<a href="%s" class="back-link" id="back-link">%s</a>' % (back, esc(backtxt)), s, count=1)
         s = s.replace("  document.getElementById('back-link').textContent = backTexts[l];\n", '').replace("  document.getElementById('back-link').href = '/' + l + '/guides.html';\n", '').replace("  document.title = pageTitles[l] || pageTitles.en;\n", '')
         main = '<div class="lang-section active" id="section-%s">\n<h1 class="article-title">%s</h1>\n<div class="article-meta">%s</div>\n<div class="article-body">\n%s\n</div>\n</div>\n' % (l, h1, meta, body)
+        a = s.index('<div class="lang-section active"'); b = s.index('  <p class="subnav"')
         s = s[:a] + main + s[b:]
         url = '%s/%s/%s' % (SITE, l, fname)
         s = re.sub(r'<title>.*?</title>', lambda m: '<title>%s</title>' % esc(title), s, count=1, flags=re.S)
