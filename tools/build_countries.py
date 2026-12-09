@@ -389,8 +389,12 @@ class Site:
         if tl:
             d = tl[l]
             pairs = re.findall(r'<strong>([^<]*?):?</strong>\s*([^<]*)', d['prices'])
-            if pairs and all(len(a) <= 16 for a, b in pairs):
-                grid = '<div class="eq tl">' + ''.join('<div><small>%s</small>%s</div>' % (a.rstrip(':'), b.strip()) for a, b in pairs) + '</div>'
+            if pairs and all(len(a) <= 16 and re.search(r'\d', b) for a, b in pairs):
+                grid = '<div class="eq tl">' + ''.join('<div><small>%s</small>%s</div>' % (a.rstrip(':'), b.strip().lstrip(':').strip()) for a, b in pairs) + '</div>'
+                # text before the first price (e.g. "For cars not registered in Moldova") would be lost in the grid
+                lead = re.sub(r'(<br>\s*)+$', '', d['prices'].split('<strong>')[0]).strip()
+                if lead:
+                    grid = '<p>%s</p>%s' % (lead, grid)
             else:
                 grid = '<div class="ct-box">%s</div>' % d['prices']
             note = d['note']; extra = ''
