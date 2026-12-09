@@ -1,7 +1,7 @@
 // TankSmart service worker.
 // Pages: always try the network first, so prices are fresh when online.
 // If there is no connection, show the last saved copy (latest prices seen on this phone).
-var VERSION = 'ts-v1';
+var VERSION = 'ts-v2';
 var CORE = ['/', '/index.html', '/manifest.webmanifest', '/assets/logo/icon-192.png', '/assets/logo/favicon.svg'];
 
 self.addEventListener('install', function (e) {
@@ -19,6 +19,7 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.indexOf('/api/') === 0) return; // place search and routes always go to the network
 
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') !== -1) {
     e.respondWith(fetch(req).then(function (res) {

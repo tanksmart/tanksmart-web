@@ -241,6 +241,41 @@ input.invalid{border-color:var(--red)!important}
 .trip-toggle{display:flex;gap:6px;margin-top:10px}
 .trip-opt{flex:1;padding:9px 8px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text2);font:inherit;font-size:.88rem;cursor:pointer}
 .trip-opt.active{background:var(--orange);color:#13161b;border-color:var(--orange);font-weight:600}
+.ac{position:relative}
+.ac-list{position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--bg3);border:1px solid var(--border);border-top:none;display:none;max-height:280px;overflow:auto}
+.ac-list.open{display:block}
+.ac-opt{display:block;width:100%;text-align:left;background:none;border:none;border-top:1px solid var(--border);color:var(--text);font:inherit;font-size:.92rem;padding:10px 12px;min-height:44px;cursor:pointer}
+.ac-opt small{color:var(--text2);font-size:.78rem;margin-left:6px}
+.ac-opt.hl,.ac-opt:hover{background:var(--bg2)}
+.ac-empty{padding:10px 12px;font-size:.85rem;color:var(--text2)}
+.route-info{font-size:.85rem;color:var(--text2);margin-top:10px;line-height:1.5}
+.route-info.ok{background:var(--sky-dim);border:1px solid rgba(95,168,211,.25);padding:10px 12px;color:var(--text)}
+.route-info:empty,.km-auto:empty,.route-hint:empty{display:none}
+.km-auto,.route-hint{font-size:.8rem;color:var(--green);margin-top:5px;line-height:1.4}
+.rt-box{background:var(--bg2);border:1px solid var(--border);padding:18px 16px;margin-bottom:16px}
+.rt-title{font-size:0.78rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px}
+.rt-card{background:var(--bg3);border:1px solid var(--border);padding:12px 14px;margin-top:10px}
+.rt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rt-name{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;color:var(--text)}
+.rt-km{font-family:var(--font-mono);font-size:.78rem;color:var(--text2);font-weight:400}
+.rt-head .toll-badge{margin-bottom:0}
+.rt-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:10px}
+.rt-opt{min-height:48px;padding:6px 8px;border:1px solid var(--border);background:transparent;color:var(--text2);font:inherit;font-size:.82rem;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.rt-opt b{font-family:var(--font-mono);font-size:.82rem}
+.rt-opt.on{border-color:var(--orange);background:var(--orange-dim);color:var(--text)}
+.rt-ex{margin-top:10px;padding:8px 10px;border:1px dashed rgba(255,255,255,.14);font-size:.8rem;color:var(--text2);line-height:1.7}
+.rt-txt{font-size:.82rem;color:var(--text2);line-height:1.5;margin-top:8px}
+.rt-more{margin-top:8px}
+.rt-more summary{cursor:pointer;color:var(--orange);font-size:.8rem}
+.rt-more div{font-size:.78rem;color:var(--text2);line-height:1.5;margin-top:6px}
+.rt-more a{color:var(--orange)}
+.rt-sum{border-top:1px solid var(--border);margin-top:14px;padding-top:10px;font-size:.88rem}
+.rt-row{display:flex;justify-content:space-between;gap:10px;margin-top:4px;color:var(--text2)}
+.rt-row span:last-child{font-family:var(--font-mono);color:var(--text);white-space:nowrap}
+.rt-total{font-weight:700;color:var(--text);font-size:.95rem;margin-top:8px}
+.rt-total span:last-child{color:var(--orange);font-size:1.1rem}
+.rt-pp span:last-child{color:var(--green)}
+.rt-note{font-size:.78rem;color:var(--text3);margin-top:8px;line-height:1.5}
 .no-tolls{font-size:.85rem;color:var(--text2);margin:10px 0 0}
 .no-tolls a{color:var(--orange);text-decoration:underline}
 .price-date{font-size:.8rem;color:var(--text2);margin:10px 0 2px}
@@ -339,7 +374,7 @@ input.invalid{border-color:var(--red)!important}
       </div>
       <div>
         <label id="lbl-ftype">Druh paliva</label>
-        <select id="fuelType" aria-labelledby="lbl-ftype" onchange="liveRecalc()">
+        <select id="fuelType" aria-labelledby="lbl-ftype" onchange="liveRecalc();updateCheapHint()">
           <option value="b95">Benzin 95</option>
           <option value="b98">Benzin 98/100</option>
           <option value="diesel">Nafta</option>
@@ -349,9 +384,15 @@ input.invalid{border-color:var(--red)!important}
   </div>
   <div class="card">
     <div class="card-title" id="lbl-trip">Podrobnosti cesty</div>
+    <label for="rFrom" id="lbl-from">From</label>
+    <div class="ac"><input type="text" id="rFrom" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac-rFrom" autocomplete="off" spellcheck="false" oninput="acInput('rFrom')" onkeydown="acKey(event,'rFrom')" onblur="acBlur('rFrom')"><div class="ac-list" id="ac-rFrom" role="listbox"></div></div>
+    <label for="rTo" id="lbl-to">To</label>
+    <div class="ac"><input type="text" id="rTo" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac-rTo" autocomplete="off" spellcheck="false" oninput="acInput('rTo')" onkeydown="acKey(event,'rTo')" onblur="acBlur('rTo')"><div class="ac-list" id="ac-rTo" role="listbox"></div></div>
+    <div class="route-info" id="routeInfo" aria-live="polite"></div>
     <label id="lbl-km">Vzdálenost (km)</label>
     <input type="text" id="km" aria-labelledby="lbl-km" oninput="fieldErr(this.id,'');liveRecalc()" aria-describedby="err-km" placeholder="např. 350" inputmode="numeric" autocomplete="off">
     <div class="field-err" id="err-km" role="alert"></div>
+    <div class="km-auto" id="kmAuto"></div>
     <div class="trip-toggle" role="group" aria-label="Trip direction" id="trip-group">
       <button type="button" class="trip-opt active" id="trip-one" aria-pressed="true" onclick="setTrip(1)">Jedním směrem</button>
       <button type="button" class="trip-opt" id="trip-round" aria-pressed="false" onclick="setTrip(2)">Tam i zpět</button>
@@ -359,6 +400,7 @@ input.invalid{border-color:var(--red)!important}
     <label id="lbl-country">Kde budeš tankovat?</label>
     <select id="country" aria-labelledby="lbl-country" aria-describedby="err-price" onchange="liveRecalc()"></select>
     <div class="field-err" id="err-price" role="alert"></div>
+    <div class="route-hint" id="cheapHint"></div>
     <hr class="divider">
     <label id="lbl-pass">Kolik vás jede v autě? (včetně toho, kdo řídí)</label>
     <select id="passengers" aria-labelledby="lbl-pass" onchange="updateNames();liveRecalc()">
@@ -379,7 +421,8 @@ input.invalid{border-color:var(--red)!important}
       <div class="detail" id="costDetail"></div>
       <div class="split-grid" id="splitBox"></div>
     </div>
-    <p class="no-tolls"><span id="no-tolls-txt">Mýto a dálniční známky nejsou zahrnuty.</span> <a href="#tolls" id="no-tolls-link" onclick="showTab('tolls');return false;">Zobrazit mýto</a></p>
+    <div id="routeTolls"></div>
+    <p class="no-tolls" id="no-tolls-p"><span id="no-tolls-txt">Mýto a dálniční známky nejsou zahrnuty.</span> <a href="#tolls" id="no-tolls-link" onclick="showTab('tolls');return false;">Zobrazit mýto</a></p>
     <p class="notice" id="notice-calc">Ceny jsou orientační. Před cestou si ověř aktuální ceny.</p>
   </div>
 </div>
@@ -1834,6 +1877,157 @@ var CX = {
   cs:{pass:'Kolik vás jede v autě? (včetně toho, kdo řídí)',p1:'1 osoba',one:'Jedním směrem',round:'Tam i zpět',errKm:'Zadej vzdálenost větší než 0 km.',errCons:'Zadej spotřebu větší než 0 l/100 km.',used:'Započteno',roundNote:'tam i zpět',noTolls:'Mýto a dálniční známky nejsou zahrnuty.',tollsLink:'Zobrazit mýto'},
   uk:{pass:'Скільки людей в авто? (разом із тим, хто кермує)',p1:'1 особа',one:'В один бік',round:'Туди й назад',errKm:'Вкажи відстань понад 0 км.',errCons:'Вкажи витрату пального понад 0 л/100 км.',used:'Враховано',roundNote:'туди й назад',noTolls:'Плату за проїзд і вартість віньєток не враховано.',tollsLink:'Переглянути тарифи на проїзд'}
 };
+
+// ---- Route (From / To), vignettes and tolls on the route ----
+var RT = {"sl": {"from": "Od", "to": "Do", "phFrom": "npr. Ljubljana", "phTo": "npr. Split", "none": "Ni zadetkov. Poskusi z drugim imenom kraja.", "routing": "Računam pot ...", "err": "Poti ni bilo mogoče izračunati. Kilometre vpiši ročno.", "busy": "Iskanje poti je trenutno preobremenjeno. Kilometre vpiši ročno ali poskusi čez nekaj minut.", "via": "Države na poti: {c}.", "dur": "Vožnja traja približno {t}.", "auto": "Kilometri so izračunani iz poti. Lahko jih popraviš ali vpišeš ročno.", "cheap": "Najcenejše gorivo na tej poti ({f}): {c}.", "title": "Vinjete in cestnine na tej poti", "pick": "Katero vinjeto potrebuješ?", "have": "Že imam", "notAdded": "ne prištejem", "perKm": "Plačaš glede na prevožene kilometre ali odsek, zato je znesek odvisen od tega, kje zapelješ na avtocesto in kje z nje.", "example": "Primer", "more": "Kje kupiš in kaj še velja", "free": "Brez vinjete in cestnine za osebni avto.", "fuel": "Gorivo", "vin": "Vinjeta", "haveIt": "že imaš", "total": "Skupaj gorivo in vinjete", "totalFuel": "Skupaj (samo gorivo)", "pp": "Na osebo", "plusToll": "Zraven pride še cestnina: {c}.", "approx": "Znesek z ~ je preračunan iz lokalne valute.", "age": "Kako star je avto?", "attrib": "Pot izračuna openrouteservice.org, podatki © OpenStreetMap."}, "en": {"from": "From", "to": "To", "phFrom": "e.g. Munich", "phTo": "e.g. Split", "none": "No matches. Try another place name.", "routing": "Calculating the route ...", "err": "The route could not be calculated. Enter the kilometres yourself.", "busy": "Route search is busy right now. Enter the kilometres yourself or try again in a few minutes.", "via": "Countries on the way: {c}.", "dur": "Driving time is about {t}.", "auto": "Kilometres calculated from the route. You can change them or type your own.", "cheap": "Cheapest fuel on this route ({f}): {c}.", "title": "Vignettes and tolls on this route", "pick": "Which vignette do you need?", "have": "Already have one", "notAdded": "not added", "perKm": "You pay by distance or section, so the amount depends on where you get on and off the motorway.", "example": "Example", "more": "Where to buy and what else applies", "free": "No vignette or toll for cars.", "fuel": "Fuel", "vin": "Vignette", "haveIt": "already have", "total": "Total fuel and vignettes", "totalFuel": "Total (fuel only)", "pp": "Per person", "plusToll": "Tolls come on top: {c}.", "approx": "Amounts with ~ are converted from the local currency.", "age": "How old is the car?", "attrib": "Route by openrouteservice.org, data © OpenStreetMap."}, "hr": {"from": "Od", "to": "Do", "phFrom": "npr. Zagreb", "phTo": "npr. Split", "none": "Nema rezultata. Pokušaj s drugim nazivom mjesta.", "routing": "Računam rutu ...", "err": "Rutu nije bilo moguće izračunati. Upiši kilometre ručno.", "busy": "Traženje rute trenutačno je preopterećeno. Upiši kilometre ručno ili pokušaj za nekoliko minuta.", "via": "Zemlje na putu: {c}.", "dur": "Vožnja traje otprilike {t}.", "auto": "Kilometri su izračunani iz rute. Možeš ih promijeniti ili upisati ručno.", "cheap": "Najjeftinije gorivo na ovom putu ({f}): {c}.", "title": "Vinjete i cestarine na ovom putu", "pick": "Koju vinjetu trebaš?", "have": "Već imam", "notAdded": "ne zbrajam", "perKm": "Plaćaš prema prijeđenim kilometrima ili dionici, pa iznos ovisi o tome gdje ulaziš na autocestu i gdje izlaziš.", "example": "Primjer", "more": "Gdje kupiti i što još vrijedi", "free": "Bez vinjete i cestarine za osobni automobil.", "fuel": "Gorivo", "vin": "Vinjeta", "haveIt": "već imaš", "total": "Ukupno gorivo i vinjete", "totalFuel": "Ukupno (samo gorivo)", "pp": "Po osobi", "plusToll": "Uz to ide još cestarina: {c}.", "approx": "Iznos s ~ preračunan je iz lokalne valute.", "age": "Koliko je auto star?", "attrib": "Rutu izračunava openrouteservice.org, podaci © OpenStreetMap."}, "de": {"from": "Von", "to": "Nach", "phFrom": "z. B. München", "phTo": "z. B. Split", "none": "Keine Treffer. Versuch es mit einem anderen Ortsnamen.", "routing": "Route wird berechnet ...", "err": "Die Route konnte nicht berechnet werden. Gib die Kilometer selbst ein.", "busy": "Die Routensuche ist gerade ausgelastet. Gib die Kilometer selbst ein oder versuch es in ein paar Minuten noch einmal.", "via": "Länder auf der Strecke: {c}.", "dur": "Fahrzeit etwa {t}.", "auto": "Die Kilometer stammen aus der Route. Du kannst sie ändern oder selbst eingeben.", "cheap": "Am günstigsten tankst du auf dieser Strecke ({f}) in: {c}.", "title": "Vignetten und Maut auf dieser Strecke", "pick": "Welche Vignette brauchst du?", "have": "Habe ich schon", "notAdded": "nicht mitgerechnet", "perKm": "Du zahlst nach Strecke oder Abschnitt, der Betrag hängt also davon ab, wo du auf die Autobahn auffährst und wo du sie verlässt.", "example": "Beispiel", "more": "Wo kaufen und was sonst noch gilt", "free": "Keine Vignette und keine Maut für Pkw.", "fuel": "Sprit", "vin": "Vignette", "haveIt": "schon vorhanden", "total": "Sprit und Vignetten zusammen", "totalFuel": "Gesamt (nur Sprit)", "pp": "Pro Person", "plusToll": "Dazu kommt noch Maut: {c}.", "approx": "Beträge mit ~ sind aus der Landeswährung umgerechnet.", "age": "Wie alt ist das Auto?", "attrib": "Route: openrouteservice.org, Daten © OpenStreetMap."}, "es": {"from": "Desde", "to": "Hasta", "phFrom": "p. ej. Madrid", "phTo": "p. ej. Lisboa", "none": "Sin resultados. Prueba con otro nombre de lugar.", "routing": "Calculando la ruta ...", "err": "No se ha podido calcular la ruta. Escribe los kilómetros a mano.", "busy": "La búsqueda de rutas está saturada ahora mismo. Escribe los kilómetros a mano o inténtalo dentro de unos minutos.", "via": "Países en el camino: {c}.", "dur": "Unas {t} de conducción.", "auto": "Kilómetros calculados a partir de la ruta. Puedes cambiarlos o escribir los tuyos.", "cheap": "Combustible más barato en esta ruta ({f}): {c}.", "title": "Viñetas y peajes en esta ruta", "pick": "¿Qué viñeta necesitas?", "have": "Ya la tengo", "notAdded": "no se suma", "perKm": "Se paga según los kilómetros o el tramo, así que el importe depende de dónde entras en la autopista y dónde sales.", "example": "Ejemplo", "more": "Dónde comprarla y qué más hay que saber", "free": "Sin viñeta ni peaje para turismos.", "fuel": "Combustible", "vin": "Viñeta", "haveIt": "ya la tienes", "total": "Total combustible y viñetas", "totalFuel": "Total (solo combustible)", "pp": "Por persona", "plusToll": "Además hay peajes en: {c}.", "approx": "Los importes con ~ están convertidos de la moneda local.", "age": "¿Qué antigüedad tiene el coche?", "attrib": "Ruta calculada por openrouteservice.org, datos © OpenStreetMap."}, "it": {"from": "Da", "to": "A", "phFrom": "es. Milano", "phTo": "es. Lubiana", "none": "Nessun risultato. Prova con un altro nome di località.", "routing": "Calcolo il percorso ...", "err": "Non è stato possibile calcolare il percorso. Inserisci i chilometri a mano.", "busy": "La ricerca dei percorsi è sovraccarica in questo momento. Inserisci i chilometri a mano o riprova tra qualche minuto.", "via": "Paesi lungo il percorso: {c}.", "dur": "Circa {t} di guida.", "auto": "Chilometri calcolati dal percorso. Puoi modificarli o inserirli a mano.", "cheap": "Carburante più conveniente su questo percorso ({f}): {c}.", "title": "Vignette e pedaggi su questo percorso", "pick": "Quale vignetta ti serve?", "have": "Ce l'ho già", "notAdded": "non sommata", "perKm": "Si paga in base ai chilometri o alla tratta, quindi l'importo dipende da dove entri in autostrada e da dove esci.", "example": "Esempio", "more": "Dove si compra e cos'altro vale", "free": "Nessuna vignetta e nessun pedaggio per le auto.", "fuel": "Carburante", "vin": "Vignetta", "haveIt": "ce l'hai già", "total": "Totale carburante e vignette", "totalFuel": "Totale (solo carburante)", "pp": "A persona", "plusToll": "In più ci sono i pedaggi: {c}.", "approx": "Gli importi con ~ sono convertiti dalla valuta locale.", "age": "Quanti anni ha l'auto?", "attrib": "Percorso calcolato da openrouteservice.org, dati © OpenStreetMap."}, "cs": {"from": "Odkud", "to": "Kam", "phFrom": "např. Praha", "phTo": "např. Split", "none": "Nic nenalezeno. Zkus jiný název místa.", "routing": "Počítám trasu ...", "err": "Trasu se nepodařilo spočítat. Zadej kilometry ručně.", "busy": "Hledání tras je teď přetížené. Zadej kilometry ručně nebo to zkus za pár minut.", "via": "Země na trase: {c}.", "dur": "Jízda trvá zhruba {t}.", "auto": "Kilometry jsou spočítané z trasy. Můžeš je upravit nebo zadat ručně.", "cheap": "Nejlevnější palivo na této trase ({f}): {c}.", "title": "Dálniční známky a mýto na této trase", "pick": "Jakou známku potřebuješ?", "have": "Už mám", "notAdded": "nepočítám", "perKm": "Platíš podle ujetých kilometrů nebo úseku, takže částka závisí na tom, kde na dálnici najedeš a kde z ní sjedeš.", "example": "Příklad", "more": "Kde koupit a co ještě platí", "free": "Bez dálniční známky i mýta pro osobní auta.", "fuel": "Palivo", "vin": "Dálniční známka", "haveIt": "už máš", "total": "Celkem palivo a známky", "totalFuel": "Celkem (jen palivo)", "pp": "Na osobu", "plusToll": "K tomu ještě mýto: {c}.", "approx": "Částky s ~ jsou přepočtené z místní měny.", "age": "Jak staré je auto?", "attrib": "Trasu počítá openrouteservice.org, data © OpenStreetMap."}, "uk": {"from": "Звідки", "to": "Куди", "phFrom": "напр. Відень", "phTo": "напр. Краків", "none": "Нічого не знайдено. Спробуй іншу назву місця.", "routing": "Рахую маршрут ...", "err": "Не вдалося розрахувати маршрут. Вкажи кілометри вручну.", "busy": "Пошук маршрутів зараз перевантажений. Вкажи кілометри вручну або спробуй за кілька хвилин.", "via": "Країни на шляху: {c}.", "dur": "Їхати приблизно {t}.", "auto": "Кілометри розраховано за маршрутом. Можеш їх змінити або вказати свої.", "cheap": "Найдешевше пальне на цьому маршруті ({f}): {c}.", "title": "Віньєтки та плата за проїзд на цьому маршруті", "pick": "Яка віньєтка тобі потрібна?", "have": "Вже маю", "notAdded": "не додаю", "perKm": "Платиш за кілометри або ділянку, тож сума залежить від того, де заїжджаєш на автомагістраль і де з неї з’їжджаєш.", "example": "Приклад", "more": "Де купити і що ще варто знати", "free": "Без віньєтки й плати за проїзд для легкових авто.", "fuel": "Пальне", "vin": "Віньєтка", "haveIt": "вже маєш", "total": "Разом пальне й віньєтки", "totalFuel": "Разом (лише пальне)", "pp": "На особу", "plusToll": "Окремо доведеться платити за проїзд: {c}.", "approx": "Суми з ~ перераховано з місцевої валюти.", "age": "Скільки років авто?", "attrib": "Маршрут розраховує openrouteservice.org, дані © OpenStreetMap."}};
+var DUR = {"sl": {"1d": "1 dan", "we": "Vikend", "wk": "Teden", "7d": "7 dni", "10d": "10 dni", "15d": "15 dni", "30d": "30 dni", "60d": "60 dni", "90d": "90 dni", "180d": "180 dni", "1m": "1 mesec", "2m": "2 meseca", "3m": "3 meseci", "1y": "Letna"}, "en": {"1d": "1 day", "we": "Weekend", "wk": "1 week", "7d": "7 days", "10d": "10 days", "15d": "15 days", "30d": "30 days", "60d": "60 days", "90d": "90 days", "180d": "180 days", "1m": "1 month", "2m": "2 months", "3m": "3 months", "1y": "Annual"}, "hr": {"1d": "1 dan", "we": "Vikend", "wk": "Tjedan", "7d": "7 dana", "10d": "10 dana", "15d": "15 dana", "30d": "30 dana", "60d": "60 dana", "90d": "90 dana", "180d": "180 dana", "1m": "1 mjesec", "2m": "2 mjeseca", "3m": "3 mjeseca", "1y": "Godišnja"}, "de": {"1d": "1 Tag", "we": "Wochenende", "wk": "Woche", "7d": "7 Tage", "10d": "10 Tage", "15d": "15 Tage", "30d": "30 Tage", "60d": "60 Tage", "90d": "90 Tage", "180d": "180 Tage", "1m": "1 Monat", "2m": "2 Monate", "3m": "3 Monate", "1y": "Jahr"}, "es": {"1d": "1 día", "we": "Fin de semana", "wk": "Semana", "7d": "7 días", "10d": "10 días", "15d": "15 días", "30d": "30 días", "60d": "60 días", "90d": "90 días", "180d": "180 días", "1m": "1 mes", "2m": "2 meses", "3m": "3 meses", "1y": "Anual"}, "it": {"1d": "1 giorno", "we": "Fine settimana", "wk": "Settimana", "7d": "7 giorni", "10d": "10 giorni", "15d": "15 giorni", "30d": "30 giorni", "60d": "60 giorni", "90d": "90 giorni", "180d": "180 giorni", "1m": "1 mese", "2m": "2 mesi", "3m": "3 mesi", "1y": "Annuale"}, "cs": {"1d": "1 den", "we": "Víkend", "wk": "Týden", "7d": "7 dní", "10d": "10 dní", "15d": "15 dní", "30d": "30 dní", "60d": "60 dní", "90d": "90 dní", "180d": "180 dní", "1m": "1 měsíc", "2m": "2 měsíce", "3m": "3 měsíce", "1y": "Roční"}, "uk": {"1d": "1 день", "we": "Вихідні", "wk": "Тиждень", "7d": "7 днів", "10d": "10 днів", "15d": "15 днів", "30d": "30 днів", "60d": "60 днів", "90d": "90 днів", "180d": "180 днів", "1m": "1 місяць", "2m": "2 місяці", "3m": "3 місяці", "1y": "Рік"}};
+var AGE = {"sl": {"e6": "2016 ali novejši (Euro 6)", "e45": "2006 do 2015 (Euro 4 in 5)", "e3": "Starejši od 2006 (Euro 3 ali manj)", "ev": "Električni avto"}, "en": {"e6": "2016 or newer (Euro 6)", "e45": "2006 to 2015 (Euro 4 and 5)", "e3": "Older than 2006 (Euro 3 or lower)", "ev": "Electric car"}, "hr": {"e6": "2016. ili novije (Euro 6)", "e45": "2006. do 2015. (Euro 4 i 5)", "e3": "Starije od 2006. (Euro 3 ili niže)", "ev": "Električni automobil"}, "de": {"e6": "Baujahr 2016 oder neuer (Euro 6)", "e45": "Baujahr 2006 bis 2015 (Euro 4 und 5)", "e3": "Älter als 2006 (Euro 3 oder niedriger)", "ev": "Elektroauto"}, "es": {"e6": "De 2016 o posterior (Euro 6)", "e45": "De 2006 a 2015 (Euro 4 y 5)", "e3": "Anterior a 2006 (Euro 3 o inferior)", "ev": "Coche eléctrico"}, "it": {"e6": "Del 2016 o più recente (Euro 6)", "e45": "Dal 2006 al 2015 (Euro 4 e 5)", "e3": "Prima del 2006 (Euro 3 o inferiore)", "ev": "Auto elettrica"}, "cs": {"e6": "2016 a novější (Euro 6)", "e45": "2006 až 2015 (Euro 4 a 5)", "e3": "Starší než 2006 (Euro 3 a nižší)", "ev": "Elektromobil"}, "uk": {"e6": "2016 року і новіші (Euro 6)", "e45": "2006–2015 років (Euro 4 і 5)", "e3": "Старші за 2006 рік (Euro 3 і нижче)", "ev": "Електромобіль"}};
+// Vignette prices for a car. cur + r: price in local currency, r = units per 1 EUR (BNR / ECB, 7. 12. 2026).
+// o27: prices from 1. 1. 2027. Keep in step with the toll tab (var tolls).
+var VIG = {
+  si:{o:[['7d',16],['1m',32],['1y',117.5]]},
+  at:{o:[['1d',9.6],['10d',12.8],['2m',32],['1y',106.8]], o27:[['1d',9.8],['10d',13],['2m',32.6],['1y',108.9]]},
+  cz:{cur:'CZK',r:24.4,o:[['1d',230],['10d',300],['30d',480],['1y',2570]]},
+  sk:{o:[['1d',8.1],['10d',10.8],['30d',17.1],['1y',90]]},
+  hu:{cur:'HUF',r:369,o:[['1d',5550],['10d',6900],['1m',11170],['1y',61760]], o27:[['1d',5630],['10d',6990],['1m',11320],['1y',62560]]},
+  bg:{o:[['1d',5.3],['we',6.6],['wk',10],['1m',19.9],['3m',35.9],['1y',64.5]]},
+  ro:{cur:'RON',r:5.35,age:{e6:[['1d',22],['10d',30],['30d',48],['60d',76],['1y',254]],e45:[['1d',26],['10d',35],['30d',55],['60d',87],['1y',292]],e3:[['1d',29],['10d',39],['30d',62],['60d',99],['1y',330]],ev:[['1d',20],['10d',27],['30d',43],['60d',68],['1y',228]]}},
+  ch:{cur:'CHF',r:0.92,o:[['1y',40]]},
+  md:{o:[['7d',4],['15d',8],['30d',16],['90d',45],['180d',85]]}
+};
+var routeSel = {rFrom:null, rTo:null}, routeData = null, rtPickSel = {}, rtAge = 'e6';
+var acTimer = {}, acSeq = 0, acCache = {}, acItems = {rFrom:[], rTo:[]}, acHl = {rFrom:-1, rTo:-1};
+function rtT(){ return RT[lang]||RT.en; }
+function isoKey(iso){ for (var k in prices) { if (isoFromFlag(prices[k].flag)===iso) return k; } return null; }
+function isoName(iso){ var k=isoKey(iso); return k ? ((T[lang].countries&&T[lang].countries[k])||k) : iso.toUpperCase(); }
+function isoToll(iso){ for (var i=0;i<tolls.length;i++){ if (isoFromFlag(tolls[i].flag)===iso) return tolls[i]; } return null; }
+function fmtDur(min){ var h=Math.floor(min/60), m=min%60, uk=lang==='uk'; var H=uk?' год':' h', M=uk?' хв':' min'; return h ? (h+H+(m?' '+m+M:'')) : (m+M); }
+function applyRT(){
+  var r=rtT(), set=function(id,txt){var el=document.getElementById(id);if(el)el.textContent=txt;};
+  set('lbl-from',r.from); set('lbl-to',r.to);
+  var a=document.getElementById('rFrom'), b=document.getElementById('rTo');
+  if(a) a.placeholder=r.phFrom; if(b) b.placeholder=r.phTo;
+  if(routeData) showRouteInfo(); updateCheapHint();
+}
+function acClose(id){ var l=document.getElementById('ac-'+id); if(l){l.classList.remove('open'); l.innerHTML='';} var i=document.getElementById(id); if(i) i.setAttribute('aria-expanded','false'); acHl[id]=-1; }
+function acBlur(id){ setTimeout(function(){acClose(id);},150); }
+function acInput(id){
+  routeSel[id]=null;
+  if(routeData){ routeData=null; document.getElementById('kmAuto').textContent=''; document.getElementById('cheapHint').textContent=''; liveRecalc(); }
+  var ri=document.getElementById('routeInfo'); ri.textContent=''; ri.className='route-info';
+  clearTimeout(acTimer[id]);
+  var q=document.getElementById(id).value.trim();
+  if(q.length<3){ acClose(id); return; }
+  acTimer[id]=setTimeout(function(){ acFetch(id,q); },350);
+}
+function acFetch(id,q){
+  var key=lang+'|'+q.toLowerCase();
+  if(acCache[key]){ acShow(id,acCache[key]); return; }
+  var seq=++acSeq;
+  fetch('/api/places?lang='+encodeURIComponent(lang)+'&q='+encodeURIComponent(q)).then(function(r){ if(!r.ok) throw r.status; return r.json(); }).then(function(d){
+    acCache[key]=d.places||[];
+    if(seq===acSeq && document.getElementById(id).value.trim()===q) acShow(id,acCache[key]);
+  }).catch(function(s){ if(seq!==acSeq) return; var ri=document.getElementById('routeInfo'); ri.className='route-info'; ri.textContent= s===429 ? rtT().busy : rtT().err; acClose(id); });
+}
+function acShow(id,list){
+  var box=document.getElementById('ac-'+id); acItems[id]=list; acHl[id]=-1;
+  if(!list.length){ box.innerHTML='<div class="ac-empty">'+esc(rtT().none)+'</div>'; }
+  else box.innerHTML=list.map(function(p,i){ return '<button type="button" class="ac-opt" role="option" id="ac-'+id+'-'+i+'" onmousedown="event.preventDefault();acPick(\''+id+'\','+i+')" onclick="acPick(\''+id+'\','+i+')">'+esc(p.name)+(p.more?'<small>'+esc(p.more)+'</small>':'')+'</button>'; }).join('');
+  box.classList.add('open'); document.getElementById(id).setAttribute('aria-expanded','true');
+}
+function acKey(e,id){
+  var n=acItems[id].length, box=document.getElementById('ac-'+id);
+  if(!box.classList.contains('open')||!n) return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); acHl[id]=(acHl[id]+(e.key==='ArrowDown'?1:n-1))%n;
+    box.querySelectorAll('.ac-opt').forEach(function(b,i){b.classList.toggle('hl',i===acHl[id]);}); document.getElementById(id).setAttribute('aria-activedescendant','ac-'+id+'-'+acHl[id]); }
+  else if(e.key==='Enter'){ e.preventDefault(); acPick(id, acHl[id]<0?0:acHl[id]); }
+  else if(e.key==='Escape'){ acClose(id); }
+}
+function acPick(id,i){
+  var p=acItems[id][i]; if(!p) return;
+  var inp=document.getElementById(id); inp.value=p.name; routeSel[id]=p; acClose(id);
+  if(id==='rFrom' && !routeSel.rTo){ document.getElementById('rTo').focus(); }
+  if(routeSel.rFrom && routeSel.rTo) fetchRoute();
+}
+function fetchRoute(){
+  var a=routeSel.rFrom, b=routeSel.rTo, ri=document.getElementById('routeInfo');
+  ri.className='route-info'; ri.textContent=rtT().routing;
+  fetch('/api/route',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({from:[a.lon,a.lat],to:[b.lon,b.lat]})}).then(function(r){ if(!r.ok) throw r.status; return r.json(); }).then(function(d){
+    if(routeSel.rFrom!==a||routeSel.rTo!==b) return;
+    if(!d||!d.km){ throw 0; }
+    routeData=d; rtPickSel={};
+    var km=document.getElementById('km'); km.value=String(Math.round(d.km)); fieldErr('km','');
+    document.getElementById('kmAuto').textContent=rtT().auto;
+    showRouteInfo();
+    var best=cheapestOnRoute(); if(best){ document.getElementById('country').value=best; }
+    updateCheapHint();
+    liveRecalc();
+  }).catch(function(s){ ri.className='route-info'; ri.textContent= s===429 ? rtT().busy : rtT().err; });
+}
+function showRouteInfo(){
+  var r=rtT(), ri=document.getElementById('routeInfo'); if(!routeData) return;
+  var names=routeData.countries.map(function(c){return isoName(c.iso);});
+  ri.className='route-info ok';
+  ri.textContent=(names.length?r.via.replace('{c}',names.join(', '))+' ':'')+(routeData.min?r.dur.replace('{t}',fmtDur(routeData.min)):'');
+}
+function cheapestOnRoute(){
+  if(!routeData) return null;
+  var ft=document.getElementById('fuelType').value, best=null;
+  routeData.countries.forEach(function(c){ var k=isoKey(c.iso); if(k&&prices[k]&&prices[k][ft]&&(!best||prices[k][ft]<prices[best][ft])) best=k; });
+  return best;
+}
+function updateCheapHint(){
+  var el=document.getElementById('cheapHint'); if(!el) return;
+  var best=cheapestOnRoute(); if(!best||!routeData||routeData.countries.length<2){ el.textContent=''; return; }
+  var sel=document.getElementById('fuelType'), f=sel.options[sel.selectedIndex].text;
+  el.textContent=rtT().cheap.replace('{f}',f).replace('{c}',(T[lang].countries[best]||best)+' ('+nfmt(prices[best][sel.value],3)+' €/l)');
+}
+function vigOpts(iso){
+  var v=VIG[iso]; if(!v) return null;
+  var list = v.age ? v.age[rtAge] : ((v.o27 && new Date() >= new Date(2027,0,1)) ? v.o27 : v.o);
+  return list.map(function(x){ return {id:x[0], eur: v.cur ? x[1]/v.r : x[1], approx: !!v.cur}; });
+}
+function rtPick(iso,id){ rtPickSel[iso]=id; calculate(true); }
+function rtAgeSet(v){ rtAge=v; calculate(true); }
+function renderRouteTolls(fuelCents, n){
+  var box=document.getElementById('routeTolls'), np=document.getElementById('no-tolls-p');
+  if(!box) return;
+  if(!routeData||!routeData.countries.length){ box.innerHTML=''; if(np) np.style.display=''; return; }
+  if(np) np.style.display='none';
+  var r=rtT(), du=DUR[lang]||DUR.en, cards=[], rows=[], tollC=[], anyApprox=false, vinCents=0;
+  var money=function(e,ap){ return (ap?'~':'')+nfmt(e,2)+' €'; };
+  routeData.countries.forEach(function(c){
+    var tl=isoToll(c.iso); if(!tl) return;
+    var d=tl[lang]||tl.en, name=isoName(c.iso);
+    var head='<div class="rt-head"><span class="rt-name">'+flagImgHtml(tl.flag,18)+esc(name)+' <span class="rt-km">'+c.km+' km</span></span><span class="toll-badge badge-'+tl.type+'">'+d.badge+'</span></div>';
+    var more='<details class="rt-more"><summary>'+esc(r.more)+'</summary><div>'+d.note+'</div></details>';
+    var opts=vigOpts(c.iso);
+    if(opts){
+      var cur=rtPickSel[c.iso]||opts[0].id; if(cur!=='have'&&!opts.some(function(o){return o.id===cur;})) cur=opts[0].id; rtPickSel[c.iso]=cur;
+      var age='';
+      if(VIG[c.iso].age){ var A=AGE[lang]||AGE.en; age='<label style="margin-top:10px">'+esc(r.age)+'</label><select onchange="rtAgeSet(this.value)">'+['e6','e45','e3','ev'].map(function(k){return '<option value="'+k+'"'+(k===rtAge?' selected':'')+'>'+esc(A[k])+'</option>';}).join('')+'</select>'; }
+      var btn=function(id,label,price){ var on=id===cur; return '<button type="button" class="rt-opt'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="rtPick(\''+c.iso+'\',\''+id+'\')"><span>'+esc(label)+'</span><b>'+price+'</b></button>'; };
+      var html=opts.map(function(o){ return btn(o.id, du[o.id]||o.id, money(o.eur,o.approx)); }).join('')+btn('have', r.have, esc(r.notAdded));
+      cards.push('<div class="rt-card">'+head+age+'<div class="rt-txt">'+esc(r.pick)+'</div><div class="rt-opts">'+html+'</div>'+more+'</div>');
+      if(cur==='have'){ rows.push([r.vin+' '+name+': '+r.haveIt, money(0)]); }
+      else { var o=opts.filter(function(x){return x.id===cur;})[0]; var cents=Math.round(o.eur*100); vinCents+=cents; if(o.approx) anyApprox=true;
+        rows.push([r.vin+' '+name+' ('+(lang==='de'?(du[cur]||cur):(du[cur]||cur).toLowerCase())+')', money(cents/100,o.approx)]); }
+    } else if(tl.type==='toll'){
+      tollC.push(name);
+      cards.push('<div class="rt-card">'+head+'<div class="rt-txt">'+esc(r.perKm)+'</div><div class="rt-ex"><b>'+esc(r.example)+':</b><br>'+(d.prices.indexOf('<strong>')>0?d.prices.slice(d.prices.indexOf('<strong>')):d.prices)+'</div>'+more+'</div>');
+    } else {
+      cards.push('<div class="rt-card">'+head+'<div class="rt-txt">'+d.prices+'</div></div>');
+    }
+  });
+  var tot=fuelCents+vinCents, ap=anyApprox?'~':'';
+  var sum='<div class="rt-sum"><div class="rt-row"><span>'+esc(r.fuel)+'</span><span>'+money(fuelCents/100)+'</span></div>'+
+    rows.map(function(x){return '<div class="rt-row"><span>'+esc(x[0])+'</span><span>'+x[1]+'</span></div>';}).join('')+
+    '<div class="rt-row rt-total"><span>'+esc(vinCents?r.total:r.totalFuel)+'</span><span>'+ap+nfmt(tot/100,2)+' €</span></div>'+
+    (n>=2?'<div class="rt-row rt-pp"><span>'+esc(r.pp)+' ('+n+')</span><span>'+ap+nfmt(tot/n/100,2)+' €</span></div>':'')+
+    (tollC.length?'<div class="rt-note">'+esc(r.plusToll.replace('{c}',tollC.join(', ')))+'</div>':'')+
+    (anyApprox?'<div class="rt-note">'+esc(r.approx)+'</div>':'')+'</div>';
+  box.innerHTML='<div class="rt-box"><div class="rt-title">'+esc(r.title)+'</div>'+cards.join('')+sum+'<div class="rt-note">'+esc(r.attrib)+'</div></div>';
+}
 var tripMult = 1;
 function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 var calcDone = false;
@@ -1864,6 +2058,7 @@ function applyCX(){
   ph('km','350'); ph('consumption',lang==='en'?'6.5':'6,5'); ph('vName','VW Golf');
   var ps=document.getElementById('passengers'); if(ps&&ps.options[0]) ps.options[0].text=c.p1;
   ['km','consumption'].forEach(function(id){fieldErr(id,'');});
+  applyRT();
 }
 function fieldErr(id,msg){
   var inp=document.getElementById(id), box=document.getElementById('err-'+(id==='consumption'?'cons':id));
@@ -1914,6 +2109,7 @@ function calculate(quiet) {
       return '<div class="split-person"><div class="amt">'+fmt(base+(i<rest?1:0))+'</div><div class="nm">'+esc(name)+'</div></div>';
     }).join('');
   } else {splitBox.innerHTML='';}
+  renderRouteTolls(totalCents, n);
   var res = document.getElementById('results');
   res.classList.add('show');
   if(!quiet) res.scrollIntoView({behavior:'smooth',block:'nearest'});
