@@ -243,6 +243,13 @@ def slug_of(key):
     return key.lower().replace('. ', '-').replace(' ', '-')
 
 
+# Countries where 98/100 is the price of the biggest network, not a national average (shown next to the price).
+B98_BRAND = {
+    'Slovenia': {'sl': 'cena na Petrolu, Q Max 100', 'en': 'Petrol price, Q Max 100', 'hr': 'cijena na Petrolu, Q Max 100', 'de': 'Preis bei Petrol, Q Max 100', 'es': 'precio en Petrol, Q Max 100', 'it': 'prezzo Petrol, Q Max 100', 'cs': 'cena u Petrolu, Q Max 100', 'uk': 'ціна на Petrol, Q Max 100'},
+    'Croatia': {'sl': 'cena na INI, Eurosuper 100', 'en': 'INA price, Eurosuper 100', 'hr': 'cijena na INA-i, Eurosuper 100', 'de': 'Preis bei INA, Eurosuper 100', 'es': 'precio en INA, Eurosuper 100', 'it': 'prezzo INA, Eurosuper 100', 'cs': 'cena u INA, Eurosuper 100', 'uk': 'ціна на INA, Eurosuper 100'},
+    'Serbia': {'sl': 'cena na NIS, BMB 100', 'en': 'NIS price, BMB 100', 'hr': 'cijena na NIS-u, BMB 100', 'de': 'Preis bei NIS, BMB 100', 'es': 'precio en NIS, BMB 100', 'it': 'prezzo NIS, BMB 100', 'cs': 'cena u NIS, BMB 100', 'uk': 'ціна на NIS, BMB 100'},
+}
+
 def num(l, x, d=3):
     s = '%.*f' % (d, x)
     return s if l == 'en' else s.replace('.', ',')
@@ -354,7 +361,7 @@ class Site:
         for f in ('b95', 'diesel'):
             out.append('<div class="ct-card"><div class="lab">%s</div><div class="big">%s €/l</div><div class="sm">%s</div></div>' % (t[f], num(l, p[f]), self.delta(l, k, f)))
         out.append('</div>')
-        line = ('%s: <strong>%s €/l</strong>. ' % (t['b98'], num(l, p['b98']))) if p.get('b98') else ''
+        line = ('%s: <strong>%s €/l</strong>%s. ' % (t['b98'], num(l, p['b98']), (' (' + B98_BRAND[k][l] + ')') if k in B98_BRAND else '')) if p.get('b98') else ''
         line += t['tank'].format(a=num(l, p['b95'] * 50, 2), b=num(l, p['diesel'] * 50, 2))
         if k in self.MW:
             line += ' ' + t['mw'].format(a=num(l, self.MW[k]['b95'], 2), b=num(l, self.MW[k]['diesel'], 2))
