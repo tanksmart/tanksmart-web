@@ -4,7 +4,9 @@
 // The openrouteservice key stays here on the server (environment variable ORS_API_KEY),
 // it never reaches the browser. Route and place data: openrouteservice.org, © OpenStreetMap contributors.
 
-const ORS = 'https://api.openrouteservice.org';
+// api.openrouteservice.org was switched off on 24. 11. 2026; the same key works on api.heigit.org
+const ROUTING = 'https://api.heigit.org/openrouteservice';
+const GEOCODE = 'https://api.heigit.org/pelias/v1';
 
 // openrouteservice country ids -> ISO code (only the countries TankSmart covers, plus Liechtenstein and Turkey)
 // Source: openrouteservice docs, technical-details/country-list
@@ -50,7 +52,7 @@ async function places(url, key) {
     'boundary.rect.min_lon': BOX.minLon, 'boundary.rect.min_lat': BOX.minLat,
     'boundary.rect.max_lon': BOX.maxLon, 'boundary.rect.max_lat': BOX.maxLat
   });
-  const r = await fetch(`${ORS}/geocode/autocomplete?${p}`, { headers: { Authorization: key, Accept: 'application/json' } });
+  const r = await fetch(`${GEOCODE}/autocomplete?${p}`, { headers: { Authorization: key, Accept: 'application/json' } });
   if (!r.ok) return json({ error: 'places', status: r.status }, r.status === 429 ? 429 : 502);
   const d = await r.json();
   const seen = new Set();
@@ -73,7 +75,7 @@ async function route(req, key) {
   let b;
   try { b = await req.json(); } catch (e) { return json({ error: 'bad request' }, 400); }
   if (!b || !inBox(b.from) || !inBox(b.to)) return json({ error: 'bad request' }, 400);
-  const r = await fetch(`${ORS}/v2/directions/driving-car`, {
+  const r = await fetch(`${ROUTING}/v2/directions/driving-car`, {
     method: 'POST',
     headers: { Authorization: key, 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({ coordinates: [b.from, b.to], extra_info: ['countryinfo'], instructions: false, preference: 'recommended' })
