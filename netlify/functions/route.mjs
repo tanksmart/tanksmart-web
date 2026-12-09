@@ -48,7 +48,7 @@ async function places(url, key) {
   const lang = LANGS.includes(url.searchParams.get('lang')) ? url.searchParams.get('lang') : 'en';
   if (q.length < 3) return json({ places: [] });
   const p = new URLSearchParams({
-    text: q, size: '6', lang, layers: 'locality,localadmin,borough,neighbourhood',
+    text: q, size: '10', lang, layers: 'locality,localadmin,borough,neighbourhood,address,street,venue',
     'boundary.rect.min_lon': BOX.minLon, 'boundary.rect.min_lat': BOX.minLat,
     'boundary.rect.max_lon': BOX.maxLon, 'boundary.rect.max_lat': BOX.maxLat
   });
@@ -57,18 +57,47 @@ async function places(url, key) {
   const d = await r.json();
   const seen = new Set();
   const out = [];
-  for (const f of d.features || []) {
+  // towns first, then addresses and streets
+  const rank = { locality: 0, localadmin: 1, borough: 2, neighbourhood: 3, venue: 4, address: 5, street: 6 };
+  const feats = (d.features || []).slice().sort((a, b) =>
+    (rank[(a.properties || {}).layer] ?? 9) - (rank[(b.properties || {}).layer] ?? 9));
+  for (const f of feats) {
+    if (out.length >= 7) break;
     const pr = f.properties || {};
+    const isAddr = ['address', 'street', 'venue'].includes(pr.layer);
     const c = (f.geometry && f.geometry.coordinates) || [];
     if (!inBox(c)) continue;
     const name = pr.name || pr.label || '';
-    const more = [pr.region || pr.county || '', pr.country || ''].filter((x, i, a) => x && x !== name && a.indexOf(x) === i).join(', ');
+    const more = [isAddr ? (pr.locality || pr.localadmin || '') : '', pr.region || pr.county || '', pr.country || ''].filter((x, i, a) => x && x !== name && a.indexOf(x) === i).join(', ');
     const id = name + '|' + more;
     if (!name || seen.has(id)) continue;
     seen.add(id);
-    out.push({ name, more, lon: Math.round(c[0] * 1e5) / 1e5, lat: Math.round(c[1] * 1e5) / 1e5 });
+    out.push({ name, more, addr: isAddr ? 1 : 0, lon: Math.round(c[0] * 1e5) / 1e5, lat: Math.round(c[1] * 1e5) / 1e5 });
   }
   return json({ places: out }, 200, { 'cache-control': 'public, max-age=86400' });
+}
+
+// Google encoded polyline (precision 5), as openrouteservice returns it
+function decode(str) {
+  const pts = []; let i = 0, lat = 0, lon = 0;
+  while (i < str.length) {
+    for (const k of [0, 1]) {
+      let shift = 0, res = 0, b;
+      do { b = str.charCodeAt(i++) - 63; res |= (b & 0x1f) << shift; shift += 5; } while (b >= 0x20 && i < str.length);
+      const dv = (res & 1) ? ~(res >> 1) : (res >> 1);
+      if (k === 0) lat += dv; else lon += dv;
+    }
+    pts.push([lat / 1e5, lon / 1e5]);
+  }
+  return pts;
+}
+
+// keep at most n points, always the first and the last
+function thin(pts, n) {
+  if (pts.length <= n) return pts;
+  const out = [], step = (pts.length - 1) / (n - 1);
+  for (let k = 0; k < n; k++) out.push(pts[Math.round(k * step)]);
+  return out;
 }
 
 async function route(req, key) {
@@ -99,7 +128,8 @@ async function route(req, key) {
   return json({
     km: Math.round(rt.summary.distance / 100) / 10,
     min: Math.round((rt.summary.duration || 0) / 60),
-    countries
+    countries,
+    line: typeof rt.geometry === 'string' ? thin(decode(rt.geometry), 400) : []
   });
 }
 

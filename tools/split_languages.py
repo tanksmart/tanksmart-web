@@ -195,8 +195,16 @@ def prerender(p, l, src, D):
             p = set_inner(p, el_id, f[key])
     if (D.get('FBTXT') or {}).get(l):
         p = set_inner(p, 'fb-open-txt', D['FBTXT'][l])
+        p = set_inner(p, 'ft-fb', '💬 ' + D['FBTXT'][l])
     for el_id, name in zip(('about-link', 'blog-link', 'guides-link', 'privacy-link'), NAV[l]):
         p = set_inner(p, el_id, name)
+    if t.get('tabGuides'):
+        p = set_inner(p, 'tab-guides', t['tabGuides'])
+        p = p.replace('href="/en/guides.html" id="tab-guides"', 'href="/%s/guides.html" id="tab-guides"' % l)
+    if t.get('tabTips'):
+        p = set_inner(p, 'ft-tips', re.sub(r'^\S+\s', '', t['tabTips']))
+    if t.get('faqLong'):
+        p = set_inner(p, 'ft-faq', t['faqLong'])
     # fuel options and search placeholder
     for v, key in (('b95', 'f95'), ('b98', 'f98'), ('diesel', 'fd')):
         if t.get(key):

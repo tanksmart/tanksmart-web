@@ -1,7 +1,7 @@
 // TankSmart service worker.
 // Pages: always try the network first, so prices are fresh when online.
 // If there is no connection, show the last saved copy (latest prices seen on this phone).
-var VERSION = 'ts-v2';
+var VERSION = 'ts-v3';
 var CORE = ['/', '/index.html', '/manifest.webmanifest', '/assets/logo/icon-192.png', '/assets/logo/favicon.svg'];
 
 self.addEventListener('install', function (e) {
@@ -27,7 +27,15 @@ self.addEventListener('fetch', function (e) {
       return res;
     }).catch(function () {
       return caches.match(req, { ignoreSearch: true }).then(function (hit) {
-        return hit || caches.match('/index.html');
+        if (hit) return hit;
+        // not saved yet: try the saved home page in the same language, then the English one
+        var m = url.pathname.match(/^\/(sl|hr|de|es|it|cs|uk)\//);
+        var tries = m ? ['/' + m[1] + '/', '/' + m[1] + '/index.html', '/index.html', '/'] : ['/index.html', '/'];
+        return tries.reduce(function (p, path) {
+          return p.then(function (r) { return r || caches.match(path, { ignoreSearch: true }); });
+        }, Promise.resolve(null)).then(function (r) {
+          return r || new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>TankSmart</title><p style="font-family:sans-serif;padding:24px">Offline. TankSmart</p>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+        });
       });
     }));
     return;
