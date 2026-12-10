@@ -201,7 +201,7 @@ def prerender(p, l, src, D):
     if t.get('tabGuides'):
         p = set_inner(p, 'tab-guides', t['tabGuides'])
         p = p.replace('href="/en/guides.html" id="tab-guides"', 'href="/%s/guides.html" id="tab-guides"' % l)
-    p = set_inner(p, 'changes-link', {'en': "What's new", 'sl': 'Kaj je novega', 'hr': 'Što je novo', 'de': 'Was ist neu', 'es': 'Novedades', 'it': 'Novità', 'cs': 'Co je nového', 'uk': 'Що нового'}[l])
+    p = set_inner(p, 'changes-link', {'en': "What's new", 'sl': 'Kaj je novega', 'hr': 'Što je novo', 'de': 'Was ist neu?', 'es': 'Novedades', 'it': 'Novità', 'cs': 'Co je nového', 'uk': 'Що нового'}[l])
     p = p.replace('href="/en/changes.html" id="changes-link"', 'href="/%s/changes.html" id="changes-link"' % l)
     if t.get('faqLong'):
         p = set_inner(p, 'ft-faq', t['faqLong'])
@@ -224,6 +224,22 @@ def prerender(p, l, src, D):
     a = (D.get('ARIA') or {}).get(l)
     if a:
         p = p.replace('aria-label="Close"', 'aria-label="%s"' % a[1]).replace('aria-label="trip"', 'aria-label="%s"' % a[2])
+        p = p.replace('aria-label="Trip direction"', 'aria-label="%s"' % a[2])
+    if t.get('searchPh'):
+        p = re.sub(r'(id="tollSearch"[^>]*placeholder=")[^"]*', lambda m: m.group(1) + html.escape(t['searchPh']), p, count=1)
+    if t.get('faqLong'):
+        p = set_inner(p, 'lbl-faq', t['faqLong'])
+    r = (D.get('RT') or {}).get(l) or {}
+    for el_id, key in (('lbl-from', 'from'), ('lbl-to', 'to'), ('lbl-trip', 'where')):
+        if r.get(key):
+            p = set_inner(p, el_id, r[key])
+    for el_id, key in (('rFrom', 'phFrom'), ('rTo', 'phTo')):
+        if r.get(key):
+            p = re.sub(r'(<input type="text" id="%s")' % el_id, lambda m: m.group(1) + ' placeholder="%s"' % html.escape(r[key]), p, count=1)
+    u = (D.get('UI10') or {}).get(l) or {}
+    for el_id, key in (('hist-title', 'hT'), ('hist-clear', 'hClr')):
+        if u.get(key):
+            p = set_inner(p, el_id, u[key])
     return p
 
 

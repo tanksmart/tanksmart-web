@@ -15,5 +15,5 @@ function grab(name) {
   return eval('(' + s.slice(j, k + 1) + ')');
 }
 const out = {};
-for (const n of ['T', 'CX', 'fbTexts', 'FBTXT', 'ARIA']) out[n] = grab(n);
+for (const n of ['T', 'CX', 'fbTexts', 'FBTXT', 'ARIA', 'RT', 'UI10']) out[n] = grab(n);
 process.stdout.write(JSON.stringify(out));
