@@ -352,12 +352,7 @@ function setupEntries() {
       if (i === 2) { var hd = document.createElement('div'); hd.className = 'older-head'; hd.textContent = OLDER[l] || OLDER.en; e.parentNode.insertBefore(hd, e); }
     });
   });
-  var tt = document.createElement('button');
-  tt.type = 'button'; tt.className = 'to-top'; tt.innerHTML = '↑';
-  tt.setAttribute('aria-label', TOTOP[lang] || TOTOP.en);
-  tt.addEventListener('click', function(){ window.scrollTo({top: 0, behavior: 'smooth'}); });
-  document.body.appendChild(tt);
-  window.addEventListener('scroll', function(){ tt.classList.toggle('show', window.scrollY > 700); }, {passive: true});
+
 }
 document.addEventListener('DOMContentLoaded', function() {
   var urlLang = null;
@@ -367,5 +362,6 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <script src="/assets/xmas/xmas.js" defer></script>
+<script src="/assets/nav/nav.js" defer></script>
 </body>
 </html>

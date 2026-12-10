@@ -20,6 +20,18 @@
     s.src = 'https://www.googletagmanager.com/gtag/js?id=G-89GFL248FV';
     document.head.appendChild(s);
   }
+  function stopGA() {
+    // switch off analytics that may already be running on this page and remove its cookies
+    window['ga-disable-G-89GFL248FV'] = true;
+    var host = location.hostname.split('.'), domains = [''];
+    for (var i = 0; i < host.length - 1; i++) domains.push('; domain=.' + host.slice(i).join('.'));
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (n === '_ga' || n.indexOf('_ga_') === 0 || n === '_gid' || n === '_gat') {
+        domains.forEach(function (d) { document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d; });
+      }
+    });
+  }
   function lang() { var l = (document.documentElement.lang || 'en').slice(0, 2); return T[l] ? l : 'en'; }
   function bar() {
     if (document.getElementById('ts-consent')) return;
@@ -33,7 +45,7 @@
     d.addEventListener('click', function (e) {
       var v = e.target && e.target.getAttribute && e.target.getAttribute('data-v');
       if (v === null || v === undefined) return;
-      set(v); d.remove(); if (v === '1') loadGA();
+      set(v); d.remove(); if (v === '1') { window['ga-disable-G-89GFL248FV'] = false; loadGA(); } else stopGA();
     });
     document.body.appendChild(d);
   }

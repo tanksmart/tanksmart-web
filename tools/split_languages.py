@@ -292,7 +292,10 @@ def build_index(s, l, D=None):
     p = p.replace('</head>', '<script>window.TS_PAGE_LANG=%r;</script>\n</head>' % l, 1)
     p = p.replace('aria-label="Language"', 'aria-label="%s"' % LANG_LABEL[l])
     m2 = re.search(r'function applyLang\(\) \{.*?\n\}', s, re.S)
-    return prerender(p, l, m2.group(0) if m2 else '', D)
+    p = prerender(p, l, m2.group(0) if m2 else '', D)
+    # links to subpages point to the page's own language already in the HTML
+    p = re.sub(r'href="/en/([a-z0-9-]+\.html)"', lambda m: 'href="/%s/%s"' % (l, m.group(1)), p)
+    return p
 
 
 def redirects(pages):
