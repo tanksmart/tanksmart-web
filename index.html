@@ -368,9 +368,9 @@ body[data-tab=calc] .map-link.show{display:block}
   <div class="card route-card" id="route-card">
     <div class="card-title" id="lbl-trip">Where are you going?</div>
     <label for="rFrom" id="lbl-from">From</label>
-    <div class="ac"><input type="text" id="rFrom" placeholder="e.g. Munich" placeholder="e.g. Munich" placeholder="e.g. Munich" placeholder="e.g. Munich" placeholder="e.g. Munich" placeholder="e.g. Munich" placeholder="e.g. Munich" placeholder="e.g. Munich" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac-rFrom" autocomplete="off" spellcheck="false" oninput="acInput('rFrom')" onkeydown="acKey(event,'rFrom')" onblur="acBlur('rFrom')"><div class="ac-list" id="ac-rFrom" role="listbox"></div></div>
+    <div class="ac"><input type="text" id="rFrom" placeholder="e.g. Munich" placeholder="e.g. Munich" placeholder="e.g. Munich" placeholder="e.g. Munich" placeholder="e.g. Munich" placeholder="e.g. Munich" placeholder="e.g. Munich" placeholder="e.g. Munich" placeholder="e.g. Munich" placeholder="e.g. Munich" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac-rFrom" autocomplete="off" spellcheck="false" oninput="acInput('rFrom')" onkeydown="acKey(event,'rFrom')" onblur="acBlur('rFrom')"><div class="ac-list" id="ac-rFrom" role="listbox"></div></div>
     <label for="rTo" id="lbl-to">To</label>
-    <div class="ac"><input type="text" id="rTo" placeholder="e.g. Split" placeholder="e.g. Split" placeholder="e.g. Split" placeholder="e.g. Split" placeholder="e.g. Split" placeholder="e.g. Split" placeholder="e.g. Split" placeholder="e.g. Split" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac-rTo" autocomplete="off" spellcheck="false" oninput="acInput('rTo')" onkeydown="acKey(event,'rTo')" onblur="acBlur('rTo')"><div class="ac-list" id="ac-rTo" role="listbox"></div></div>
+    <div class="ac"><input type="text" id="rTo" placeholder="e.g. Split" placeholder="e.g. Split" placeholder="e.g. Split" placeholder="e.g. Split" placeholder="e.g. Split" placeholder="e.g. Split" placeholder="e.g. Split" placeholder="e.g. Split" placeholder="e.g. Split" placeholder="e.g. Split" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac-rTo" autocomplete="off" spellcheck="false" oninput="acInput('rTo')" onkeydown="acKey(event,'rTo')" onblur="acBlur('rTo')"><div class="ac-list" id="ac-rTo" role="listbox"></div></div>
     <div class="route-info" id="routeInfo" aria-live="polite"></div>
     <div class="route-map" id="routeMap"></div>
     <button type="button" class="map-link calc-only" id="mapLink" onclick="showTab('compare');setTimeout(function(){var m=document.getElementById('routeMap');if(m)m.scrollIntoView({block:'center'});},60)"></button>
@@ -2032,6 +2032,7 @@ function acShow(id,list){
   box.classList.add('open'); document.getElementById(id).setAttribute('aria-expanded','true');
 }
 function acKey(e,id){
+  if(e.key==='Escape'){ acClose(id); return; }
   var n=acItems[id].length, box=document.getElementById('ac-'+id);
   if(!box.classList.contains('open')||!n) return;
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); acHl[id]= acHl[id]<0 ? (e.key==='ArrowDown'?0:n-1) : (acHl[id]+(e.key==='ArrowDown'?1:n-1))%n;
@@ -2122,6 +2123,7 @@ function loadHist(i) {
   setTrip(e.trip || 1);
   calculate();
   histRestoring = false;
+  if (!routeData) renderPrices();
   updateCheapHint();
   window.scrollTo(0, 0);
 }
