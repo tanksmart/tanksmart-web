@@ -169,7 +169,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <div class="nb-here-line">🇪🇪 Estonia: <b data-f="b95">1,645 €/l</b><b data-f="diesel" hidden>1,946 €/l</b></div>
 <div class="nb-list" data-fuel="b95"><div class="nb-row"><div class="nb-top"><span>🇱🇻 <a href="/it/latvia.html">Lettonia</a></span><b>1,673 €</b></div><span class="nb-here">Più economico qui: 1,40 € in meno ogni 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇫🇮 <a href="/it/finland.html">Finlandia</a> <small>(traghetto)</small></span><b>1,967 €</b></div><span class="nb-here">Più economico qui: 16,10 € in meno ogni 50 l</span></div></div><div class="nb-list" data-fuel="diesel" hidden><div class="nb-row"><div class="nb-top"><span>🇱🇻 <a href="/it/latvia.html">Lettonia</a></span><b>1,893 €</b></div><span class="nb-there">Più economico lì: 2,65 € in meno ogni 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇫🇮 <a href="/it/finland.html">Finlandia</a> <small>(traghetto)</small></span><b>2,351 €</b></div><span class="nb-here">Più economico qui: 20,25 € in meno ogni 50 l</span></div></div>
 <h2>Pedaggi e vignetta</h2><p><strong>Gratuito</strong></p><div class="ct-box">Tutte le strade e autostrade gratuite per le auto.</div><p style="margin-top:10px">Nessun pedaggio o vignetta in tutto il paese.</p>
-<h2>Dotazioni invernali</h2><p><strong>Date fisse.</strong> L'equipaggiamento invernale è obbligatorio dal 1° dic al 1° mar, con qualsiasi tempo. Contano solo le gomme con il simbolo alpino.</p>
+<h2>Dotazioni invernali</h2><p><strong>Date fisse.</strong> L'equipaggiamento invernale è obbligatorio dal 1° dic al 1° mar, con qualsiasi tempo. Contano solo le gomme con il simbolo alpino.</p><div class="eq tl"><div><small>Battistrada minimo</small>3 mm</div><div><small>Gomme chiodate</small>ammesse dal 15 ott al 31 mar</div></div>
 <h2>Dotazioni obbligatorie in auto</h2><div class="eq"><div class="eq-req"><span>✔</span> Giubbotto catarifrangente<small>obbligatorio</small></div><div class="eq-req"><span>✔</span> Triangolo<small>obbligatorio</small></div><div class="eq-no"><span>–</span> Kit di pronto soccorso<small>non obbligatorio</small></div><div class=""><span>•</span> Estintore<small>solo per auto immatricolate lì</small></div><div class="eq-req"><span>✔</span> Luci di giorno<small>obbligatorie tutto l'anno</small></div></div>
 <a class="ev-line" href="/it/ev-charging.html">⚡ Guidi un'auto elettrica? <b>Trova le colonnine e scopri come pagare →</b></a>
 <div class="ct-btns"><a class="b1" href="/it/">Calcola il costo del viaggio</a><a class="b2" href="/it/countries.html">Prezzi in tutti i 42 paesi</a></div>
@@ -215,5 +215,19 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <script src="/assets/xmas/xmas.js" defer></script>
 <script src="/assets/nav/nav.js" defer></script>
+<script>
+function tsEvMap(btn){
+  var T={sl:'Odpri večji zemljevid (odpre se v brskalniku)',en:'Open a bigger map (opens in your browser)',hr:'Otvori veću kartu (otvara se u pregledniku)',de:'Größere Karte öffnen (öffnet sich im Browser)',es:'Abrir un mapa más grande (se abre en el navegador)',it:'Apri una mappa più grande (si apre nel browser)',cs:'Otevřít větší mapu (otevře se v prohlížeči)',uk:'Відкрити більшу карту (відкриється в браузері)'};
+  var l=(document.documentElement.lang||'en').slice(0,2), box=btn.parentNode;
+  box.innerHTML=btn.getAttribute('data-frame');
+  var f=box.querySelector('iframe');
+  if(f && window.innerWidth<760){ f.style.height=Math.round(window.innerHeight*0.65)+'px'; }
+  box.style.display='block';
+  var a=document.createElement('a'); a.href='https://map.openchargemap.io/'; a.target='_blank'; a.rel='noopener';
+  a.textContent=T[l]||T.en; a.style.cssText='display:inline-block;margin:10px 12px;color:var(--orange);font-size:.9rem';
+  box.appendChild(a);
+}
+</script>
+
 <script>document.querySelectorAll('.nb-tabs button').forEach(function(b){b.onclick=function(){var f=b.getAttribute('data-f');document.querySelectorAll('.nb-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.nb-list').forEach(function(l){l.hidden=l.getAttribute('data-fuel')!==f});document.querySelectorAll('.nb-here-line b').forEach(function(x){x.hidden=x.getAttribute('data-f')!==f})}});</script></body>
 </html>

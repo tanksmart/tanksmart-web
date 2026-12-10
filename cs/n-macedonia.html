@@ -169,7 +169,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <div class="nb-here-line">🇲🇰 Severní Makedonie: <b data-f="b95">1,366 €/l</b><b data-f="diesel" hidden>1,431 €/l</b></div>
 <div class="nb-list" data-fuel="b95"><div class="nb-row"><div class="nb-top"><span>🇽🇰 <a href="/cs/kosovo.html">Kosovo</a></span><b>1,350 €</b></div><span class="nb-there">Levněji tam: o 0,80 € méně za 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇧🇬 <a href="/cs/bulgaria.html">Bulharsko</a></span><b>1,430 €</b></div><span class="nb-here">Levněji tady: o 3,20 € méně za 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇷🇸 <a href="/cs/serbia.html">Srbsko</a></span><b>1,708 €</b></div><span class="nb-here">Levněji tady: o 17,10 € méně za 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇦🇱 <a href="/cs/albania.html">Albánie</a></span><b>1,819 €</b></div><span class="nb-here">Levněji tady: o 22,65 € méně za 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇬🇷 <a href="/cs/greece.html">Řecko</a></span><b>1,881 €</b></div><span class="nb-here">Levněji tady: o 25,75 € méně za 50 l</span></div></div><div class="nb-list" data-fuel="diesel" hidden><div class="nb-row"><div class="nb-top"><span>🇽🇰 <a href="/cs/kosovo.html">Kosovo</a></span><b>1,640 €</b></div><span class="nb-here">Levněji tady: o 10,45 € méně za 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇧🇬 <a href="/cs/bulgaria.html">Bulharsko</a></span><b>1,760 €</b></div><span class="nb-here">Levněji tady: o 16,45 € méně za 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇬🇷 <a href="/cs/greece.html">Řecko</a></span><b>1,909 €</b></div><span class="nb-here">Levněji tady: o 23,90 € méně za 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇷🇸 <a href="/cs/serbia.html">Srbsko</a></span><b>1,980 €</b></div><span class="nb-here">Levněji tady: o 27,45 € méně za 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇦🇱 <a href="/cs/albania.html">Albánie</a></span><b>2,121 €</b></div><span class="nb-here">Levněji tady: o 34,50 € méně za 50 l</span></div></div>
 <h2>Mýto a dálniční známka</h2><p><strong>Mýtné</strong></p><div class="ct-box">Platíš na mýtných branách:<br><strong>Tabanovce → Gevgelija</strong>: 380 MKD (~6 €)</div><p style="margin-top:10px">Hotově (MKD nebo EUR) nebo kartou, drobné vrací v denárech.</p>
-<h2>Zimní výbava</h2><p><strong>Pevná data.</strong> Zimní výbava je povinná od 15. 11. do 15. 3., bez ohledu na počasí. Místo zimních pneumatik jsou povolené i letní, pokud máš v autě sněhové řetězy.</p>
+<h2>Zimní výbava</h2><p><strong>Pevná data.</strong> Zimní výbava je povinná od 15. 11. do 15. 3., bez ohledu na počasí. Místo zimních pneumatik jsou povolené i letní, pokud máš v autě sněhové řetězy.</p><div class="eq tl"><div><small>Minimální dezén</small>4 mm</div><div><small>Pneumatiky s hroty</small>zakázané</div></div>
 <h2>Povinná výbava v autě</h2><div class="eq"><div class="eq-req"><span>✔</span> Reflexní vesta<small>povinné, pro každého ve voze</small></div><div class="eq-req"><span>✔</span> Výstražný trojúhelník<small>povinné</small></div><div class="eq-req"><span>✔</span> Lékárnička<small>povinné</small></div><div class="eq-rec"><span>★</span> Hasicí přístroj<small>není povinné (povinné pro auta na plyn)</small></div><div class="eq-rec"><span>★</span> Náhradní žárovky<small>doporučené</small></div><div class="eq-req"><span>✔</span> Světla ve dne<small>povinná celý rok</small></div></div>
 <a class="ev-line" href="/cs/ev-charging.html">⚡ Jezdíš elektromobilem? <b>Kde dobít a jak zaplatit →</b></a>
 <div class="ct-btns"><a class="b1" href="/cs/">Spočítat náklady na cestu</a><a class="b2" href="/cs/countries.html">Ceny ve všech 42 zemích</a></div>
@@ -215,5 +215,19 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <script src="/assets/xmas/xmas.js" defer></script>
 <script src="/assets/nav/nav.js" defer></script>
+<script>
+function tsEvMap(btn){
+  var T={sl:'Odpri večji zemljevid (odpre se v brskalniku)',en:'Open a bigger map (opens in your browser)',hr:'Otvori veću kartu (otvara se u pregledniku)',de:'Größere Karte öffnen (öffnet sich im Browser)',es:'Abrir un mapa más grande (se abre en el navegador)',it:'Apri una mappa più grande (si apre nel browser)',cs:'Otevřít větší mapu (otevře se v prohlížeči)',uk:'Відкрити більшу карту (відкриється в браузері)'};
+  var l=(document.documentElement.lang||'en').slice(0,2), box=btn.parentNode;
+  box.innerHTML=btn.getAttribute('data-frame');
+  var f=box.querySelector('iframe');
+  if(f && window.innerWidth<760){ f.style.height=Math.round(window.innerHeight*0.65)+'px'; }
+  box.style.display='block';
+  var a=document.createElement('a'); a.href='https://map.openchargemap.io/'; a.target='_blank'; a.rel='noopener';
+  a.textContent=T[l]||T.en; a.style.cssText='display:inline-block;margin:10px 12px;color:var(--orange);font-size:.9rem';
+  box.appendChild(a);
+}
+</script>
+
 <script>document.querySelectorAll('.nb-tabs button').forEach(function(b){b.onclick=function(){var f=b.getAttribute('data-f');document.querySelectorAll('.nb-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.nb-list').forEach(function(l){l.hidden=l.getAttribute('data-fuel')!==f});document.querySelectorAll('.nb-here-line b').forEach(function(x){x.hidden=x.getAttribute('data-f')!==f})}});</script></body>
 </html>

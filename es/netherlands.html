@@ -169,7 +169,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <div class="nb-here-line">🇳🇱 Países Bajos: <b data-f="b95">2,104 €/l</b><b data-f="diesel" hidden>2,220 €/l</b></div>
 <div class="nb-list" data-fuel="b95"><div class="nb-row"><div class="nb-top"><span>🇧🇪 <a href="/es/belgium.html">Bélgica</a></span><b>1,825 €</b></div><span class="nb-there">Más barato allí: 13,95 € menos por 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇩🇪 <a href="/es/germany.html">Alemania</a></span><b>1,840 €</b></div><span class="nb-there">Más barato allí: 13,20 € menos por 50 l</span></div></div><div class="nb-list" data-fuel="diesel" hidden><div class="nb-row"><div class="nb-top"><span>🇩🇪 <a href="/es/germany.html">Alemania</a></span><b>2,075 €</b></div><span class="nb-there">Más barato allí: 7,25 € menos por 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇧🇪 <a href="/es/belgium.html">Bélgica</a></span><b>2,139 €</b></div><span class="nb-there">Más barato allí: 4,05 € menos por 50 l</span></div></div>
 <h2>Peajes y viñeta</h2><p><strong>Casi gratis</strong></p><div class="ct-box">La mayoría de carreteras son gratis.<br><strong>Túnel Blankenburg</strong> (A24): 1,57 €. También se paga el túnel Kil.</div><p style="margin-top:10px">El túnel Westerschelde es gratis para turismos desde el 30 de diciembre de 2024. Blankenburg se paga online en 72 horas o se añaden 9 € de gastos.</p>
-<h2>Equipo de invierno</h2><p><strong>Sin obligación general.</strong> No hay una obligación general de neumáticos de invierno.</p>
+<h2>Equipo de invierno</h2><p><strong>Sin obligación general.</strong> No hay una obligación general de neumáticos de invierno.</p><div class="eq tl"><div><small>Neumáticos de clavos</small>prohibidos</div></div>
 <h2>Equipo obligatorio en el coche</h2><div class="eq"><div class="eq-no"><span>–</span> Chaleco reflectante<small>no obligatorio</small></div><div class="eq-no"><span>–</span> Triángulo de emergencia<small>no obligatorio</small></div><div class="eq-no"><span>–</span> Botiquín<small>no obligatorio</small></div><div class="eq-no"><span>–</span> Extintor<small>no obligatorio</small></div><div class="eq-no"><span>–</span> Bombillas de repuesto<small>no obligatorio</small></div><div class="eq-no"><span>–</span> Luces de día<small>no obligatorio</small></div></div>
 <a class="ev-line" href="/es/ev-charging.html">⚡ ¿Conduces un eléctrico? <b>Encuentra puntos de recarga y consulta cómo pagar →</b></a>
 <div class="ct-btns"><a class="b1" href="/es/">Calcular el coste del viaje</a><a class="b2" href="/es/countries.html">Precios en los 42 países</a></div>
@@ -215,5 +215,19 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <script src="/assets/xmas/xmas.js" defer></script>
 <script src="/assets/nav/nav.js" defer></script>
+<script>
+function tsEvMap(btn){
+  var T={sl:'Odpri večji zemljevid (odpre se v brskalniku)',en:'Open a bigger map (opens in your browser)',hr:'Otvori veću kartu (otvara se u pregledniku)',de:'Größere Karte öffnen (öffnet sich im Browser)',es:'Abrir un mapa más grande (se abre en el navegador)',it:'Apri una mappa più grande (si apre nel browser)',cs:'Otevřít větší mapu (otevře se v prohlížeči)',uk:'Відкрити більшу карту (відкриється в браузері)'};
+  var l=(document.documentElement.lang||'en').slice(0,2), box=btn.parentNode;
+  box.innerHTML=btn.getAttribute('data-frame');
+  var f=box.querySelector('iframe');
+  if(f && window.innerWidth<760){ f.style.height=Math.round(window.innerHeight*0.65)+'px'; }
+  box.style.display='block';
+  var a=document.createElement('a'); a.href='https://map.openchargemap.io/'; a.target='_blank'; a.rel='noopener';
+  a.textContent=T[l]||T.en; a.style.cssText='display:inline-block;margin:10px 12px;color:var(--orange);font-size:.9rem';
+  box.appendChild(a);
+}
+</script>
+
 <script>document.querySelectorAll('.nb-tabs button').forEach(function(b){b.onclick=function(){var f=b.getAttribute('data-f');document.querySelectorAll('.nb-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.nb-list').forEach(function(l){l.hidden=l.getAttribute('data-fuel')!==f});document.querySelectorAll('.nb-here-line b').forEach(function(x){x.hidden=x.getAttribute('data-f')!==f})}});</script></body>
 </html>

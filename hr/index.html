@@ -369,9 +369,9 @@ body[data-tab=calc] .map-link.show{display:block}
   <div class="card route-card" id="route-card">
     <div class="card-title" id="lbl-trip">Kamo ideš?</div>
     <label for="rFrom" id="lbl-from">Od</label>
-    <div class="ac"><input type="text" id="rFrom" placeholder="npr. Zagreb" placeholder="e.g. Munich" placeholder="e.g. Munich" placeholder="e.g. Munich" placeholder="e.g. Munich" placeholder="e.g. Munich" placeholder="e.g. Munich" placeholder="e.g. Munich" placeholder="e.g. Munich" placeholder="e.g. Munich" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac-rFrom" autocomplete="off" spellcheck="false" oninput="acInput('rFrom')" onkeydown="acKey(event,'rFrom')" onblur="acBlur('rFrom')"><div class="ac-list" id="ac-rFrom" role="listbox"></div></div>
+    <div class="ac"><input type="text" id="rFrom" placeholder="npr. Zagreb" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac-rFrom" autocomplete="off" spellcheck="false" oninput="acInput('rFrom')" onkeydown="acKey(event,'rFrom')" onblur="acBlur('rFrom')"><div class="ac-list" id="ac-rFrom" role="listbox"></div></div>
     <label for="rTo" id="lbl-to">Do</label>
-    <div class="ac"><input type="text" id="rTo" placeholder="npr. Split" placeholder="e.g. Split" placeholder="e.g. Split" placeholder="e.g. Split" placeholder="e.g. Split" placeholder="e.g. Split" placeholder="e.g. Split" placeholder="e.g. Split" placeholder="e.g. Split" placeholder="e.g. Split" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac-rTo" autocomplete="off" spellcheck="false" oninput="acInput('rTo')" onkeydown="acKey(event,'rTo')" onblur="acBlur('rTo')"><div class="ac-list" id="ac-rTo" role="listbox"></div></div>
+    <div class="ac"><input type="text" id="rTo" placeholder="npr. Split" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac-rTo" autocomplete="off" spellcheck="false" oninput="acInput('rTo')" onkeydown="acKey(event,'rTo')" onblur="acBlur('rTo')"><div class="ac-list" id="ac-rTo" role="listbox"></div></div>
     <div class="route-info" id="routeInfo" aria-live="polite"></div>
     <div class="route-map" id="routeMap"></div>
     <button type="button" class="map-link calc-only" id="mapLink" onclick="showTab('compare');setTimeout(function(){var m=document.getElementById('routeMap');if(m)m.scrollIntoView({block:'center'});},60)"></button>
@@ -417,7 +417,7 @@ body[data-tab=calc] .map-link.show{display:block}
     <div id="pricesGrid"></div>
     <a class="ev-line" id="hub-line" href="/hr/countries.html">🗺️ Svaka država zasebno: <b>cijene, gdje natočiti, cestarine i pravila →</b></a>
     <a class="ev-line" id="ev-line" href="/hr/ev-charging.html">⚡ Voziš električni auto? <b>Karta punionica i kako platiti →</b></a>
-    <p class="notice" id="notice-prices">Cijene zadnji put ažurirane: 9. 12. 2026. · Ažuriranje jednom tjednom<br>Izvor: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">tjedni bilten o nafti Europske komisije</a> i nacionalni izvori, npr. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Prikazani iznos je procjena za 50 l, a ne trošak punjenja spremnika tvog vozila.</p>
+    <p class="notice" id="notice-prices">Cijene zadnji put ažurirane: 9. 12. 2026. · Ažurira se jednom tjedno<br>Izvor: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">tjedni bilten o nafti Europske komisije</a> i nacionalni izvori, npr. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Prikazani iznos je procjena za 50 l, a ne trošak punjenja spremnika tvog vozila.</p>
   </div>
 </div>
 
@@ -541,7 +541,7 @@ body[data-tab=calc] .map-link.show{display:block}
     <h3 id="fb-title">Imaš prijedlog ili želiš prijaviti pogrešku?</h3>
     <form name="feedback" method="POST" data-netlify="true" netlify-honeypot="fb-bot-field" enctype="multipart/form-data" id="fb-form">
       <input type="hidden" name="form-name" value="feedback">
-      <p style="display:none"><label>Ne izpolni: <input name="fb-bot-field"></label></p>
+      <p style="display:none" aria-hidden="true"><label>Ostavi prazno <input name="fb-bot-field" tabindex="-1" autocomplete="off"></label></p>
       <input type="hidden" name="page" id="fb-page-field" value="index">
       <input type="hidden" name="lang" id="fb-lang-field" value="en">
       <textarea name="message" id="fb-message" placeholder="Napiši sem..." required></textarea>
@@ -765,11 +765,11 @@ var T = {
       {flag:'🇩🇰',c:'Danska',t:'Cene na avtocestah so lahko tudi do 20 % višje kot drugod, med najvišjimi razlikami v Evropi. Poleg tega velja plačati za velike mostove (Storebælt, Öresund).'},
       {flag:'🇪🇪',c:'Estonija',t:'Razlike med avtocestnimi in mestnimi cenami so med manjšimi v Evropi (~10 %). Cestnin ali vinjet ni.'},
       {flag:'🇫🇷',c:'Francija',t:'Cene na avtocestah so lahko občutno višje kot v mestih. Nekatere verige goriv ponujajo strop cene, ki ublaži konice.'},
-      {flag:'🇬🇷',c:'Grčija',t:'Cene na avtocestah so lahko tudi do 25 % višje kot v mestih ali vaseh v bližini. To je med najvišjimi razlikami v Evropi. Natočite pred vstopom na avtocesto.'},
+      {flag:'🇬🇷',c:'Grčija',t:'Cene na avtocestah so višje kot v mestih in vaseh v bližini, zato natoči pred vstopom na avtocesto.'},
       {flag:'🇭🇷',c:'Hrvaška',t:'Cene na avtocestah niso regulirane in so višje kot na navadnih cestah.'},
       {flag:'🇮🇪',c:'Irska',t:'Cene se med servisi razlikujejo precej, sploh med mestom in podeželjem. Vredno je preveriti aplikacije za primerjavo cen pred daljšo potjo.'},
       {flag:'🇮🇸',c:'Islandija',t:'Islandija nima pravega avtocestnega omrežja, zato večjih razlik med lokacijami ni. Cene se bolj razlikujejo med posameznimi servisi kot med cestami.'},
-      {flag:'🇮🇹',c:'Italija',t:'Cene na avtocestah so višje. Če vam uslužbenec natoči gorivo, je cena lahko višja za 3–5 centov, na avtocestah še več.'},
+      {flag:'🇮🇹',c:'Italija',t:'Cene na avtocestah so višje. Če ti gorivo natoči uslužbenec (servito), plačaš več kot pri samopostrežnem točenju (self).'},
       {flag:'🇽🇰',c:'Kosovo',t:'Avtocestno omrežje je majhno, zato med lokacijami ni večjih razlik v ceni goriva.'},
       {flag:'🇱🇻',c:'Latvija',t:'Razlike med avtocestnimi in mestnimi cenami so med manjšimi v Evropi (~10 %). Cestnin ali vinjet ni.'},
       {flag:'🇱🇹',c:'Litva',t:'Razlike med avtocestnimi in mestnimi cenami so med manjšimi v Evropi (~10 %). Cestnin ali vinjet ni.'},
@@ -787,7 +787,7 @@ var T = {
       {flag:'🇸🇲',c:'San Marino',t:'San Marino nima avtocest, zato razlik med lokacijami ni. Gorivo je opazno cenejše kot v sosednji Italiji zaradi nižjih davkov.'},
       {flag:'🇲🇰',c:'Sev. Makedonija',t:'Avtocestno omrežje je omejeno, zato med lokacijami ni večjih razlik v ceni.'},
       {flag:'🇸🇰',c:'Slovaška',t:'Cene na avtocestah so v povprečju okoli 14 % višje kot na navadnih cestah.'},
-      {flag:'🇸🇮',c:'Slovenija',t:'Cene goriva na avtocestah niso regulirane in se razlikujejo med servisi. Pričakuj 15–25 % višjo ceno kot na navadnih cestah. Natočite pred avtocesto kadar je mogoče.'},
+      {flag:'🇸🇮',c:'Slovenija',t:'Zunaj avtocest velja najvišja dovoljena cena za bencin 95 in dizel, ki jo vsak teden določi vlada. Na avtocestah cene niso regulirane in so pogosto višje, zato natoči pred avtocesto, kadar lahko.'},
       {flag:'🇷🇸',c:'Srbija',t:'Cene goriv so regulirane in se spreminjajo vsak petek.'},
       {flag:'🇪🇸',c:'Španija',t:'Cene se lahko med regijami razlikujejo tudi do 15 centov na liter. Otoki (Kanarski otoki) imajo zaradi nižjih trošarin občutno nižje cene.'},
       {flag:'🇸🇪',c:'Švedska',t:'Cene na avtocestah so lahko tudi do 18 % višje kot drugod. Bencin je med najcenejšimi v Evropi, dizel pa opazno dražji zaradi davčne politike.'},
@@ -884,7 +884,7 @@ var T = {
       {flag:'🇸🇲',c:'San Marino',t:'San Marino has no motorways, so there\'s no location-based difference. Fuel is noticeably cheaper than in neighbouring Italy due to lower taxes.'},
       {flag:'🇷🇸',c:'Serbia',t:'Fuel prices are regulated and updated every Friday.'},
       {flag:'🇸🇰',c:'Slovakia',t:'Motorway prices are on average around 14% higher than on regular roads.'},
-      {flag:'🇸🇮',c:'Slovenia',t:'Motorway fuel prices are unregulated and vary between stations. Expect to pay 15–25% more than on regular roads. Fill up before the motorway when you can.'},
+      {flag:'🇸🇮',c:'Slovenia',t:'Off the motorways, the government sets a weekly maximum price for petrol 95 and diesel. On motorways prices are not regulated and are often higher, so fill up before the motorway when you can.'},
       {flag:'🇪🇸',c:'Spain',t:'Prices can differ by up to 15 cents per litre between regions. The Canary Islands have noticeably lower prices due to reduced excise duty.'},
       {flag:'🇸🇪',c:'Sweden',t:'Motorway prices can be up to 18% higher than elsewhere. Petrol is among the cheapest in Europe, while diesel is noticeably pricier due to tax policy.'},
       {flag:'🇨🇭',c:'Switzerland',t:'Prices are unregulated and can change every few days. Since Switzerland is outside the EU and doesn\'t use the euro, the euro price also shifts with the exchange rate. No specific motorway premium has been documented.'},
@@ -932,7 +932,7 @@ var T = {
     noticeCalc:'Cijene su informativne. Provjeri aktualne cijene prije puta.',
     hubLine:'🗺️ Svaka država zasebno: <b>cijene, gdje natočiti, cestarine i pravila →</b>',
     evLine:'⚡ Voziš električni auto? <b>Karta punionica i kako platiti →</b>',
-    noticePrices:'Cijene zadnji put ažurirane: 9. 12. 2026. · Ažuriranje jednom tjednom<br>Izvor: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">tjedni bilten o nafti Europske komisije</a> i nacionalni izvori, npr. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Prikazani iznos je procjena za 50 l, a ne trošak punjenja spremnika tvog vozila.',
+    noticePrices:'Cijene zadnji put ažurirane: 9. 12. 2026. · Ažurira se jednom tjedno<br>Izvor: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" target="_blank">tjedni bilten o nafti Europske komisije</a> i nacionalni izvori, npr. <a href="https://www.energetika-portal.si" target="_blank">energetika-portal.si</a>, <a href="https://www.hak.hr/info/cijene-goriva/" target="_blank">hak.hr</a>, <a href="https://nafta.hr" target="_blank">nafta.hr</a>, <a href="https://www.cijenegoriva.ba" target="_blank">cijenegoriva.ba</a>, <a href="https://www.mimit.gov.it" target="_blank">mimit.gov.it</a><br>* Prikazani iznos je procjena za 50 l, a ne trošak punjenja spremnika tvog vozila.',
     cheapest:'najjeftinije', priciest:'najskuplje',
     roadLabel:'Izvan autoceste', mwLabel:'Autocesta ~',
     vsLastWeek:'u odnosu na prošlu sedmicu',
@@ -959,7 +959,7 @@ var T = {
       {flag:'🇭🇷',c:'Hrvatska',t:'Cijene na autocestama nisu regulirane i više su nego na lokalnim cestama.'},
       {flag:'🇮🇪',c:'Irska',t:'Cijene se dosta razlikuju između postaja, pogotovo grad naspram ruralnih područja. Isplati se prije duljeg putovanja provjeriti aplikaciju za usporedbu cijena.'},
       {flag:'🇮🇸',c:'Island',t:'Island nema pravu autocestnu mrežu, pa nema veće razlike po lokaciji. Cijene se više razlikuju između pojedinih postaja nego po vrsti ceste.'},
-      {flag:'🇮🇹',c:'Italija',t:'Cijene na autocestama su više. Ako vam djelatnik toči gorivo, cijena može biti veća za 3 do 5 centi, na autocestama i više.'},
+      {flag:'🇮🇹',c:'Italija',t:'Cijene na autocestama su više. Ako ti gorivo toči djelatnik (servito), plaćaš više nego kod samoposluživanja (self).'},
       {flag:'🇽🇰',c:'Kosovo',t:'Autocestna mreža je mala, pa nema značajne razlike u cijeni goriva po lokaciji.'},
       {flag:'🇱🇻',c:'Latvija',t:'Razlika između cijena na autocestama i u gradovima je među najmanjima u Europi (~10 %). Nema cestarina ili vinjeta.'},
       {flag:'🇱🇹',c:'Litva',t:'Razlika između cijena na autocestama i u gradovima je među najmanjima u Europi (~10 %). Nema cestarina ili vinjeta.'},
@@ -976,7 +976,7 @@ var T = {
       {flag:'🇷🇴',c:'Rumunjska',t:'Razlika između cijena na autocestama i drugdje je među najmanjima u regiji (~10 %), a mreža autocesta je i dalje ograničena.'},
       {flag:'🇸🇲',c:'San Marino',t:'San Marino nema autocesta, pa nema razlike po lokaciji. Gorivo je znatno jeftinije nego u susjednoj Italiji zbog nižih poreza.'},
       {flag:'🇸🇰',c:'Slovačka',t:'Cijene na autocestama su u prosjeku oko 14 % veće nego na običnim cestama.'},
-      {flag:'🇸🇮',c:'Slovenija',t:'Cijene goriva na autocestama nisu regulirane i razlikuju se između postaja. Očekuj 15–25 % višu cijenu nego na lokalnim cestama. Natočite prije autoceste kad god možete.'},
+      {flag:'🇸🇮',c:'Slovenija',t:'Izvan autocesta vrijedi najviša dopuštena cijena za benzin 95 i dizel koju vlada određuje svaki tjedan. Na autocestama cijene nisu regulirane i često su više, pa natoči prije autoceste kad možeš.'},
       {flag:'🇷🇸',c:'Srbija',t:'Cijene goriva su regulirane i mijenjaju se svakog petka.'},
       {flag:'🇲🇰',c:'S. Makedonija',t:'Autocestna mreža je ograničena, pa nema značajne razlike u cijeni po lokaciji.'},
       {flag:'🇪🇸',c:'Španjolska',t:'Cijene se mogu razlikovati i do 15 centi po litri između regija. Kanarski otoci imaju znatno niže cijene zbog nižih trošarina.'},
@@ -1073,7 +1073,7 @@ var T = {
       {flag:'🇸🇲',c:'San Marino',t:'San Marino hat keine Autobahnen, daher gibt es keine Unterschiede nach Standort. Kraftstoff ist wegen niedrigerer Steuern deutlich günstiger als im benachbarten Italien.'},
       {flag:'🇲🇰',c:'Nordmazedonien',t:'Das Autobahnnetz ist begrenzt, daher gibt es keine großen Preisunterschiede nach Standort.'},
       {flag:'🇸🇰',c:'Slowakei',t:'Die Preise an Autobahnen sind im Durchschnitt etwa 14 % höher als auf normalen Straßen.'},
-      {flag:'🇸🇮',c:'Slowenien',t:'Die Kraftstoffpreise an Autobahnen sind nicht reguliert und unterscheiden sich zwischen Tankstellen. Erwarte 15–25 % höhere Preise als auf normalen Straßen. Tanke wenn möglich vor der Autobahn.'},
+      {flag:'🇸🇮',c:'Slowenien',t:'Abseits der Autobahnen gilt für Benzin 95 und Diesel ein Höchstpreis, den die Regierung jede Woche festlegt. An Autobahnen sind die Preise nicht reguliert und oft höher, also tank wenn möglich vor der Autobahn.'},
       {flag:'🇷🇸',c:'Serbien',t:'Die Kraftstoffpreise sind reguliert und ändern sich jeden Freitag.'},
       {flag:'🇪🇸',c:'Spanien',t:'Die Preise können zwischen Regionen um bis zu 15 Cent pro Liter variieren. Die Kanarischen Inseln haben wegen niedrigerer Verbrauchssteuern deutlich niedrigere Preise.'},
       {flag:'🇸🇪',c:'Schweden',t:'Die Preise an Autobahnen können bis zu 18 % höher sein als anderswo. Benzin gehört zu den günstigsten in Europa, Diesel ist wegen der Steuerpolitik deutlich teurer.'},
@@ -1169,7 +1169,7 @@ var T = {
       {flag:'🇸🇲',c:'San Marino',t:'San Marino no tiene autopistas, así que no hay diferencias según la ubicación. El combustible es notablemente más barato que en la vecina Italia por los impuestos más bajos.'},
       {flag:'🇲🇰',c:'Macedonia del Norte',t:'La red de autopistas es limitada, así que no hay grandes diferencias de precio según la ubicación.'},
       {flag:'🇸🇰',c:'Eslovaquia',t:'Los precios en autopista son en promedio un 14% más altos que en carreteras normales.'},
-      {flag:'🇸🇮',c:'Eslovenia',t:'Los precios de combustible en autopista no están regulados y varían entre estaciones. Espera precios un 15-25% más altos que en carreteras normales. Reposta antes de la autopista cuando puedas.'},
+      {flag:'🇸🇮',c:'Eslovenia',t:'Fuera de las autopistas, el Gobierno fija cada semana un precio máximo para la gasolina 95 y el diésel. En autopista los precios no están regulados y suelen ser más altos, así que reposta antes de entrar cuando puedas.'},
       {flag:'🇷🇸',c:'Serbia',t:'Los precios del combustible están regulados y cambian cada viernes.'},
       {flag:'🇪🇸',c:'España',t:'Los precios pueden variar hasta 15 céntimos por litro entre regiones. Las Islas Canarias tienen precios notablemente más bajos por los impuestos especiales reducidos.'},
       {flag:'🇸🇪',c:'Suecia',t:'Los precios en autopista pueden ser hasta un 18% más altos que en otros lugares. La gasolina está entre las más baratas de Europa, mientras que el diésel es notablemente más caro por la política fiscal.'},
@@ -1264,7 +1264,7 @@ var T = {
       {flag:'🇸🇲',c:'San Marino',t:'San Marino non ha autostrade, quindi non ci sono differenze in base alla località. Il carburante è notevolmente più economico che nella vicina Italia grazie a tasse più basse.'},
       {flag:'🇲🇰',c:'Macedonia del Nord',t:'La rete autostradale è limitata, quindi non ci sono grandi differenze di prezzo in base alla località.'},
       {flag:'🇸🇰',c:'Slovacchia',t:'I prezzi in autostrada sono in media circa il 14% più alti rispetto alle strade normali.'},
-      {flag:'🇸🇮',c:'Slovenia',t:'I prezzi del carburante in autostrada non sono regolamentati e variano tra le stazioni. Aspettati prezzi del 15-25% più alti rispetto alle strade normali. Fai rifornimento prima dell\'autostrada quando possibile.'},
+      {flag:'🇸🇮',c:'Slovenia',t:'Fuori dalle autostrade vale un prezzo massimo per benzina 95 e gasolio, fissato ogni settimana dal governo. In autostrada i prezzi non sono regolati e spesso sono più alti, quindi fai rifornimento prima quando puoi.'},
       {flag:'🇷🇸',c:'Serbia',t:'I prezzi del carburante sono regolamentati e cambiano ogni venerdì.'},
       {flag:'🇪🇸',c:'Spagna',t:'I prezzi possono variare fino a 15 centesimi al litro tra le regioni. Le Isole Canarie hanno prezzi notevolmente più bassi grazie ad accise ridotte.'},
       {flag:'🇸🇪',c:'Svezia',t:'I prezzi in autostrada possono essere fino al 18% più alti che altrove. La benzina è tra le più economiche in Europa, mentre il diesel è notevolmente più caro a causa della politica fiscale.'},
@@ -1359,7 +1359,7 @@ var T = {
       {flag:'🇸🇲',c:'San Marino',t:'San Marino nemá dálnice, takže neexistují rozdíly podle lokality. Palivo je díky nižším daním výrazně levnější než v sousední Itálii.'},
       {flag:'🇲🇰',c:'Severní Makedonie',t:'Dálniční síť je omezená, takže mezi lokalitami nejsou velké cenové rozdíly.'},
       {flag:'🇸🇰',c:'Slovensko',t:'Ceny na dálnicích jsou v průměru asi o 14 % vyšší než na běžných silnicích.'},
-      {flag:'🇸🇮',c:'Slovinsko',t:'Ceny paliva na dálnicích nejsou regulované a liší se mezi stanicemi. Počítej s cenami o 15-25 % vyššími než na běžných silnicích. Natankuj, pokud to jde, před dálnicí.'},
+      {flag:'🇸🇮',c:'Slovinsko',t:'Mimo dálnice platí pro benzin 95 a naftu maximální cena, kterou každý týden stanoví vláda. Na dálnicích ceny regulované nejsou a bývají vyšší, takže natankuj před dálnicí, když to jde.'},
       {flag:'🇷🇸',c:'Srbsko',t:'Ceny paliva jsou regulované a mění se každý pátek.'},
       {flag:'🇪🇸',c:'Španělsko',t:'Ceny se mohou mezi regiony lišit až o 15 centů na litr. Kanárské ostrovy mají díky nižším spotřebním daním výrazně nižší ceny.'},
       {flag:'🇸🇪',c:'Švédsko',t:'Ceny na dálnicích mohou být až o 18 % vyšší než jinde. Benzin patří k nejlevnějším v Evropě, zatímco nafta je kvůli daňové politice výrazně dražší.'},
@@ -1454,7 +1454,7 @@ var T = {
       {flag:'🇸🇲',c:'Сан-Марино',t:'У Сан-Марино немає автомагістралей, тому різниці за локацією немає. Пальне помітно дешевше, ніж у сусідній Італії, через нижчі податки.'},
       {flag:'🇲🇰',c:'Північна Македонія',t:'Мережа автомагістралей обмежена, тому суттєвої різниці в ціні за локацією немає.'},
       {flag:'🇸🇰',c:'Словаччина',t:'Ціни на автомагістралях у середньому приблизно на 14% вищі, ніж на звичайних дорогах.'},
-      {flag:'🇸🇮',c:'Словенія',t:'Ціни на пальне на автомагістралях не регулюються і відрізняються між заправками. Очікуй ціни на 15-25% вищі, ніж на звичайних дорогах. Заправляйся перед автомагістраллю, коли можливо.'},
+      {flag:'🇸🇮',c:'Словенія',t:'Поза автомагістралями діє максимальна ціна на бензин 95 і дизель, яку уряд встановлює щотижня. На автомагістралях ціни не регулюються і часто вищі, тож заправляйся перед автомагістраллю, коли можеш.'},
       {flag:'🇷🇸',c:'Сербія',t:'Ціни на пальне регулюються і змінюються щоп\'ятниці.'},
       {flag:'🇪🇸',c:'Іспанія',t:'Ціни можуть відрізнятися до 15 центів за літр між регіонами. Канарські острови мають помітно нижчі ціни завдяки нижчим акцизам.'},
       {flag:'🇸🇪',c:'Швеція',t:'Ціни на автомагістралях можуть бути на 18% вищими, ніж деінде. Бензин належить до найдешевших у Європі, тоді як дизель помітно дорожчий через податкову політику.'},

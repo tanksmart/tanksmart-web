@@ -169,7 +169,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <div class="nb-here-line">🇩🇰 Данія: <b data-f="b95">2,324 €/l</b><b data-f="diesel" hidden>2,301 €/l</b></div>
 <div class="nb-list" data-fuel="b95"><div class="nb-row"><div class="nb-top"><span>🇸🇪 <a href="/uk/sweden.html">Швеція</a></span><b>1,324 €</b></div><span class="nb-there">Дешевше там: на 50,00 € менше за 50 л</span></div><div class="nb-row"><div class="nb-top"><span>🇩🇪 <a href="/uk/germany.html">Німеччина</a></span><b>1,840 €</b></div><span class="nb-there">Дешевше там: на 24,20 € менше за 50 л</span></div></div><div class="nb-list" data-fuel="diesel" hidden><div class="nb-row"><div class="nb-top"><span>🇸🇪 <a href="/uk/sweden.html">Швеція</a></span><b>1,785 €</b></div><span class="nb-there">Дешевше там: на 25,80 € менше за 50 л</span></div><div class="nb-row"><div class="nb-top"><span>🇩🇪 <a href="/uk/germany.html">Німеччина</a></span><b>2,075 €</b></div><span class="nb-there">Дешевше там: на 11,30 € менше за 50 л</span></div></div>
 <h2>Платні дороги і віньєтка</h2><p><strong>Майже безкоштовно</strong></p><div class="ct-box">Усі дороги безкоштовні.<br><strong>Міст Великий Бельт</strong>: 235 DKK (~31 €)<br><strong>Міст Ересунн</strong>: 470 DKK (~63 €)</div><p style="margin-top:10px">Єдина витрата це великі мости (Сторебельт, Ересунн до Швеції). Іншої плати на автомагістралях немає.</p>
-<h2>Зимове спорядження</h2><p><strong>У зимових умовах.</strong> Фіксованих дат немає. Зимові шини обов'язкові, коли на дорозі сніг, лід або сніжна каша. З 01.07.2025 шини мають відповідати стану дороги, тож літні шини на снігу чи льоду заборонені.</p>
+<h2>Зимове спорядження</h2><p><strong>У зимових умовах.</strong> Фіксованих дат немає. Зимові шини обов'язкові, коли на дорозі сніг, лід або сніжна каша. З 01.07.2025 шини мають відповідати стану дороги, тож літні шини на снігу чи льоду заборонені.</p><div class="eq tl"><div><small>Шиповані шини</small>дозволені з 01.11 до 15.04</div></div>
 <h2>Обовʼязкове обладнання в авто</h2><div class="eq"><div class="eq-rec"><span>★</span> Світловідбивний жилет<small>рекомендовано</small></div><div class="eq-req"><span>✔</span> Знак аварійної зупинки<small>обов'язково</small></div><div class="eq-rec"><span>★</span> Аптечка<small>рекомендовано</small></div><div class="eq-no"><span>–</span> Вогнегасник<small>не обов'язково</small></div><div class="eq-rec"><span>★</span> Запасні лампи<small>рекомендовано</small></div><div class="eq-req"><span>✔</span> Світло вдень<small>обов'язково цілий рік</small></div></div>
 <a class="ev-line" href="/uk/ev-charging.html">⚡ Їздиш на електромобілі? <b>Де зарядитися і як оплатити заряджання →</b></a>
 <div class="ct-btns"><a class="b1" href="/uk/">Розрахувати вартість поїздки</a><a class="b2" href="/uk/countries.html">Ціни в усіх 42 країнах</a></div>
@@ -215,5 +215,19 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <script src="/assets/xmas/xmas.js" defer></script>
 <script src="/assets/nav/nav.js" defer></script>
+<script>
+function tsEvMap(btn){
+  var T={sl:'Odpri večji zemljevid (odpre se v brskalniku)',en:'Open a bigger map (opens in your browser)',hr:'Otvori veću kartu (otvara se u pregledniku)',de:'Größere Karte öffnen (öffnet sich im Browser)',es:'Abrir un mapa más grande (se abre en el navegador)',it:'Apri una mappa più grande (si apre nel browser)',cs:'Otevřít větší mapu (otevře se v prohlížeči)',uk:'Відкрити більшу карту (відкриється в браузері)'};
+  var l=(document.documentElement.lang||'en').slice(0,2), box=btn.parentNode;
+  box.innerHTML=btn.getAttribute('data-frame');
+  var f=box.querySelector('iframe');
+  if(f && window.innerWidth<760){ f.style.height=Math.round(window.innerHeight*0.65)+'px'; }
+  box.style.display='block';
+  var a=document.createElement('a'); a.href='https://map.openchargemap.io/'; a.target='_blank'; a.rel='noopener';
+  a.textContent=T[l]||T.en; a.style.cssText='display:inline-block;margin:10px 12px;color:var(--orange);font-size:.9rem';
+  box.appendChild(a);
+}
+</script>
+
 <script>document.querySelectorAll('.nb-tabs button').forEach(function(b){b.onclick=function(){var f=b.getAttribute('data-f');document.querySelectorAll('.nb-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.nb-list').forEach(function(l){l.hidden=l.getAttribute('data-fuel')!==f});document.querySelectorAll('.nb-here-line b').forEach(function(x){x.hidden=x.getAttribute('data-f')!==f})}});</script></body>
 </html>

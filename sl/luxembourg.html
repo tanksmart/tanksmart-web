@@ -169,7 +169,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <div class="nb-here-line">🇱🇺 Luksemburg: <b data-f="b95">1,591 €/l</b><b data-f="diesel" hidden>1,772 €/l</b></div>
 <div class="nb-list" data-fuel="b95"><div class="nb-row"><div class="nb-top"><span>🇧🇪 <a href="/sl/belgium.html">Belgija</a></span><b>1,825 €</b></div><span class="nb-here">Ceneje tukaj: 11,70 € manj na 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇩🇪 <a href="/sl/germany.html">Nemčija</a></span><b>1,840 €</b></div><span class="nb-here">Ceneje tukaj: 12,45 € manj na 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇫🇷 <a href="/sl/france.html">Francija</a></span><b>1,917 €</b></div><span class="nb-here">Ceneje tukaj: 16,30 € manj na 50 l</span></div></div><div class="nb-list" data-fuel="diesel" hidden><div class="nb-row"><div class="nb-top"><span>🇫🇷 <a href="/sl/france.html">Francija</a></span><b>2,035 €</b></div><span class="nb-here">Ceneje tukaj: 13,15 € manj na 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇩🇪 <a href="/sl/germany.html">Nemčija</a></span><b>2,075 €</b></div><span class="nb-here">Ceneje tukaj: 15,15 € manj na 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇧🇪 <a href="/sl/belgium.html">Belgija</a></span><b>2,139 €</b></div><span class="nb-here">Ceneje tukaj: 18,35 € manj na 50 l</span></div></div>
 <h2>Cestnina in vinjeta</h2><p><strong>Brezplačno</strong></p><div class="ct-box">Vse avtoceste brezplačne za osebna vozila.</div><p style="margin-top:10px">Ni cestnin ali vinjet za osebna vozila kjerkoli v državi.</p>
-<h2>Zimska oprema</h2><p><strong>Ob zimskih razmerah.</strong> Fiksnih datumov ni. Zimske pnevmatike so obvezne, kadar so na cesti sneg, led ali brozga.</p>
+<h2>Zimska oprema</h2><p><strong>Ob zimskih razmerah.</strong> Fiksnih datumov ni. Zimske pnevmatike so obvezne, kadar so na cesti sneg, led ali brozga.</p><div class="eq tl"><div><small>Ježevke</small>dovoljene od 1. 12. do 31. 3.</div></div>
 <h2>Obvezna oprema v avtu</h2><div class="eq"><div class="eq-req"><span>✔</span> Odsevni jopič<small>obvezno nositi, ko izstopiš</small></div><div class="eq-req"><span>✔</span> Varnostni trikotnik<small>obvezno</small></div><div class="eq-no"><span>–</span> Prva pomoč<small>ni obvezno</small></div><div class="eq-no"><span>–</span> Gasilni aparat<small>ni obvezno</small></div><div class="eq-no"><span>–</span> Rezervne žarnice<small>ni obvezno</small></div></div>
 <a class="ev-line" href="/sl/ev-charging.html">⚡ Voziš električni avto? <b>Zemljevid polnilnic in kako plačati →</b></a>
 <div class="ct-btns"><a class="b1" href="/sl/">Izračunaj strošek poti</a><a class="b2" href="/sl/countries.html">Cene v vseh 42 državah</a></div>
@@ -215,5 +215,19 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <script src="/assets/xmas/xmas.js" defer></script>
 <script src="/assets/nav/nav.js" defer></script>
+<script>
+function tsEvMap(btn){
+  var T={sl:'Odpri večji zemljevid (odpre se v brskalniku)',en:'Open a bigger map (opens in your browser)',hr:'Otvori veću kartu (otvara se u pregledniku)',de:'Größere Karte öffnen (öffnet sich im Browser)',es:'Abrir un mapa más grande (se abre en el navegador)',it:'Apri una mappa più grande (si apre nel browser)',cs:'Otevřít větší mapu (otevře se v prohlížeči)',uk:'Відкрити більшу карту (відкриється в браузері)'};
+  var l=(document.documentElement.lang||'en').slice(0,2), box=btn.parentNode;
+  box.innerHTML=btn.getAttribute('data-frame');
+  var f=box.querySelector('iframe');
+  if(f && window.innerWidth<760){ f.style.height=Math.round(window.innerHeight*0.65)+'px'; }
+  box.style.display='block';
+  var a=document.createElement('a'); a.href='https://map.openchargemap.io/'; a.target='_blank'; a.rel='noopener';
+  a.textContent=T[l]||T.en; a.style.cssText='display:inline-block;margin:10px 12px;color:var(--orange);font-size:.9rem';
+  box.appendChild(a);
+}
+</script>
+
 <script>document.querySelectorAll('.nb-tabs button').forEach(function(b){b.onclick=function(){var f=b.getAttribute('data-f');document.querySelectorAll('.nb-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.nb-list').forEach(function(l){l.hidden=l.getAttribute('data-fuel')!==f});document.querySelectorAll('.nb-here-line b').forEach(function(x){x.hidden=x.getAttribute('data-f')!==f})}});</script></body>
 </html>

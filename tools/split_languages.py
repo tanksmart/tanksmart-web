@@ -235,7 +235,8 @@ def prerender(p, l, src, D):
             p = set_inner(p, el_id, r[key])
     for el_id, key in (('rFrom', 'phFrom'), ('rTo', 'phTo')):
         if r.get(key):
-            p = re.sub(r'(<input type="text" id="%s")' % el_id, lambda m: m.group(1) + ' placeholder="%s"' % html.escape(r[key]), p, count=1)
+            p = re.sub(r'(<input type="text" id="%s")( placeholder="[^"]*")*' % el_id, lambda m: m.group(1) + ' placeholder="%s"' % html.escape(r[key]), p, count=1)
+    p = p.replace('<label>Leave empty <input name="fb-bot-field"', '<label>%s <input name="fb-bot-field"' % {'en': 'Leave empty', 'sl': 'Pusti prazno', 'hr': 'Ostavi prazno', 'de': 'Leer lassen', 'es': 'Déjalo vacío', 'it': 'Lascia vuoto', 'cs': 'Nech prázdné', 'uk': 'Залиш порожнім'}[l])
     u = (D.get('UI10') or {}).get(l) or {}
     for el_id, key in (('hist-title', 'hT'), ('hist-clear', 'hClr')):
         if u.get(key):

@@ -168,7 +168,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <div class="nb-here-line">🇧🇬 Bolgarija: <b data-f="b95">1,430 €/l</b><b data-f="diesel" hidden>1,760 €/l</b></div>
 <div class="nb-list" data-fuel="b95"><div class="nb-row"><div class="nb-top"><span>🇲🇰 <a href="/sl/n-macedonia.html">Sev. Makedonija</a></span><b>1,366 €</b></div><span class="nb-there">Ceneje tam: 3,20 € manj na 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇷🇴 <a href="/sl/romania.html">Romunija</a></span><b>1,672 €</b></div><span class="nb-here">Ceneje tukaj: 12,10 € manj na 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇷🇸 <a href="/sl/serbia.html">Srbija</a></span><b>1,708 €</b></div><span class="nb-here">Ceneje tukaj: 13,90 € manj na 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇬🇷 <a href="/sl/greece.html">Grčija</a></span><b>1,881 €</b></div><span class="nb-here">Ceneje tukaj: 22,55 € manj na 50 l</span></div></div><div class="nb-list" data-fuel="diesel" hidden><div class="nb-row"><div class="nb-top"><span>🇲🇰 <a href="/sl/n-macedonia.html">Sev. Makedonija</a></span><b>1,431 €</b></div><span class="nb-there">Ceneje tam: 16,45 € manj na 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇬🇷 <a href="/sl/greece.html">Grčija</a></span><b>1,909 €</b></div><span class="nb-here">Ceneje tukaj: 7,45 € manj na 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇷🇴 <a href="/sl/romania.html">Romunija</a></span><b>1,925 €</b></div><span class="nb-here">Ceneje tukaj: 8,25 € manj na 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇷🇸 <a href="/sl/serbia.html">Srbija</a></span><b>1,980 €</b></div><span class="nb-here">Ceneje tukaj: 11,00 € manj na 50 l</span></div></div>
 <h2>Cestnina in vinjeta</h2><p><strong>Vinjeta</strong></p><div class="eq tl"><div><small>1 dan</small>5,30 €</div><div><small>Vikend</small>6,60 €</div><div><small>Teden</small>10 €</div><div><small>1 mesec</small>19,90 €</div><div><small>3 meseci</small>35,90 €</div><div><small>Letna</small>64,50 €</div></div><p style="margin-top:10px">Kupiš na <a href="https://www.bgtoll.bg" target="_blank">bgtoll.bg</a>. 100% digitalno.</p>
-<h2>Zimska oprema</h2><p><strong>Fiksni datumi.</strong> Zimska oprema je obvezna od 15. 11. do 1. 3., ne glede na vreme. Sprejete so zimske pnevmatike ali katere koli pnevmatike z vsaj 4 mm profila.</p>
+<h2>Zimska oprema</h2><p><strong>Fiksni datumi.</strong> Zimska oprema je obvezna od 15. 11. do 1. 3., ne glede na vreme. Sprejete so zimske pnevmatike ali katere koli pnevmatike z vsaj 4 mm profila.</p><div class="eq tl"><div><small>Najmanjši profil</small>4 mm</div></div>
 <h2>Obvezna oprema v avtu</h2><div class="eq"><div class="eq-req"><span>✔</span> Odsevni jopič<small>obvezno, za vsakega potnika</small></div><div class="eq-req"><span>✔</span> Varnostni trikotnik<small>obvezno</small></div><div class="eq-req"><span>✔</span> Prva pomoč<small>obvezno</small></div><div class="eq-req"><span>✔</span> Gasilni aparat<small>obvezno</small></div><div class="eq-no"><span>–</span> Rezervne žarnice<small>ni obvezno</small></div><div class="eq-req"><span>✔</span> Luči podnevi<small>obvezno vse leto</small></div></div>
 <a class="ev-line" href="/sl/ev-charging.html">⚡ Voziš električni avto? <b>Zemljevid polnilnic in kako plačati →</b></a>
 <div class="ct-btns"><a class="b1" href="/sl/">Izračunaj strošek poti</a><a class="b2" href="/sl/countries.html">Cene v vseh 42 državah</a></div>
@@ -214,5 +214,19 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <script src="/assets/xmas/xmas.js" defer></script>
 <script src="/assets/nav/nav.js" defer></script>
+<script>
+function tsEvMap(btn){
+  var T={sl:'Odpri večji zemljevid (odpre se v brskalniku)',en:'Open a bigger map (opens in your browser)',hr:'Otvori veću kartu (otvara se u pregledniku)',de:'Größere Karte öffnen (öffnet sich im Browser)',es:'Abrir un mapa más grande (se abre en el navegador)',it:'Apri una mappa più grande (si apre nel browser)',cs:'Otevřít větší mapu (otevře se v prohlížeči)',uk:'Відкрити більшу карту (відкриється в браузері)'};
+  var l=(document.documentElement.lang||'en').slice(0,2), box=btn.parentNode;
+  box.innerHTML=btn.getAttribute('data-frame');
+  var f=box.querySelector('iframe');
+  if(f && window.innerWidth<760){ f.style.height=Math.round(window.innerHeight*0.65)+'px'; }
+  box.style.display='block';
+  var a=document.createElement('a'); a.href='https://map.openchargemap.io/'; a.target='_blank'; a.rel='noopener';
+  a.textContent=T[l]||T.en; a.style.cssText='display:inline-block;margin:10px 12px;color:var(--orange);font-size:.9rem';
+  box.appendChild(a);
+}
+</script>
+
 <script>document.querySelectorAll('.nb-tabs button').forEach(function(b){b.onclick=function(){var f=b.getAttribute('data-f');document.querySelectorAll('.nb-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.nb-list').forEach(function(l){l.hidden=l.getAttribute('data-fuel')!==f});document.querySelectorAll('.nb-here-line b').forEach(function(x){x.hidden=x.getAttribute('data-f')!==f})}});</script></body>
 </html>

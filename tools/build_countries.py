@@ -407,7 +407,9 @@ class Site:
         if w:
             badge = re.search(r'class="wb[^"]*">([^<]*)<', w)
             ps = [re.sub(r'<(?!/?(strong|b|a)\b)[^>]+>', '', x).strip() for x in re.findall(r'<p>(.*?)</p>', w, re.S)]
-            out.append('<h2>%s</h2><p><strong>%s</strong> %s</p>' % (t['h_winter'], (badge.group(1).rstrip('.') + '.') if badge else '', ' '.join(ps)))
+            facts = re.findall(r'<span><b>([^<]*)</b>\s*([^<]*)</span>', w)
+            ft = ''.join('<div><small>%s</small>%s</div>' % (x.rstrip(':'), y.strip()) for x, y in facts)
+            out.append('<h2>%s</h2><p><strong>%s</strong> %s</p>%s' % (t['h_winter'], (badge.group(1).rstrip('.') + '.') if badge else '', ' '.join(ps), ('<div class="eq tl">%s</div>' % ft) if ft else ''))
         e = self.equip[l].get(iso)
         if e:
             items = re.findall(r'<li class="s-(\w+)"><span>([^<]*)</span><b>([^<]*)</b>', e)

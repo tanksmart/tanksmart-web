@@ -169,7 +169,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <div class="nb-here-line">🇵🇱 Polen: <b data-f="b95">1,326 €/l</b><b data-f="diesel" hidden>1,621 €/l</b></div>
 <div class="nb-list" data-fuel="b95"><div class="nb-row"><div class="nb-top"><span>🇨🇿 <a href="/de/czechia.html">Tschechien</a></span><b>1,524 €</b></div><span class="nb-here">Hier günstiger: 9,90 € weniger für 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇸🇰 <a href="/de/slovakia.html">Slowakei</a></span><b>1,535 €</b></div><span class="nb-here">Hier günstiger: 10,45 € weniger für 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇺🇦 <a href="/de/ukraine.html">Ukraine</a></span><b>1,640 €</b></div><span class="nb-here">Hier günstiger: 15,70 € weniger für 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇱🇹 <a href="/de/lithuania.html">Litauen</a></span><b>1,680 €</b></div><span class="nb-here">Hier günstiger: 17,70 € weniger für 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇩🇪 <a href="/de/germany.html">Deutschland</a></span><b>1,840 €</b></div><span class="nb-here">Hier günstiger: 25,70 € weniger für 50 l</span></div></div><div class="nb-list" data-fuel="diesel" hidden><div class="nb-row"><div class="nb-top"><span>🇨🇿 <a href="/de/czechia.html">Tschechien</a></span><b>1,712 €</b></div><span class="nb-here">Hier günstiger: 4,55 € weniger für 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇸🇰 <a href="/de/slovakia.html">Slowakei</a></span><b>1,803 €</b></div><span class="nb-here">Hier günstiger: 9,10 € weniger für 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇺🇦 <a href="/de/ukraine.html">Ukraine</a></span><b>1,917 €</b></div><span class="nb-here">Hier günstiger: 14,80 € weniger für 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇩🇪 <a href="/de/germany.html">Deutschland</a></span><b>2,075 €</b></div><span class="nb-here">Hier günstiger: 22,70 € weniger für 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇱🇹 <a href="/de/lithuania.html">Litauen</a></span><b>2,120 €</b></div><span class="nb-here">Hier günstiger: 24,95 € weniger für 50 l</span></div></div>
 <h2>Maut und Vignette</h2><p><strong>Teilweise Maut</strong></p><p>Staatliche Autobahnen für Pkw kostenlos. Drei Konzessionsabschnitte kosten Maut:</p><div class="eq tl"><div><small>A1</small>Rusocin → Nowa Wieś: 29,90 PLN (~7 €)</div><div><small>A2</small>Świecko → Konin: 138 PLN (~32 €)</div><div><small>A4</small>Katowice → Krakau: 36 PLN (~8 €)</div></div><p style="margin-top:10px">Zahlung an den Mautstellen bar oder mit Karte oder per Video-Maut-App.</p>
-<h2>Winterausrüstung</h2><p><strong>Keine allgemeine Pflicht.</strong> Eine allgemeine Winterreifenpflicht gibt es nicht. Schneeketten sind nur auf Schnee erlaubt und dort Pflicht, wo ein Schild sie vorschreibt.</p>
+<h2>Winterausrüstung</h2><p><strong>Keine allgemeine Pflicht.</strong> Eine allgemeine Winterreifenpflicht gibt es nicht. Schneeketten sind nur auf Schnee erlaubt und dort Pflicht, wo ein Schild sie vorschreibt.</p><div class="eq tl"><div><small>Spikereifen</small>verboten</div></div>
 <h2>Pflichtausrüstung im Auto</h2><div class="eq"><div class="eq-rec"><span>★</span> Warnweste<small>empfohlen</small></div><div class="eq-req"><span>✔</span> Warndreieck<small>Pflicht</small></div><div class="eq-rec"><span>★</span> Verbandskasten<small>empfohlen</small></div><div class=""><span>•</span> Feuerlöscher<small>nur für dort zugelassene Autos</small></div><div class="eq-no"><span>–</span> Ersatzlampen<small>keine Pflicht</small></div><div class="eq-req"><span>✔</span> Licht am Tag<small>ganzjährig Pflicht</small></div></div>
 <a class="ev-line" href="/de/ev-charging.html">⚡ Du fährst elektrisch? <b>Ladesäulen finden und richtig bezahlen →</b></a>
 <div class="ct-btns"><a class="b1" href="/de/">Fahrtkosten berechnen</a><a class="b2" href="/de/countries.html">Preise in allen 42 Ländern</a></div>
@@ -215,5 +215,19 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <script src="/assets/xmas/xmas.js" defer></script>
 <script src="/assets/nav/nav.js" defer></script>
+<script>
+function tsEvMap(btn){
+  var T={sl:'Odpri večji zemljevid (odpre se v brskalniku)',en:'Open a bigger map (opens in your browser)',hr:'Otvori veću kartu (otvara se u pregledniku)',de:'Größere Karte öffnen (öffnet sich im Browser)',es:'Abrir un mapa más grande (se abre en el navegador)',it:'Apri una mappa più grande (si apre nel browser)',cs:'Otevřít větší mapu (otevře se v prohlížeči)',uk:'Відкрити більшу карту (відкриється в браузері)'};
+  var l=(document.documentElement.lang||'en').slice(0,2), box=btn.parentNode;
+  box.innerHTML=btn.getAttribute('data-frame');
+  var f=box.querySelector('iframe');
+  if(f && window.innerWidth<760){ f.style.height=Math.round(window.innerHeight*0.65)+'px'; }
+  box.style.display='block';
+  var a=document.createElement('a'); a.href='https://map.openchargemap.io/'; a.target='_blank'; a.rel='noopener';
+  a.textContent=T[l]||T.en; a.style.cssText='display:inline-block;margin:10px 12px;color:var(--orange);font-size:.9rem';
+  box.appendChild(a);
+}
+</script>
+
 <script>document.querySelectorAll('.nb-tabs button').forEach(function(b){b.onclick=function(){var f=b.getAttribute('data-f');document.querySelectorAll('.nb-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.nb-list').forEach(function(l){l.hidden=l.getAttribute('data-fuel')!==f});document.querySelectorAll('.nb-here-line b').forEach(function(x){x.hidden=x.getAttribute('data-f')!==f})}});</script></body>
 </html>

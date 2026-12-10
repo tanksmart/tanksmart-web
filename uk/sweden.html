@@ -169,7 +169,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <div class="nb-here-line">🇸🇪 Швеція: <b data-f="b95">1,324 €/l</b><b data-f="diesel" hidden>1,785 €/l</b></div>
 <div class="nb-list" data-fuel="b95"><div class="nb-row"><div class="nb-top"><span>🇫🇮 <a href="/uk/finland.html">Фінляндія</a></span><b>1,967 €</b></div><span class="nb-here">Дешевше тут: на 32,15 € менше за 50 л</span></div><div class="nb-row"><div class="nb-top"><span>🇩🇰 <a href="/uk/denmark.html">Данія</a></span><b>2,324 €</b></div><span class="nb-here">Дешевше тут: на 50,00 € менше за 50 л</span></div><div class="nb-row"><div class="nb-top"><span>🇳🇴 <a href="/uk/norway.html">Норвегія</a></span><b>2,391 €</b></div><span class="nb-here">Дешевше тут: на 53,35 € менше за 50 л</span></div></div><div class="nb-list" data-fuel="diesel" hidden><div class="nb-row"><div class="nb-top"><span>🇩🇰 <a href="/uk/denmark.html">Данія</a></span><b>2,301 €</b></div><span class="nb-here">Дешевше тут: на 25,80 € менше за 50 л</span></div><div class="nb-row"><div class="nb-top"><span>🇫🇮 <a href="/uk/finland.html">Фінляндія</a></span><b>2,351 €</b></div><span class="nb-here">Дешевше тут: на 28,30 € менше за 50 л</span></div><div class="nb-row"><div class="nb-top"><span>🇳🇴 <a href="/uk/norway.html">Норвегія</a></span><b>2,539 €</b></div><span class="nb-here">Дешевше тут: на 37,70 € менше за 50 л</span></div></div>
 <h2>Платні дороги і віньєтка</h2><p><strong>Майже безкоштовно</strong></p><div class="ct-box">Усі автомагістралі безкоштовні.<br><strong>Міст Ересунн</strong> (до Данії): 470 DKK (~63 €)<br><strong>Мости Мутала і Сундсвалль</strong>: 5 і 9 SEK</div><p style="margin-top:10px">Стокгольм і Гетеборг стягують плату за в'їзд у центр. Іноземним авто рахунок надходить через EPASS24.</p>
-<h2>Зимове спорядження</h2><p><strong>У зимових умовах.</strong> Зимове спорядження обов'язкове з 01.12 до 31.03, коли на дорозі сніг, лід або сніжна каша. Зараховуються шиповані шини або шини з альпійським символом. На деяких вулицях Стокгольма, Гетеборга та Уппсали шиповані шини заборонені.</p>
+<h2>Зимове спорядження</h2><p><strong>У зимових умовах.</strong> Зимове спорядження обов'язкове з 01.12 до 31.03, коли на дорозі сніг, лід або сніжна каша. Зараховуються шиповані шини або шини з альпійським символом. На деяких вулицях Стокгольма, Гетеборга та Уппсали шиповані шини заборонені.</p><div class="eq tl"><div><small>Мінімальний протектор</small>3 mm</div><div><small>Шиповані шини</small>дозволені з 01.10 до 15.04, а поза цим періодом за зимових умов на дорозі</div></div>
 <h2>Обовʼязкове обладнання в авто</h2><div class="eq"><div class="eq-no"><span>–</span> Світловідбивний жилет<small>не обов'язково</small></div><div class="eq-req"><span>✔</span> Знак аварійної зупинки<small>обов'язково</small></div><div class="eq-no"><span>–</span> Аптечка<small>не обов'язково</small></div><div class="eq-no"><span>–</span> Вогнегасник<small>не обов'язково</small></div><div class="eq-rec"><span>★</span> Запасні лампи<small>рекомендовано</small></div><div class="eq-req"><span>✔</span> Світло вдень<small>обов'язково цілий рік</small></div></div>
 <a class="ev-line" href="/uk/ev-charging.html">⚡ Їздиш на електромобілі? <b>Де зарядитися і як оплатити заряджання →</b></a>
 <div class="ct-btns"><a class="b1" href="/uk/">Розрахувати вартість поїздки</a><a class="b2" href="/uk/countries.html">Ціни в усіх 42 країнах</a></div>
@@ -215,5 +215,19 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <script src="/assets/xmas/xmas.js" defer></script>
 <script src="/assets/nav/nav.js" defer></script>
+<script>
+function tsEvMap(btn){
+  var T={sl:'Odpri večji zemljevid (odpre se v brskalniku)',en:'Open a bigger map (opens in your browser)',hr:'Otvori veću kartu (otvara se u pregledniku)',de:'Größere Karte öffnen (öffnet sich im Browser)',es:'Abrir un mapa más grande (se abre en el navegador)',it:'Apri una mappa più grande (si apre nel browser)',cs:'Otevřít větší mapu (otevře se v prohlížeči)',uk:'Відкрити більшу карту (відкриється в браузері)'};
+  var l=(document.documentElement.lang||'en').slice(0,2), box=btn.parentNode;
+  box.innerHTML=btn.getAttribute('data-frame');
+  var f=box.querySelector('iframe');
+  if(f && window.innerWidth<760){ f.style.height=Math.round(window.innerHeight*0.65)+'px'; }
+  box.style.display='block';
+  var a=document.createElement('a'); a.href='https://map.openchargemap.io/'; a.target='_blank'; a.rel='noopener';
+  a.textContent=T[l]||T.en; a.style.cssText='display:inline-block;margin:10px 12px;color:var(--orange);font-size:.9rem';
+  box.appendChild(a);
+}
+</script>
+
 <script>document.querySelectorAll('.nb-tabs button').forEach(function(b){b.onclick=function(){var f=b.getAttribute('data-f');document.querySelectorAll('.nb-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.nb-list').forEach(function(l){l.hidden=l.getAttribute('data-fuel')!==f});document.querySelectorAll('.nb-here-line b').forEach(function(x){x.hidden=x.getAttribute('data-f')!==f})}});</script></body>
 </html>

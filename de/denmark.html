@@ -169,7 +169,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <div class="nb-here-line">🇩🇰 Dänemark: <b data-f="b95">2,324 €/l</b><b data-f="diesel" hidden>2,301 €/l</b></div>
 <div class="nb-list" data-fuel="b95"><div class="nb-row"><div class="nb-top"><span>🇸🇪 <a href="/de/sweden.html">Schweden</a></span><b>1,324 €</b></div><span class="nb-there">Dort günstiger: 50,00 € weniger für 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇩🇪 <a href="/de/germany.html">Deutschland</a></span><b>1,840 €</b></div><span class="nb-there">Dort günstiger: 24,20 € weniger für 50 l</span></div></div><div class="nb-list" data-fuel="diesel" hidden><div class="nb-row"><div class="nb-top"><span>🇸🇪 <a href="/de/sweden.html">Schweden</a></span><b>1,785 €</b></div><span class="nb-there">Dort günstiger: 25,80 € weniger für 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇩🇪 <a href="/de/germany.html">Deutschland</a></span><b>2,075 €</b></div><span class="nb-there">Dort günstiger: 11,30 € weniger für 50 l</span></div></div>
 <h2>Maut und Vignette</h2><p><strong>Fast kostenlos</strong></p><div class="ct-box">Alle Straßen kostenlos.<br><strong>Große-Belt-Brücke</strong>: 235 DKK (~31 €)<br><strong>Öresundbrücke</strong>: 470 DKK (~63 €)</div><p style="margin-top:10px">Die einzigen Kosten sind die großen Brücken (Storebælt, Öresund nach Schweden). Sonst keine Autobahnmaut.</p>
-<h2>Winterausrüstung</h2><p><strong>Bei Winterwetter.</strong> Feste Daten gibt es nicht. Winterreifen sind Pflicht, sobald Schnee, Eis oder Matsch auf der Straße liegen. Seit dem 1.7.2025 müssen die Reifen zu den Straßenverhältnissen passen, Sommerreifen auf Schnee oder Eis sind also nicht erlaubt.</p>
+<h2>Winterausrüstung</h2><p><strong>Bei Winterwetter.</strong> Feste Daten gibt es nicht. Winterreifen sind Pflicht, sobald Schnee, Eis oder Matsch auf der Straße liegen. Seit dem 1.7.2025 müssen die Reifen zu den Straßenverhältnissen passen, Sommerreifen auf Schnee oder Eis sind also nicht erlaubt.</p><div class="eq tl"><div><small>Spikereifen</small>erlaubt vom 1.11. bis 15.4.</div></div>
 <h2>Pflichtausrüstung im Auto</h2><div class="eq"><div class="eq-rec"><span>★</span> Warnweste<small>empfohlen</small></div><div class="eq-req"><span>✔</span> Warndreieck<small>Pflicht</small></div><div class="eq-rec"><span>★</span> Verbandskasten<small>empfohlen</small></div><div class="eq-no"><span>–</span> Feuerlöscher<small>keine Pflicht</small></div><div class="eq-rec"><span>★</span> Ersatzlampen<small>empfohlen</small></div><div class="eq-req"><span>✔</span> Licht am Tag<small>ganzjährig Pflicht</small></div></div>
 <a class="ev-line" href="/de/ev-charging.html">⚡ Du fährst elektrisch? <b>Ladesäulen finden und richtig bezahlen →</b></a>
 <div class="ct-btns"><a class="b1" href="/de/">Fahrtkosten berechnen</a><a class="b2" href="/de/countries.html">Preise in allen 42 Ländern</a></div>
@@ -215,5 +215,19 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <script src="/assets/xmas/xmas.js" defer></script>
 <script src="/assets/nav/nav.js" defer></script>
+<script>
+function tsEvMap(btn){
+  var T={sl:'Odpri večji zemljevid (odpre se v brskalniku)',en:'Open a bigger map (opens in your browser)',hr:'Otvori veću kartu (otvara se u pregledniku)',de:'Größere Karte öffnen (öffnet sich im Browser)',es:'Abrir un mapa más grande (se abre en el navegador)',it:'Apri una mappa più grande (si apre nel browser)',cs:'Otevřít větší mapu (otevře se v prohlížeči)',uk:'Відкрити більшу карту (відкриється в браузері)'};
+  var l=(document.documentElement.lang||'en').slice(0,2), box=btn.parentNode;
+  box.innerHTML=btn.getAttribute('data-frame');
+  var f=box.querySelector('iframe');
+  if(f && window.innerWidth<760){ f.style.height=Math.round(window.innerHeight*0.65)+'px'; }
+  box.style.display='block';
+  var a=document.createElement('a'); a.href='https://map.openchargemap.io/'; a.target='_blank'; a.rel='noopener';
+  a.textContent=T[l]||T.en; a.style.cssText='display:inline-block;margin:10px 12px;color:var(--orange);font-size:.9rem';
+  box.appendChild(a);
+}
+</script>
+
 <script>document.querySelectorAll('.nb-tabs button').forEach(function(b){b.onclick=function(){var f=b.getAttribute('data-f');document.querySelectorAll('.nb-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.nb-list').forEach(function(l){l.hidden=l.getAttribute('data-fuel')!==f});document.querySelectorAll('.nb-here-line b').forEach(function(x){x.hidden=x.getAttribute('data-f')!==f})}});</script></body>
 </html>

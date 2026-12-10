@@ -169,7 +169,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <div class="nb-here-line">🇳🇱 Niederlande: <b data-f="b95">2,104 €/l</b><b data-f="diesel" hidden>2,220 €/l</b></div>
 <div class="nb-list" data-fuel="b95"><div class="nb-row"><div class="nb-top"><span>🇧🇪 <a href="/de/belgium.html">Belgien</a></span><b>1,825 €</b></div><span class="nb-there">Dort günstiger: 13,95 € weniger für 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇩🇪 <a href="/de/germany.html">Deutschland</a></span><b>1,840 €</b></div><span class="nb-there">Dort günstiger: 13,20 € weniger für 50 l</span></div></div><div class="nb-list" data-fuel="diesel" hidden><div class="nb-row"><div class="nb-top"><span>🇩🇪 <a href="/de/germany.html">Deutschland</a></span><b>2,075 €</b></div><span class="nb-there">Dort günstiger: 7,25 € weniger für 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇧🇪 <a href="/de/belgium.html">Belgien</a></span><b>2,139 €</b></div><span class="nb-there">Dort günstiger: 4,05 € weniger für 50 l</span></div></div>
 <h2>Maut und Vignette</h2><p><strong>Fast kostenlos</strong></p><div class="ct-box">Die meisten Straßen kostenlos.<br><strong>Blankenburgtunnel</strong> (A24): 1,57 €. Auch der Kiltunnel kostet.</div><p style="margin-top:10px">Der Westerscheldetunnel ist für Pkw seit 30. 12. 2024 kostenlos. Den Blankenburgtunnel online innerhalb von 72 Stunden zahlen, sonst kommen 9 € Gebühr dazu.</p>
-<h2>Winterausrüstung</h2><p><strong>Keine allgemeine Pflicht.</strong> Eine allgemeine Winterreifenpflicht gibt es nicht.</p>
+<h2>Winterausrüstung</h2><p><strong>Keine allgemeine Pflicht.</strong> Eine allgemeine Winterreifenpflicht gibt es nicht.</p><div class="eq tl"><div><small>Spikereifen</small>verboten</div></div>
 <h2>Pflichtausrüstung im Auto</h2><div class="eq"><div class="eq-no"><span>–</span> Warnweste<small>keine Pflicht</small></div><div class="eq-no"><span>–</span> Warndreieck<small>keine Pflicht</small></div><div class="eq-no"><span>–</span> Verbandskasten<small>keine Pflicht</small></div><div class="eq-no"><span>–</span> Feuerlöscher<small>keine Pflicht</small></div><div class="eq-no"><span>–</span> Ersatzlampen<small>keine Pflicht</small></div><div class="eq-no"><span>–</span> Licht am Tag<small>keine Pflicht</small></div></div>
 <a class="ev-line" href="/de/ev-charging.html">⚡ Du fährst elektrisch? <b>Ladesäulen finden und richtig bezahlen →</b></a>
 <div class="ct-btns"><a class="b1" href="/de/">Fahrtkosten berechnen</a><a class="b2" href="/de/countries.html">Preise in allen 42 Ländern</a></div>
@@ -215,5 +215,19 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <script src="/assets/xmas/xmas.js" defer></script>
 <script src="/assets/nav/nav.js" defer></script>
+<script>
+function tsEvMap(btn){
+  var T={sl:'Odpri večji zemljevid (odpre se v brskalniku)',en:'Open a bigger map (opens in your browser)',hr:'Otvori veću kartu (otvara se u pregledniku)',de:'Größere Karte öffnen (öffnet sich im Browser)',es:'Abrir un mapa más grande (se abre en el navegador)',it:'Apri una mappa più grande (si apre nel browser)',cs:'Otevřít větší mapu (otevře se v prohlížeči)',uk:'Відкрити більшу карту (відкриється в браузері)'};
+  var l=(document.documentElement.lang||'en').slice(0,2), box=btn.parentNode;
+  box.innerHTML=btn.getAttribute('data-frame');
+  var f=box.querySelector('iframe');
+  if(f && window.innerWidth<760){ f.style.height=Math.round(window.innerHeight*0.65)+'px'; }
+  box.style.display='block';
+  var a=document.createElement('a'); a.href='https://map.openchargemap.io/'; a.target='_blank'; a.rel='noopener';
+  a.textContent=T[l]||T.en; a.style.cssText='display:inline-block;margin:10px 12px;color:var(--orange);font-size:.9rem';
+  box.appendChild(a);
+}
+</script>
+
 <script>document.querySelectorAll('.nb-tabs button').forEach(function(b){b.onclick=function(){var f=b.getAttribute('data-f');document.querySelectorAll('.nb-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.nb-list').forEach(function(l){l.hidden=l.getAttribute('data-fuel')!==f});document.querySelectorAll('.nb-here-line b').forEach(function(x){x.hidden=x.getAttribute('data-f')!==f})}});</script></body>
 </html>

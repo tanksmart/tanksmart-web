@@ -169,7 +169,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <div class="nb-here-line">🇨🇿 Tschechien: <b data-f="b95">1,524 €/l</b><b data-f="diesel" hidden>1,712 €/l</b></div>
 <div class="nb-list" data-fuel="b95"><div class="nb-row"><div class="nb-top"><span>🇵🇱 <a href="/de/poland.html">Polen</a></span><b>1,326 €</b></div><span class="nb-there">Dort günstiger: 9,90 € weniger für 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇸🇰 <a href="/de/slovakia.html">Slowakei</a></span><b>1,535 €</b></div><span class="nb-here">Hier günstiger: 0,55 € weniger für 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇦🇹 <a href="/de/austria.html">Österreich</a></span><b>1,649 €</b></div><span class="nb-here">Hier günstiger: 6,25 € weniger für 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇩🇪 <a href="/de/germany.html">Deutschland</a></span><b>1,840 €</b></div><span class="nb-here">Hier günstiger: 15,80 € weniger für 50 l</span></div></div><div class="nb-list" data-fuel="diesel" hidden><div class="nb-row"><div class="nb-top"><span>🇵🇱 <a href="/de/poland.html">Polen</a></span><b>1,621 €</b></div><span class="nb-there">Dort günstiger: 4,55 € weniger für 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇸🇰 <a href="/de/slovakia.html">Slowakei</a></span><b>1,803 €</b></div><span class="nb-here">Hier günstiger: 4,55 € weniger für 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇦🇹 <a href="/de/austria.html">Österreich</a></span><b>1,991 €</b></div><span class="nb-here">Hier günstiger: 13,95 € weniger für 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇩🇪 <a href="/de/germany.html">Deutschland</a></span><b>2,075 €</b></div><span class="nb-here">Hier günstiger: 18,15 € weniger für 50 l</span></div></div>
 <h2>Maut und Vignette</h2><p><strong>Vignette (dálniční známka)</strong></p><div class="eq tl"><div><small>1 Tag</small>230 CZK (~9,50 €)</div><div><small>10 Tage</small>300 CZK (~12 €)</div><div><small>30 Tage</small>480 CZK (~20 €)</div><div><small>Jahr</small>2.570 CZK (~106 €)</div></div><p style="margin-top:10px">Kauf bei <a href="https://edalnice.gov.cz" target="_blank">edalnice.gov.cz</a>. 100 % digital, an das Kennzeichen gebunden. Die offizielle Seite endet auf gov.cz, andere Anbieter verlangen mehr.</p><div class="ct-new"><strong>Ab 1. 1. 2027:</strong> gleiche Preise, aber die 1-Tages-Vignette gilt 24 Stunden statt nur bis Mitternacht.</div>
-<h2>Winterausrüstung</h2><p><strong>Bei Winterwetter.</strong> Vom 1.11. bis 31.3. sind Winterreifen Pflicht, wenn eine geschlossene Schnee-, Eis- oder Reifschicht auf der Straße liegt oder das Wetter sie erwarten lässt. Pflicht auch überall dort, wo das Schild für Winterausrüstung (zimní výbava) steht.</p>
+<h2>Winterausrüstung</h2><p><strong>Bei Winterwetter.</strong> Vom 1.11. bis 31.3. sind Winterreifen Pflicht, wenn eine geschlossene Schnee-, Eis- oder Reifschicht auf der Straße liegt oder das Wetter sie erwarten lässt. Pflicht auch überall dort, wo das Schild für Winterausrüstung (zimní výbava) steht.</p><div class="eq tl"><div><small>Mindestprofil</small>4 mm</div><div><small>Spikereifen</small>verboten</div></div>
 <h2>Pflichtausrüstung im Auto</h2><div class="eq"><div class="eq-req"><span>✔</span> Warnweste<small>Pflicht</small></div><div class="eq-req"><span>✔</span> Warndreieck<small>Pflicht</small></div><div class="eq-req"><span>✔</span> Verbandskasten<small>Pflicht</small></div><div class="eq-no"><span>–</span> Feuerlöscher<small>keine Pflicht</small></div><div class="eq-no"><span>–</span> Ersatzlampen<small>keine Pflicht</small></div><div class="eq-req"><span>✔</span> Licht am Tag<small>ganzjährig Pflicht</small></div></div>
 <a class="ev-line" href="/de/ev-charging.html">⚡ Du fährst elektrisch? <b>Ladesäulen finden und richtig bezahlen →</b></a>
 <div class="ct-btns"><a class="b1" href="/de/">Fahrtkosten berechnen</a><a class="b2" href="/de/countries.html">Preise in allen 42 Ländern</a></div>
@@ -215,5 +215,19 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <script src="/assets/xmas/xmas.js" defer></script>
 <script src="/assets/nav/nav.js" defer></script>
+<script>
+function tsEvMap(btn){
+  var T={sl:'Odpri večji zemljevid (odpre se v brskalniku)',en:'Open a bigger map (opens in your browser)',hr:'Otvori veću kartu (otvara se u pregledniku)',de:'Größere Karte öffnen (öffnet sich im Browser)',es:'Abrir un mapa más grande (se abre en el navegador)',it:'Apri una mappa più grande (si apre nel browser)',cs:'Otevřít větší mapu (otevře se v prohlížeči)',uk:'Відкрити більшу карту (відкриється в браузері)'};
+  var l=(document.documentElement.lang||'en').slice(0,2), box=btn.parentNode;
+  box.innerHTML=btn.getAttribute('data-frame');
+  var f=box.querySelector('iframe');
+  if(f && window.innerWidth<760){ f.style.height=Math.round(window.innerHeight*0.65)+'px'; }
+  box.style.display='block';
+  var a=document.createElement('a'); a.href='https://map.openchargemap.io/'; a.target='_blank'; a.rel='noopener';
+  a.textContent=T[l]||T.en; a.style.cssText='display:inline-block;margin:10px 12px;color:var(--orange);font-size:.9rem';
+  box.appendChild(a);
+}
+</script>
+
 <script>document.querySelectorAll('.nb-tabs button').forEach(function(b){b.onclick=function(){var f=b.getAttribute('data-f');document.querySelectorAll('.nb-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.nb-list').forEach(function(l){l.hidden=l.getAttribute('data-fuel')!==f});document.querySelectorAll('.nb-here-line b').forEach(function(x){x.hidden=x.getAttribute('data-f')!==f})}});</script></body>
 </html>

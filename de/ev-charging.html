@@ -185,7 +185,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
       <p>Denk daran, dass der Verbrauch, den das Auto anzeigt, die Ladeverluste meist nicht enthält, du aber die Energie bezahlst, die die Ladesäule misst. Der ADAC hat an Schnellladern Verluste von 1 bis 4 Prozent bei warmem Akku und 6 bis 10 Prozent bei kaltem gemessen. Für Kraftstoff nimm die aktuellen Preise auf TankSmart.</p>
       <h2>Karte der Ladepunkte</h2>
       <p>Die Karte stammt von Open Charge Map, einer gemeinnützigen Datenbank, die von der Community gepflegt wird. Sie lädt erst, wenn du auf den Button klickst, und dann sieht Open Charge Map deine IP-Adresse. Preise und Öffnungszeiten können veraltet sein, prüfe sie also vor der Fahrt in der App des Betreibers.</p>
-      <div style="border:1px solid var(--border);background:var(--bg2);min-height:120px;display:flex;align-items:center;justify-content:center;margin:6px 0 6px"><button type="button" data-frame="&lt;iframe src=&quot;https://map.openchargemap.io/?mode=embedded&amp;latitude=48.2&amp;longitude=11.5&quot; title=&quot;Open Charge Map&quot; allow=&quot;geolocation&quot; loading=&quot;lazy&quot; style=&quot;width:100%;height:480px;border:0;display:block&quot;&gt;&lt;/iframe&gt;" onclick="if(window.innerWidth&lt;760){window.open('https://map.openchargemap.io/','_blank','noopener');return;}this.parentNode.innerHTML=this.getAttribute('data-frame')" style="background:var(--orange);color:#1a1a1a;border:none;padding:11px 18px;font-weight:600;font-family:inherit;font-size:0.86rem;cursor:pointer">Karte anzeigen</button></div>
+      <div style="border:1px solid var(--border);background:var(--bg2);min-height:120px;display:flex;align-items:center;justify-content:center;margin:6px 0 6px"><button type="button" data-frame="&lt;iframe src=&quot;https://map.openchargemap.io/?mode=embedded&amp;latitude=48.2&amp;longitude=11.5&quot; title=&quot;Open Charge Map&quot; allow=&quot;geolocation&quot; loading=&quot;lazy&quot; style=&quot;width:100%;height:480px;border:0;display:block&quot;&gt;&lt;/iframe&gt;" onclick="tsEvMap(this)" style="background:var(--orange);color:#1a1a1a;border:none;padding:11px 18px;font-weight:600;font-family:inherit;font-size:0.86rem;cursor:pointer">Karte anzeigen</button></div>
       <p class="asrc" style="margin-top:4px"><a href="https://openchargemap.org" target="_blank" rel="noopener">Daten: Open Charge Map und Mitwirkende, Lizenz CC BY 4.0</a></p>
       <h2>Quellen</h2>
       <ul class="asrc">
@@ -256,5 +256,19 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <script src="/assets/xmas/xmas.js" defer></script>
 <script src="/assets/nav/nav.js" defer></script>
+<script>
+function tsEvMap(btn){
+  var T={sl:'Odpri večji zemljevid (odpre se v brskalniku)',en:'Open a bigger map (opens in your browser)',hr:'Otvori veću kartu (otvara se u pregledniku)',de:'Größere Karte öffnen (öffnet sich im Browser)',es:'Abrir un mapa más grande (se abre en el navegador)',it:'Apri una mappa più grande (si apre nel browser)',cs:'Otevřít větší mapu (otevře se v prohlížeči)',uk:'Відкрити більшу карту (відкриється в браузері)'};
+  var l=(document.documentElement.lang||'en').slice(0,2), box=btn.parentNode;
+  box.innerHTML=btn.getAttribute('data-frame');
+  var f=box.querySelector('iframe');
+  if(f && window.innerWidth<760){ f.style.height=Math.round(window.innerHeight*0.65)+'px'; }
+  box.style.display='block';
+  var a=document.createElement('a'); a.href='https://map.openchargemap.io/'; a.target='_blank'; a.rel='noopener';
+  a.textContent=T[l]||T.en; a.style.cssText='display:inline-block;margin:10px 12px;color:var(--orange);font-size:.9rem';
+  box.appendChild(a);
+}
+</script>
+
 </body>
 </html>

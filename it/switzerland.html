@@ -169,7 +169,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <div class="nb-here-line">🇨🇭 Svizzera: <b data-f="b95">2,061 €/l</b><b data-f="diesel" hidden>2,450 €/l</b></div>
 <div class="nb-list" data-fuel="b95"><div class="nb-row"><div class="nb-top"><span>🇦🇹 <a href="/it/austria.html">Austria</a></span><b>1,649 €</b></div><span class="nb-there">Più economico lì: 20,60 € in meno ogni 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇩🇪 <a href="/it/germany.html">Germania</a></span><b>1,840 €</b></div><span class="nb-there">Più economico lì: 11,05 € in meno ogni 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇮🇹 <a href="/it/italy.html">Italia</a></span><b>1,892 €</b></div><span class="nb-there">Più economico lì: 8,45 € in meno ogni 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇫🇷 <a href="/it/france.html">Francia</a></span><b>1,917 €</b></div><span class="nb-there">Più economico lì: 7,20 € in meno ogni 50 l</span></div></div><div class="nb-list" data-fuel="diesel" hidden><div class="nb-row"><div class="nb-top"><span>🇦🇹 <a href="/it/austria.html">Austria</a></span><b>1,991 €</b></div><span class="nb-there">Più economico lì: 22,95 € in meno ogni 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇫🇷 <a href="/it/france.html">Francia</a></span><b>2,035 €</b></div><span class="nb-there">Più economico lì: 20,75 € in meno ogni 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇩🇪 <a href="/it/germany.html">Germania</a></span><b>2,075 €</b></div><span class="nb-there">Più economico lì: 18,75 € in meno ogni 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇮🇹 <a href="/it/italy.html">Italia</a></span><b>2,168 €</b></div><span class="nb-there">Più economico lì: 14,10 € in meno ogni 50 l</span></div></div>
 <h2>Pedaggi e vignetta</h2><p><strong>Vignetta</strong></p><div class="eq tl"><div><small>Vignetta annuale</small>40 CHF (~43 €)</div></div><p style="margin-top:10px">Obbligatoria su tutte le autostrade. La e-vignetta si acquista su <a href="https://via.admin.ch/shop" target="_blank">via.admin.ch</a> (legata alla targa), il bollino al confine o presso gli automobile club. Multa senza vignetta: 200 CHF più la vignetta.</p>
-<h2>Dotazioni invernali</h2><p><strong>Nessun obbligo generale.</strong> Non c'è un obbligo generale di gomme invernali. Le catene sono obbligatorie dove lo richiede il cartello rotondo blu. Le gomme chiodate non sono ammesse in autostrada.</p>
+<h2>Dotazioni invernali</h2><p><strong>Nessun obbligo generale.</strong> Non c'è un obbligo generale di gomme invernali. Le catene sono obbligatorie dove lo richiede il cartello rotondo blu. Le gomme chiodate non sono ammesse in autostrada.</p><div class="eq tl"><div><small>Gomme chiodate</small>ammesse dal 1° nov al 30 apr</div></div>
 <h2>Dotazioni obbligatorie in auto</h2><div class="eq"><div class="eq-no"><span>–</span> Giubbotto catarifrangente<small>non obbligatorio</small></div><div class="eq-req"><span>✔</span> Triangolo<small>obbligatorio</small></div><div class="eq-no"><span>–</span> Kit di pronto soccorso<small>non obbligatorio</small></div><div class="eq-no"><span>–</span> Estintore<small>non obbligatorio</small></div><div class="eq-no"><span>–</span> Lampadine di ricambio<small>non obbligatorio</small></div><div class="eq-req"><span>✔</span> Luci di giorno<small>obbligatorie tutto l'anno</small></div></div>
 <a class="ev-line" href="/it/ev-charging.html">⚡ Guidi un'auto elettrica? <b>Trova le colonnine e scopri come pagare →</b></a>
 <div class="ct-btns"><a class="b1" href="/it/">Calcola il costo del viaggio</a><a class="b2" href="/it/countries.html">Prezzi in tutti i 42 paesi</a></div>
@@ -215,5 +215,19 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <script src="/assets/xmas/xmas.js" defer></script>
 <script src="/assets/nav/nav.js" defer></script>
+<script>
+function tsEvMap(btn){
+  var T={sl:'Odpri večji zemljevid (odpre se v brskalniku)',en:'Open a bigger map (opens in your browser)',hr:'Otvori veću kartu (otvara se u pregledniku)',de:'Größere Karte öffnen (öffnet sich im Browser)',es:'Abrir un mapa más grande (se abre en el navegador)',it:'Apri una mappa più grande (si apre nel browser)',cs:'Otevřít větší mapu (otevře se v prohlížeči)',uk:'Відкрити більшу карту (відкриється в браузері)'};
+  var l=(document.documentElement.lang||'en').slice(0,2), box=btn.parentNode;
+  box.innerHTML=btn.getAttribute('data-frame');
+  var f=box.querySelector('iframe');
+  if(f && window.innerWidth<760){ f.style.height=Math.round(window.innerHeight*0.65)+'px'; }
+  box.style.display='block';
+  var a=document.createElement('a'); a.href='https://map.openchargemap.io/'; a.target='_blank'; a.rel='noopener';
+  a.textContent=T[l]||T.en; a.style.cssText='display:inline-block;margin:10px 12px;color:var(--orange);font-size:.9rem';
+  box.appendChild(a);
+}
+</script>
+
 <script>document.querySelectorAll('.nb-tabs button').forEach(function(b){b.onclick=function(){var f=b.getAttribute('data-f');document.querySelectorAll('.nb-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.nb-list').forEach(function(l){l.hidden=l.getAttribute('data-fuel')!==f});document.querySelectorAll('.nb-here-line b').forEach(function(x){x.hidden=x.getAttribute('data-f')!==f})}});</script></body>
 </html>

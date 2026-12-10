@@ -168,7 +168,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <div class="nb-here-line">🇫🇮 Finska: <b data-f="b95">1,967 €/l</b><b data-f="diesel" hidden>2,351 €/l</b></div>
 <div class="nb-list" data-fuel="b95"><div class="nb-row"><div class="nb-top"><span>🇸🇪 <a href="/hr/sweden.html">Švedska</a></span><b>1,324 €</b></div><span class="nb-there">Jeftinije tamo: 32,15 € manje na 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇪🇪 <a href="/hr/estonia.html">Estonija</a> <small>(trajekt)</small></span><b>1,645 €</b></div><span class="nb-there">Jeftinije tamo: 16,10 € manje na 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇳🇴 <a href="/hr/norway.html">Norveška</a></span><b>2,391 €</b></div><span class="nb-here">Jeftinije ovdje: 21,20 € manje na 50 l</span></div></div><div class="nb-list" data-fuel="diesel" hidden><div class="nb-row"><div class="nb-top"><span>🇸🇪 <a href="/hr/sweden.html">Švedska</a></span><b>1,785 €</b></div><span class="nb-there">Jeftinije tamo: 28,30 € manje na 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇪🇪 <a href="/hr/estonia.html">Estonija</a> <small>(trajekt)</small></span><b>1,946 €</b></div><span class="nb-there">Jeftinije tamo: 20,25 € manje na 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇳🇴 <a href="/hr/norway.html">Norveška</a></span><b>2,539 €</b></div><span class="nb-here">Jeftinije ovdje: 9,40 € manje na 50 l</span></div></div>
 <h2>Cestarina i vinjeta</h2><p><strong>Besplatno</strong></p><div class="ct-box">Sve ceste i autoceste besplatne za osobna vozila.</div><p style="margin-top:10px">Finska nema nikakvih cestarina ili vinjeta bilo gdje u državi.</p>
-<h2>Zimska oprema</h2><p><strong>U zimskim uvjetima.</strong> Zimska oprema obvezna je od 1. 11. do 31. 3. kad su na cesti snijeg, led ili bljuzgavica. Vrijede gume sa čavlima ili gume s alpskim simbolom. Od prosinca 2024. sama oznaka M+S nije dovoljna. To vrijedi i za strane automobile.</p>
+<h2>Zimska oprema</h2><p><strong>U zimskim uvjetima.</strong> Zimska oprema obvezna je od 1. 11. do 31. 3. kad su na cesti snijeg, led ili bljuzgavica. Vrijede gume sa čavlima ili gume s alpskim simbolom. Od prosinca 2024. sama oznaka M+S nije dovoljna. To vrijedi i za strane automobile.</p><div class="eq tl"><div><small>Najmanji profil</small>3 mm</div><div><small>Gume sa čavlima</small>dopuštene od 1. 11. do 31. 3., a izvan tog razdoblja kad su na cesti zimski uvjeti</div></div>
 <h2>Obvezna oprema u autu</h2><div class="eq"><div class="eq-rec"><span>★</span> Reflektirajući prsluk<small>preporučeno</small></div><div class="eq-req"><span>✔</span> Sigurnosni trokut<small>obavezno</small></div><div class="eq-no"><span>–</span> Prva pomoć<small>nije obavezno</small></div><div class="eq-no"><span>–</span> Vatrogasni aparat<small>nije obavezno</small></div><div class="eq-rec"><span>★</span> Rezervne žarulje<small>preporučeno</small></div><div class="eq-req"><span>✔</span> Svjetla danju<small>obavezno cijele godine</small></div></div>
 <a class="ev-line" href="/hr/ev-charging.html">⚡ Voziš električni auto? <b>Karta punionica i kako platiti →</b></a>
 <div class="ct-btns"><a class="b1" href="/hr/">Izračunaj trošak puta</a><a class="b2" href="/hr/countries.html">Cijene u sve 42 države</a></div>
@@ -214,5 +214,19 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <script src="/assets/xmas/xmas.js" defer></script>
 <script src="/assets/nav/nav.js" defer></script>
+<script>
+function tsEvMap(btn){
+  var T={sl:'Odpri večji zemljevid (odpre se v brskalniku)',en:'Open a bigger map (opens in your browser)',hr:'Otvori veću kartu (otvara se u pregledniku)',de:'Größere Karte öffnen (öffnet sich im Browser)',es:'Abrir un mapa más grande (se abre en el navegador)',it:'Apri una mappa più grande (si apre nel browser)',cs:'Otevřít větší mapu (otevře se v prohlížeči)',uk:'Відкрити більшу карту (відкриється в браузері)'};
+  var l=(document.documentElement.lang||'en').slice(0,2), box=btn.parentNode;
+  box.innerHTML=btn.getAttribute('data-frame');
+  var f=box.querySelector('iframe');
+  if(f && window.innerWidth<760){ f.style.height=Math.round(window.innerHeight*0.65)+'px'; }
+  box.style.display='block';
+  var a=document.createElement('a'); a.href='https://map.openchargemap.io/'; a.target='_blank'; a.rel='noopener';
+  a.textContent=T[l]||T.en; a.style.cssText='display:inline-block;margin:10px 12px;color:var(--orange);font-size:.9rem';
+  box.appendChild(a);
+}
+</script>
+
 <script>document.querySelectorAll('.nb-tabs button').forEach(function(b){b.onclick=function(){var f=b.getAttribute('data-f');document.querySelectorAll('.nb-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.nb-list').forEach(function(l){l.hidden=l.getAttribute('data-fuel')!==f});document.querySelectorAll('.nb-here-line b').forEach(function(x){x.hidden=x.getAttribute('data-f')!==f})}});</script></body>
 </html>

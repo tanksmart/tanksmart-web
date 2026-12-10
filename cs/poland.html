@@ -169,7 +169,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <div class="nb-here-line">🇵🇱 Polsko: <b data-f="b95">1,326 €/l</b><b data-f="diesel" hidden>1,621 €/l</b></div>
 <div class="nb-list" data-fuel="b95"><div class="nb-row"><div class="nb-top"><span>🇨🇿 <a href="/cs/czechia.html">Česko</a></span><b>1,524 €</b></div><span class="nb-here">Levněji tady: o 9,90 € méně za 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇸🇰 <a href="/cs/slovakia.html">Slovensko</a></span><b>1,535 €</b></div><span class="nb-here">Levněji tady: o 10,45 € méně za 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇺🇦 <a href="/cs/ukraine.html">Ukrajina</a></span><b>1,640 €</b></div><span class="nb-here">Levněji tady: o 15,70 € méně za 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇱🇹 <a href="/cs/lithuania.html">Litva</a></span><b>1,680 €</b></div><span class="nb-here">Levněji tady: o 17,70 € méně za 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇩🇪 <a href="/cs/germany.html">Německo</a></span><b>1,840 €</b></div><span class="nb-here">Levněji tady: o 25,70 € méně za 50 l</span></div></div><div class="nb-list" data-fuel="diesel" hidden><div class="nb-row"><div class="nb-top"><span>🇨🇿 <a href="/cs/czechia.html">Česko</a></span><b>1,712 €</b></div><span class="nb-here">Levněji tady: o 4,55 € méně za 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇸🇰 <a href="/cs/slovakia.html">Slovensko</a></span><b>1,803 €</b></div><span class="nb-here">Levněji tady: o 9,10 € méně za 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇺🇦 <a href="/cs/ukraine.html">Ukrajina</a></span><b>1,917 €</b></div><span class="nb-here">Levněji tady: o 14,80 € méně za 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇩🇪 <a href="/cs/germany.html">Německo</a></span><b>2,075 €</b></div><span class="nb-here">Levněji tady: o 22,70 € méně za 50 l</span></div><div class="nb-row"><div class="nb-top"><span>🇱🇹 <a href="/cs/lithuania.html">Litva</a></span><b>2,120 €</b></div><span class="nb-here">Levněji tady: o 24,95 € méně za 50 l</span></div></div>
 <h2>Mýto a dálniční známka</h2><p><strong>Částečné mýtné</strong></p><p>Státní dálnice pro osobní auta zdarma. Placené jsou tři koncesní úseky:</p><div class="eq tl"><div><small>A1</small>Rusocin → Nowa Wieś: 29,90 PLN (~7 €)</div><div><small>A2</small>Świecko → Konin: 138 PLN (~32 €)</div><div><small>A4</small>Katovice → Krakov: 36 PLN (~8 €)</div></div><p style="margin-top:10px">Platíš na branách hotově nebo kartou, případně přes aplikaci pro videomýto.</p>
-<h2>Zimní výbava</h2><p><strong>Bez obecné povinnosti.</strong> Obecná povinnost zimních pneumatik neexistuje. Sněhové řetězy jsou povolené jen na sněhu a povinné tam, kde je nařizuje značka.</p>
+<h2>Zimní výbava</h2><p><strong>Bez obecné povinnosti.</strong> Obecná povinnost zimních pneumatik neexistuje. Sněhové řetězy jsou povolené jen na sněhu a povinné tam, kde je nařizuje značka.</p><div class="eq tl"><div><small>Pneumatiky s hroty</small>zakázané</div></div>
 <h2>Povinná výbava v autě</h2><div class="eq"><div class="eq-rec"><span>★</span> Reflexní vesta<small>doporučené</small></div><div class="eq-req"><span>✔</span> Výstražný trojúhelník<small>povinné</small></div><div class="eq-rec"><span>★</span> Lékárnička<small>doporučené</small></div><div class=""><span>•</span> Hasicí přístroj<small>jen pro tamní auta</small></div><div class="eq-no"><span>–</span> Náhradní žárovky<small>není povinné</small></div><div class="eq-req"><span>✔</span> Světla ve dne<small>povinná celý rok</small></div></div>
 <a class="ev-line" href="/cs/ev-charging.html">⚡ Jezdíš elektromobilem? <b>Kde dobít a jak zaplatit →</b></a>
 <div class="ct-btns"><a class="b1" href="/cs/">Spočítat náklady na cestu</a><a class="b2" href="/cs/countries.html">Ceny ve všech 42 zemích</a></div>
@@ -215,5 +215,19 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <script src="/assets/xmas/xmas.js" defer></script>
 <script src="/assets/nav/nav.js" defer></script>
+<script>
+function tsEvMap(btn){
+  var T={sl:'Odpri večji zemljevid (odpre se v brskalniku)',en:'Open a bigger map (opens in your browser)',hr:'Otvori veću kartu (otvara se u pregledniku)',de:'Größere Karte öffnen (öffnet sich im Browser)',es:'Abrir un mapa más grande (se abre en el navegador)',it:'Apri una mappa più grande (si apre nel browser)',cs:'Otevřít větší mapu (otevře se v prohlížeči)',uk:'Відкрити більшу карту (відкриється в браузері)'};
+  var l=(document.documentElement.lang||'en').slice(0,2), box=btn.parentNode;
+  box.innerHTML=btn.getAttribute('data-frame');
+  var f=box.querySelector('iframe');
+  if(f && window.innerWidth<760){ f.style.height=Math.round(window.innerHeight*0.65)+'px'; }
+  box.style.display='block';
+  var a=document.createElement('a'); a.href='https://map.openchargemap.io/'; a.target='_blank'; a.rel='noopener';
+  a.textContent=T[l]||T.en; a.style.cssText='display:inline-block;margin:10px 12px;color:var(--orange);font-size:.9rem';
+  box.appendChild(a);
+}
+</script>
+
 <script>document.querySelectorAll('.nb-tabs button').forEach(function(b){b.onclick=function(){var f=b.getAttribute('data-f');document.querySelectorAll('.nb-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.nb-list').forEach(function(l){l.hidden=l.getAttribute('data-fuel')!==f});document.querySelectorAll('.nb-here-line b').forEach(function(x){x.hidden=x.getAttribute('data-f')!==f})}});</script></body>
 </html>

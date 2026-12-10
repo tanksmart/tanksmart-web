@@ -168,7 +168,7 @@ main .wout a,main .article-body p a,main .article-body li a{text-decoration:unde
 <div class="nb-here-line">🇧🇬 Болгарія: <b data-f="b95">1,430 €/l</b><b data-f="diesel" hidden>1,760 €/l</b></div>
 <div class="nb-list" data-fuel="b95"><div class="nb-row"><div class="nb-top"><span>🇲🇰 <a href="/uk/n-macedonia.html">Північна Македонія</a></span><b>1,366 €</b></div><span class="nb-there">Дешевше там: на 3,20 € менше за 50 л</span></div><div class="nb-row"><div class="nb-top"><span>🇷🇴 <a href="/uk/romania.html">Румунія</a></span><b>1,672 €</b></div><span class="nb-here">Дешевше тут: на 12,10 € менше за 50 л</span></div><div class="nb-row"><div class="nb-top"><span>🇷🇸 <a href="/uk/serbia.html">Сербія</a></span><b>1,708 €</b></div><span class="nb-here">Дешевше тут: на 13,90 € менше за 50 л</span></div><div class="nb-row"><div class="nb-top"><span>🇬🇷 <a href="/uk/greece.html">Греція</a></span><b>1,881 €</b></div><span class="nb-here">Дешевше тут: на 22,55 € менше за 50 л</span></div></div><div class="nb-list" data-fuel="diesel" hidden><div class="nb-row"><div class="nb-top"><span>🇲🇰 <a href="/uk/n-macedonia.html">Північна Македонія</a></span><b>1,431 €</b></div><span class="nb-there">Дешевше там: на 16,45 € менше за 50 л</span></div><div class="nb-row"><div class="nb-top"><span>🇬🇷 <a href="/uk/greece.html">Греція</a></span><b>1,909 €</b></div><span class="nb-here">Дешевше тут: на 7,45 € менше за 50 л</span></div><div class="nb-row"><div class="nb-top"><span>🇷🇴 <a href="/uk/romania.html">Румунія</a></span><b>1,925 €</b></div><span class="nb-here">Дешевше тут: на 8,25 € менше за 50 л</span></div><div class="nb-row"><div class="nb-top"><span>🇷🇸 <a href="/uk/serbia.html">Сербія</a></span><b>1,980 €</b></div><span class="nb-here">Дешевше тут: на 11,00 € менше за 50 л</span></div></div>
 <h2>Платні дороги і віньєтка</h2><p><strong>Віньєтка</strong></p><div class="eq tl"><div><small>1 день</small>5,30 €</div><div><small>Вихідні</small>6,60 €</div><div><small>Тиждень</small>10 €</div><div><small>1 місяць</small>19,90 €</div><div><small>3 місяці</small>35,90 €</div><div><small>Рік</small>64,50 €</div></div><p style="margin-top:10px">Купуєш на <a href="https://www.bgtoll.bg" target="_blank">bgtoll.bg</a>. 100% онлайн.</p>
-<h2>Зимове спорядження</h2><p><strong>Фіксовані дати.</strong> Зимове спорядження обов'язкове з 15.11 до 01.03, незалежно від погоди. Дозволені зимові шини або будь-які шини з протектором щонайменше 4 мм.</p>
+<h2>Зимове спорядження</h2><p><strong>Фіксовані дати.</strong> Зимове спорядження обов'язкове з 15.11 до 01.03, незалежно від погоди. Дозволені зимові шини або будь-які шини з протектором щонайменше 4 мм.</p><div class="eq tl"><div><small>Мінімальний протектор</small>4 mm</div></div>
 <h2>Обовʼязкове обладнання в авто</h2><div class="eq"><div class="eq-req"><span>✔</span> Світловідбивний жилет<small>обов'язково, для кожного в авто</small></div><div class="eq-req"><span>✔</span> Знак аварійної зупинки<small>обов'язково</small></div><div class="eq-req"><span>✔</span> Аптечка<small>обов'язково</small></div><div class="eq-req"><span>✔</span> Вогнегасник<small>обов'язково</small></div><div class="eq-no"><span>–</span> Запасні лампи<small>не обов'язково</small></div><div class="eq-req"><span>✔</span> Світло вдень<small>обов'язково цілий рік</small></div></div>
 <a class="ev-line" href="/uk/ev-charging.html">⚡ Їздиш на електромобілі? <b>Де зарядитися і як оплатити заряджання →</b></a>
 <div class="ct-btns"><a class="b1" href="/uk/">Розрахувати вартість поїздки</a><a class="b2" href="/uk/countries.html">Ціни в усіх 42 країнах</a></div>
@@ -214,5 +214,19 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <script src="/assets/xmas/xmas.js" defer></script>
 <script src="/assets/nav/nav.js" defer></script>
+<script>
+function tsEvMap(btn){
+  var T={sl:'Odpri večji zemljevid (odpre se v brskalniku)',en:'Open a bigger map (opens in your browser)',hr:'Otvori veću kartu (otvara se u pregledniku)',de:'Größere Karte öffnen (öffnet sich im Browser)',es:'Abrir un mapa más grande (se abre en el navegador)',it:'Apri una mappa più grande (si apre nel browser)',cs:'Otevřít větší mapu (otevře se v prohlížeči)',uk:'Відкрити більшу карту (відкриється в браузері)'};
+  var l=(document.documentElement.lang||'en').slice(0,2), box=btn.parentNode;
+  box.innerHTML=btn.getAttribute('data-frame');
+  var f=box.querySelector('iframe');
+  if(f && window.innerWidth<760){ f.style.height=Math.round(window.innerHeight*0.65)+'px'; }
+  box.style.display='block';
+  var a=document.createElement('a'); a.href='https://map.openchargemap.io/'; a.target='_blank'; a.rel='noopener';
+  a.textContent=T[l]||T.en; a.style.cssText='display:inline-block;margin:10px 12px;color:var(--orange);font-size:.9rem';
+  box.appendChild(a);
+}
+</script>
+
 <script>document.querySelectorAll('.nb-tabs button').forEach(function(b){b.onclick=function(){var f=b.getAttribute('data-f');document.querySelectorAll('.nb-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.nb-list').forEach(function(l){l.hidden=l.getAttribute('data-fuel')!==f});document.querySelectorAll('.nb-here-line b').forEach(function(x){x.hidden=x.getAttribute('data-f')!==f})}});</script></body>
 </html>
