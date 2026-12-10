@@ -255,11 +255,19 @@ input.invalid{border-color:var(--red)!important}
 .clr-btn.show{display:block}
 .clr-btn:hover{color:var(--orange)}
 .clr-wrap input{padding-right:40px}
+.v-chip{display:inline-flex;align-items:center;gap:2px}
+.v-chip span{cursor:pointer}
+.v-del{border:none;background:transparent;color:var(--text2);font-size:1.1rem;line-height:1;width:28px;height:28px;margin:-6px -8px -6px 2px;cursor:pointer;border-radius:50%}
+.v-del:hover{color:#e5484d}
 .v-msg{font-size:.8rem;margin-top:6px;min-height:1em;color:var(--text2)}
 .v-msg.err{color:#e5484d}
 .hist-card{display:none}
 .hist-card.show{display:block}
 .hist-item{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:10px 12px;margin-top:8px;font:inherit;font-size:.85rem;cursor:pointer}
+.hist-row{display:flex;align-items:stretch;gap:6px;margin-top:8px}
+.hist-row .hist-item{margin-top:0;flex:1;min-width:0}
+.hist-del{flex:0 0 40px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:1.2rem;cursor:pointer}
+.hist-del:hover{color:#e5484d;border-color:#e5484d}
 .hist-item:hover{border-color:var(--orange)}
 .hist-item small{display:block;color:var(--text2);font-size:.75rem;margin-top:2px}
 .hist-item b{white-space:nowrap;color:var(--orange)}
@@ -1926,9 +1934,14 @@ function saveVehicle(silent) {
   if(!silent) vMsg(ok ? u.vOk : '', false);
 }
 
+function delVehicle(i) {
+  savedVehicles.splice(i, 1);
+  try{localStorage.setItem('ts_v',JSON.stringify(savedVehicles));}catch(e){}
+  renderSavedVehicles();
+}
 function renderSavedVehicles() {
   document.getElementById('savedVehicles').innerHTML = savedVehicles.map(function(v,i){
-    return '<div class="v-chip" role="button" tabindex="0" onclick="loadVehicle('+i+')" onkeydown="if(event.key===\'Enter\')loadVehicle('+i+')">'+esc(v.name)+'</div>';
+    return '<div class="v-chip"><span role="button" tabindex="0" onclick="loadVehicle('+i+')" onkeydown="if(event.key===\'Enter\')loadVehicle('+i+')">'+esc(v.name)+'</span><button type="button" class="v-del" aria-label="'+esc((UI10[lang]||UI10.en).vDel)+': '+esc(v.name)+'" onclick="delVehicle('+i+')">&times;</button></div>';
   }).join('');
 }
 
@@ -2042,7 +2055,7 @@ function fetchRoute(){
     liveRecalc();
   }).catch(function(s){ ri.className='route-info'; ri.textContent= s===429 ? rtT().busy : rtT().err; });
 }
-var UI10 = {sl:{clr:'Počisti',vName:'Vpiši ime vozila.',vCons:'Najprej vpiši porabo.',vOk:'Vozilo je shranjeno na tej napravi.',hT:'Zadnji izračuni',hClr:'Počisti zgodovino',hNote:'Shranjeno samo na tej napravi. Ob kliku se izračun ponovi s cenami tega tedna.',ch:'Kaj je novega'},en:{clr:'Clear',vName:'Enter a vehicle name.',vCons:'Enter the consumption first.',vOk:'Vehicle saved on this device.',hT:'Recent calculations',hClr:'Clear history',hNote:'Saved only on this device. Tap one to recalculate it with this week\'s prices.',ch:'What\'s new'},hr:{clr:'Očisti',vName:'Upiši naziv vozila.',vCons:'Najprije upiši potrošnju.',vOk:'Vozilo je spremljeno na ovom uređaju.',hT:'Zadnji izračuni',hClr:'Očisti povijest',hNote:'Spremljeno samo na ovom uređaju. Klikom se izračun ponavlja s cijenama ovog tjedna.',ch:'Što je novo'},de:{clr:'Löschen',vName:'Gib einen Namen für das Fahrzeug ein.',vCons:'Gib zuerst den Verbrauch ein.',vOk:'Fahrzeug auf diesem Gerät gespeichert.',hT:'Letzte Berechnungen',hClr:'Verlauf löschen',hNote:'Nur auf diesem Gerät gespeichert. Ein Tipp berechnet die Fahrt mit den Preisen dieser Woche neu.',ch:'Was ist neu'},es:{clr:'Borrar',vName:'Escribe un nombre para el vehículo.',vCons:'Primero escribe el consumo.',vOk:'Vehículo guardado en este dispositivo.',hT:'Cálculos recientes',hClr:'Borrar historial',hNote:'Guardado solo en este dispositivo. Al tocar uno, se recalcula con los precios de esta semana.',ch:'Novedades'},it:{clr:'Cancella',vName:'Scrivi un nome per il veicolo.',vCons:'Prima inserisci il consumo.',vOk:'Veicolo salvato su questo dispositivo.',hT:'Calcoli recenti',hClr:'Cancella cronologia',hNote:'Salvato solo su questo dispositivo. Toccandone uno, viene ricalcolato con i prezzi di questa settimana.',ch:'Novità'},cs:{clr:'Smazat',vName:'Zadej název vozidla.',vCons:'Nejdřív zadej spotřebu.',vOk:'Vozidlo je uložené v tomto zařízení.',hT:'Poslední výpočty',hClr:'Smazat historii',hNote:'Uloženo jen v tomto zařízení. Po klepnutí se výpočet zopakuje s cenami tohoto týdne.',ch:'Co je nového'},uk:{clr:'Очистити',vName:'Введи назву авто.',vCons:'Спочатку введи витрату пального.',vOk:'Авто збережено на цьому пристрої.',hT:'Останні розрахунки',hClr:'Очистити історію',hNote:'Зберігається лише на цьому пристрої. Натисни, щоб перерахувати з цінами цього тижня.',ch:'Що нового'}};
+var UI10 = {sl:{vDel:'Izbriši',clr:'Počisti',vName:'Vpiši ime vozila.',vCons:'Najprej vpiši porabo.',vOk:'Vozilo je shranjeno na tej napravi.',hT:'Zadnji izračuni',hClr:'Počisti zgodovino',hNote:'Shranjeno samo na tej napravi. Ob kliku se izračun ponovi s cenami tega tedna.',ch:'Kaj je novega'},en:{vDel:'Delete',clr:'Clear',vName:'Enter a vehicle name.',vCons:'Enter the consumption first.',vOk:'Vehicle saved on this device.',hT:'Recent calculations',hClr:'Clear history',hNote:'Saved only on this device. Tap one to recalculate it with this week\'s prices.',ch:'What\'s new'},hr:{vDel:'Obriši',clr:'Očisti',vName:'Upiši naziv vozila.',vCons:'Najprije upiši potrošnju.',vOk:'Vozilo je spremljeno na ovom uređaju.',hT:'Zadnji izračuni',hClr:'Očisti povijest',hNote:'Spremljeno samo na ovom uređaju. Klikom se izračun ponavlja s cijenama ovog tjedna.',ch:'Što je novo'},de:{vDel:'Löschen',clr:'Löschen',vName:'Gib einen Namen für das Fahrzeug ein.',vCons:'Gib zuerst den Verbrauch ein.',vOk:'Fahrzeug auf diesem Gerät gespeichert.',hT:'Letzte Berechnungen',hClr:'Verlauf löschen',hNote:'Nur auf diesem Gerät gespeichert. Ein Tipp berechnet die Fahrt mit den Preisen dieser Woche neu.',ch:'Was ist neu'},es:{vDel:'Eliminar',clr:'Borrar',vName:'Escribe un nombre para el vehículo.',vCons:'Primero escribe el consumo.',vOk:'Vehículo guardado en este dispositivo.',hT:'Cálculos recientes',hClr:'Borrar historial',hNote:'Guardado solo en este dispositivo. Al tocar uno, se recalcula con los precios de esta semana.',ch:'Novedades'},it:{vDel:'Elimina',clr:'Cancella',vName:'Scrivi un nome per il veicolo.',vCons:'Prima inserisci il consumo.',vOk:'Veicolo salvato su questo dispositivo.',hT:'Calcoli recenti',hClr:'Cancella cronologia',hNote:'Salvato solo su questo dispositivo. Toccandone uno, viene ricalcolato con i prezzi di questa settimana.',ch:'Novità'},cs:{vDel:'Smazat',clr:'Smazat',vName:'Zadej název vozidla.',vCons:'Nejdřív zadej spotřebu.',vOk:'Vozidlo je uložené v tomto zařízení.',hT:'Poslední výpočty',hClr:'Smazat historii',hNote:'Uloženo jen v tomto zařízení. Po klepnutí se výpočet zopakuje s cenami tohoto týdne.',ch:'Co je nového'},uk:{vDel:'Видалити',clr:'Очистити',vName:'Введи назву авто.',vCons:'Спочатку введи витрату пального.',vOk:'Авто збережено на цьому пристрої.',hT:'Останні розрахунки',hClr:'Очистити історію',hNote:'Зберігається лише на цьому пристрої. Натисни, щоб перерахувати з цінами цього тижня.',ch:'Що нового'}};
 var calcHist = [];
 try { calcHist = JSON.parse(localStorage.getItem('ts_hist') || '[]'); } catch(e) { calcHist = []; }
 function saveHist(entry) {
@@ -2052,6 +2065,7 @@ function saveHist(entry) {
   try { localStorage.setItem('ts_hist', JSON.stringify(calcHist)); } catch(e) {}
   renderHist();
 }
+function delHist(i) { calcHist.splice(i, 1); try { localStorage.setItem('ts_hist', JSON.stringify(calcHist)); } catch(e) {} renderHist(); }
 function clearHist() { calcHist = []; try { localStorage.removeItem('ts_hist'); } catch(e) {} renderHist(); }
 function renderHist() {
   var card = document.getElementById('histCard'); if (!card) return;
@@ -2067,7 +2081,7 @@ function renderHist() {
     var route = (e.from && e.to) ? esc(e.from)+' → '+esc(e.to) : esc((t.countries[e.country]||e.country));
     var km = String(e.km).replace('.',dec)+' km'+(e.trip===2?' × 2':'');
     var det = ds+' · '+km+' · '+String(e.cons).replace('.',dec)+' l/100 km · '+esc(fuelName(e.ft))+' · '+esc(t.countries[e.country]||e.country);
-    return '<button type="button" class="hist-item" onclick="loadHist('+i+')"><span>'+route+'<small>'+det+'</small></span><b>'+(e.total/100).toFixed(2).replace('.',dec)+' €</b></button>';
+    return '<div class="hist-row"><button type="button" class="hist-item" onclick="loadHist('+i+')"><span>'+route+'<small>'+det+'</small></span><b>'+(e.total/100).toFixed(2).replace('.',dec)+' €</b></button><button type="button" class="hist-del" aria-label="'+esc(u.vDel)+'" onclick="delHist('+i+')">&times;</button></div>';
   }).join('');
 }
 function loadHist(i) {
