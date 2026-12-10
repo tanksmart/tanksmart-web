@@ -1,7 +1,7 @@
 // TankSmart service worker.
 // Pages: always try the network first, so prices are fresh when online.
 // If there is no connection, show the last saved copy (latest prices seen on this phone).
-var VERSION = 'ts-v4';
+var VERSION = 'ts-v5';
 var CORE = ['/', '/index.html', '/manifest.webmanifest', '/assets/logo/icon-192.png', '/assets/logo/favicon.svg'];
 
 self.addEventListener('install', function (e) {

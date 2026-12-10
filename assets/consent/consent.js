@@ -14,7 +14,10 @@
   };
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  var gaTimer = null;
   function loadGA() {
+    gaTimer = null;
+    if (get() !== '1') return;
     if (window.__tsGA) return; window.__tsGA = true;
     var s = document.createElement('script'); s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=G-89GFL248FV';
@@ -22,6 +25,7 @@
   }
   function stopGA() {
     // switch off analytics that may already be running on this page and remove its cookies
+    clearTimeout(gaTimer); gaTimer = null;
     window['ga-disable-G-89GFL248FV'] = true;
     var host = location.hostname.split('.'), domains = [''];
     for (var i = 0; i < host.length - 1; i++) domains.push('; domain=.' + host.slice(i).join('.'));
@@ -49,10 +53,10 @@
     });
     document.body.appendChild(d);
   }
-  window.tsConsentReset = function () { try { localStorage.removeItem(KEY); } catch (e) {} bar(); };
+  window.tsConsentReset = function () { clearTimeout(gaTimer); gaTimer = null; try { localStorage.removeItem(KEY); } catch (e) {} bar(); };
   function start() {
     var v = get();
-    if (v === '1') setTimeout(loadGA, 1500);
+    if (v === '1') gaTimer = setTimeout(loadGA, 1500);
     else if (v !== '0') bar();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

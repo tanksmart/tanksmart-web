@@ -112,6 +112,7 @@ a.tab,a.tab:visited{color:var(--text2);font-family:inherit}
 button.tab{font-family:inherit}
 .tab{text-align:center;text-decoration:none;flex:1 1 auto;display:flex;align-items:center;justify-content:center}
 .tab.active{color:var(--orange);border-bottom-color:var(--orange)}
+.tablist{display:contents}
 @media (max-width:480px){
   .tab{padding:10px 3px;font-size:0.68rem}
   header{padding:10px 12px;gap:8px}
@@ -357,9 +358,11 @@ body[data-tab=calc] .map-link.show{display:block}
 </div>
 
 <div class="tabs">
-  <button class="tab active" data-tab="compare" onclick="showTab('compare')" id="tab-compare">🗺 Compare prices</button>
-  <button class="tab" data-tab="calc" onclick="showTab('calc')" id="tab-calc">🧮 Trip calculator</button>
-  <button class="tab" data-tab="tolls" onclick="showTab('tolls')" id="tab-tolls">🛣️ Tolls</button>
+  <div class="tablist" role="tablist" id="tablist" aria-label="TankSmart" onkeydown="tabKey(event)">
+  <button class="tab active" role="tab" aria-selected="true" aria-controls="content-compare" tabindex="0" data-tab="compare" onclick="showTab('compare')" id="tab-compare">🗺 Compare prices</button>
+  <button class="tab" role="tab" aria-selected="false" aria-controls="content-calc" tabindex="-1" data-tab="calc" onclick="showTab('calc')" id="tab-calc">🧮 Trip calculator</button>
+  <button class="tab" role="tab" aria-selected="false" aria-controls="content-tolls" tabindex="-1" data-tab="tolls" onclick="showTab('tolls')" id="tab-tolls">🛣️ Tolls</button>
+  </div>
   <a class="tab" href="/en/guides.html" id="tab-guides">📚 Guides</a>
 </div>
 
@@ -402,7 +405,7 @@ body[data-tab=calc] .map-link.show{display:block}
   <button class="pwa-cta-btn" id="pwa-btn" style="display:none"></button>
   <button class="pwa-cta-x" id="pwa-x" aria-label="Close">×</button>
 </div>
-<div class="tab-content active" id="content-compare">
+<div class="tab-content active" id="content-compare" role="tabpanel" aria-labelledby="tab-compare" tabindex="0">
   <div class="card">
     <div class="card-title" id="lbl-fueltype">Fuel type</div>
     <select id="fuelTypeCompare" aria-labelledby="lbl-fueltype" onchange="renderPrices();renderHeroStat()">
@@ -420,7 +423,7 @@ body[data-tab=calc] .map-link.show{display:block}
   </div>
 </div>
 
-<div class="tab-content" id="content-calc">
+<div class="tab-content" id="content-calc" role="tabpanel" aria-labelledby="tab-calc" tabindex="0">
   <div class="card">
     <div class="card-title" id="lbl-vehicle">Your vehicle</div>
     <label id="lbl-vname">Vehicle name (optional)</label>
@@ -483,7 +486,7 @@ body[data-tab=calc] .map-link.show{display:block}
   </div>
 </div>
 
-<div class="tab-content" id="content-tolls">
+<div class="tab-content" id="content-tolls" role="tabpanel" aria-labelledby="tab-tolls" tabindex="0">
   <div class="card">
     <div class="card-title" id="lbl-tolls">🛣️ Tolls &amp; Vignettes</div>
     <p style="font-size:0.8rem;color:var(--text2);margin-bottom:14px" id="toll-subtitle">Motorway costs for passenger vehicles · Updated December 2026</p>
@@ -536,7 +539,7 @@ body[data-tab=calc] .map-link.show{display:block}
 <button class="fb-btn" id="fb-open-btn" onclick="fbOpen()">💬 <span id="fb-open-txt">Feedback</span></button>
 
 <div class="fb-overlay" id="fb-overlay" onclick="if(event.target===this)fbClose()">
-  <div class="fb-modal">
+  <div class="fb-modal" role="dialog" aria-modal="true" aria-labelledby="fb-title">
     <h3 id="fb-title">Have a suggestion or spotted a problem?</h3>
     <form name="feedback" method="POST" data-netlify="true" netlify-honeypot="fb-bot-field" enctype="multipart/form-data" id="fb-form">
       <input type="hidden" name="form-name" value="feedback">
@@ -1542,15 +1545,36 @@ function fbApplyLang() {
   document.getElementById('fb-thanks').textContent = ft.thanks;
   document.getElementById('fb-lang-field').value = lang;
 }
+var fbOpener = null;
 function fbOpen() {
   fbApplyLang();
+  var ae = document.activeElement;
+  fbOpener = (ae && ae !== document.body) ? ae : document.getElementById('fb-open-btn');
   document.getElementById('fb-overlay').classList.add('open');
+  setTimeout(function () { var m = document.getElementById('fb-message'); if (m && m.offsetParent) m.focus(); else { var c = document.getElementById('fb-cancel-btn'); if (c) c.focus(); } }, 0);
 }
 function fbClose() {
   var ov = document.getElementById('fb-overlay');
+  if (!ov.classList.contains('open')) return;
   ov.classList.remove('open');
   ov.style.display = '';
+  var o = fbOpener; fbOpener = null;
+  var vis = function (el) { return el && document.contains(el) && el.getClientRects().length > 0; };
+  if (vis(o)) o.focus();
+  else { var b = document.getElementById('fb-open-btn'); if (vis(b)) b.focus(); }
 }
+document.addEventListener('keydown', function (e) {
+  var ov = document.getElementById('fb-overlay');
+  if (!ov || !ov.classList.contains('open')) return;
+  if (e.key === 'Escape') { e.preventDefault(); fbClose(); return; }
+  if (e.key !== 'Tab') return;
+  var f = [].filter.call(ov.querySelectorAll('button,textarea,input:not([type=hidden]),a[href],[tabindex]:not([tabindex="-1"])'), function (el) { return !el.disabled && el.getClientRects().length > 0; });
+  if (!f.length) return;
+  var first = f[0], last = f[f.length - 1];
+  if (!ov.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+  else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 function fbLoadH2C(cb) {
   if (window.html2canvas) return cb(true);
   var sc = document.createElement('script');
@@ -1629,6 +1653,7 @@ function applyLang() {
   document.getElementById('tab-compare').textContent = t.tabCompare;
   document.getElementById('tab-calc').textContent = t.tabCalc;
   document.getElementById('tab-tolls').textContent = t.tabTolls;
+  var _tl = document.getElementById('tablist'); if (_tl) _tl.setAttribute('aria-label', ({sl:'Razdelki',en:'Sections',hr:'Odjeljci',de:'Bereiche',es:'Secciones',it:'Sezioni',cs:'Sekce',uk:'Розділи'})[lang] || 'Sections');
   var _tg = document.getElementById('tab-guides'); if (_tg) { _tg.textContent = t.tabGuides; _tg.href = '/' + lang + '/guides.html'; }
   var _ff = document.getElementById('ft-faq'); if (_ff) _ff.textContent = t.faqLong;
   document.getElementById('lbl-fueltype').textContent = t.lblFueltype;
@@ -2006,7 +2031,7 @@ function acBlur(id){ setTimeout(function(){acClose(id);},150); }
 function acInput(id){
   routeSel[id]=null;
   hideRouteMap();
-  acReq[id]=-1;
+  acClose(id); acItems[id]=[];
   if(routeData){ var kmEl=document.getElementById('km'); if(kmEl.value===String(Math.round(routeData.km))) kmEl.value=''; routeData=null; document.getElementById('kmAuto').textContent=''; document.getElementById('cheapHint').textContent=''; liveRecalc(); renderPrices(); }
   var ri=document.getElementById('routeInfo'); ri.textContent=''; ri.className='route-info';
   clearTimeout(acTimer[id]);
@@ -2018,7 +2043,7 @@ function acInput(id){
 var acReq={rFrom:0,rTo:0};
 function acFetch(id,q){
   var key=lang+'|'+q.toLowerCase();
-  if(acCache[key]){ if(document.activeElement===document.getElementById(id)) acShow(id,acCache[key]); return; }
+  if(acCache[key]){ if(document.activeElement===document.getElementById(id) && document.getElementById(id).value.trim()===q) acShow(id,acCache[key]); return; }
   var seq=++acSeq; acReq[id]=seq;
   fetch('/api/places?lang='+encodeURIComponent(lang)+'&q='+encodeURIComponent(q)).then(function(r){ if(!r.ok) throw r.status; return r.json(); }).then(function(d){
     acCache[key]=d.places||[];
@@ -2038,9 +2063,10 @@ function acKey(e,id){
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); acHl[id]= acHl[id]<0 ? (e.key==='ArrowDown'?0:n-1) : (acHl[id]+(e.key==='ArrowDown'?1:n-1))%n;
     box.querySelectorAll('.ac-opt').forEach(function(b,i){b.classList.toggle('hl',i===acHl[id]);}); document.getElementById(id).setAttribute('aria-activedescendant','ac-'+id+'-'+acHl[id]); }
   else if(e.key==='Enter'){ e.preventDefault(); acPick(id, acHl[id]<0?0:acHl[id]); }
-  else if(e.key==='Escape'){ acClose(id); }
 }
 function acPick(id,i){
+  var box=document.getElementById('ac-'+id);
+  if(!box||!box.classList.contains('open')) return;
   var p=acItems[id][i]; if(!p) return;
   var inp=document.getElementById(id); inp.value=p.name; routeSel[id]=p; acClose(id);
   if(id==='rFrom' && !routeSel.rTo){ document.getElementById('rTo').focus(); }
@@ -2357,9 +2383,18 @@ function calculate(quiet) {
 }
 
 var TABS = ['compare','calc','tolls','tips','faq'];
+function tabKey(e){
+  var tabs=[].slice.call(document.querySelectorAll('.tab[data-tab]')), i=tabs.indexOf(document.activeElement), j=-1;
+  if(i<0) return;
+  if(e.key==='ArrowRight') j=(i+1)%tabs.length; else if(e.key==='ArrowLeft') j=(i-1+tabs.length)%tabs.length;
+  else if(e.key==='Home') j=0; else if(e.key==='End') j=tabs.length-1; else return;
+  e.preventDefault(); tabs[j].focus(); showTab(tabs[j].getAttribute('data-tab'));
+}
 function showTab(name, fromHash) {
   if (TABS.indexOf(name) === -1) name = 'compare';
-  document.querySelectorAll('.tab[data-tab]').forEach(function(t){var on=t.getAttribute('data-tab')===name;t.classList.toggle('active',on);t.setAttribute('aria-selected',on?'true':'false');});
+  var tabs=document.querySelectorAll('.tab[data-tab]'), any=false;
+  tabs.forEach(function(t){var on=t.getAttribute('data-tab')===name; if(on) any=true; t.classList.toggle('active',on);t.setAttribute('aria-selected',on?'true':'false');t.setAttribute('tabindex',on?'0':'-1');});
+  if(!any && tabs[0]) tabs[0].setAttribute('tabindex','0');
   TABS.forEach(function(n){var c=document.getElementById('content-'+n); if(c) c.classList.toggle('active',n===name);});
   document.body.setAttribute('data-tab',name);
   if(name==='tips'){ location.href='/'+lang+'/countries.html'; return; }
