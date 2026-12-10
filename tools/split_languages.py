@@ -201,8 +201,8 @@ def prerender(p, l, src, D):
     if t.get('tabGuides'):
         p = set_inner(p, 'tab-guides', t['tabGuides'])
         p = p.replace('href="/en/guides.html" id="tab-guides"', 'href="/%s/guides.html" id="tab-guides"' % l)
-    if t.get('tabTips'):
-        p = set_inner(p, 'ft-tips', re.sub(r'^\S+\s', '', t['tabTips']))
+    p = set_inner(p, 'changes-link', {'en': "What's new", 'sl': 'Kaj je novega', 'hr': 'Što je novo', 'de': 'Was ist neu', 'es': 'Novedades', 'it': 'Novità', 'cs': 'Co je nového', 'uk': 'Що нового'}[l])
+    p = p.replace('href="/en/changes.html" id="changes-link"', 'href="/%s/changes.html" id="changes-link"' % l)
     if t.get('faqLong'):
         p = set_inner(p, 'ft-faq', t['faqLong'])
     # fuel options and search placeholder

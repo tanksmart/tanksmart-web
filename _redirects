@@ -53,6 +53,24 @@
 /car-equipment /uk/car-equipment.html 301! Language=uk
 /car-equipment.html /en/car-equipment.html 301!
 /car-equipment /en/car-equipment.html 301!
+/changes.html lang=:lang /:lang/changes.html 301!
+/changes lang=:lang /:lang/changes.html 301!
+/changes.html /sl/changes.html 301! Language=sl
+/changes /sl/changes.html 301! Language=sl
+/changes.html /hr/changes.html 301! Language=hr,sr,bs
+/changes /hr/changes.html 301! Language=hr,sr,bs
+/changes.html /de/changes.html 301! Language=de
+/changes /de/changes.html 301! Language=de
+/changes.html /es/changes.html 301! Language=es
+/changes /es/changes.html 301! Language=es
+/changes.html /it/changes.html 301! Language=it
+/changes /it/changes.html 301! Language=it
+/changes.html /cs/changes.html 301! Language=cs,sk
+/changes /cs/changes.html 301! Language=cs,sk
+/changes.html /uk/changes.html 301! Language=uk
+/changes /uk/changes.html 301! Language=uk
+/changes.html /en/changes.html 301!
+/changes /en/changes.html 301!
 /ev-charging.html lang=:lang /:lang/ev-charging.html 301!
 /ev-charging lang=:lang /:lang/ev-charging.html 301!
 /ev-charging.html /sl/ev-charging.html 301! Language=sl

@@ -56,7 +56,7 @@
   --font-mono:'IBM Plex Mono',monospace;
 }
 html,body{overflow-x:hidden}
-@media (max-width:480px){.fb-btn{display:none}}
+@media (max-width:480px){.fb-btn{display:none!important}}
 .ft-fb{display:none}
 @media (max-width:480px){.ft-fb{display:inline}}
 .fb-btn{position:fixed;bottom:20px;right:20px;z-index:200;background:var(--orange);color:#1a1a1a;border:none;border-radius:999px;padding:11px 16px;font-size:0.82rem;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.35);display:flex;align-items:center;gap:6px}
@@ -250,6 +250,21 @@ input.invalid{border-color:var(--red)!important}
 .trip-opt{flex:1;padding:9px 8px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text2);font:inherit;font-size:.88rem;cursor:pointer}
 .trip-opt.active{background:var(--orange);color:#13161b;border-color:var(--orange);font-weight:600}
 .ac{position:relative}
+.clr-wrap{position:relative}
+.clr-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:none;background:transparent;color:var(--text2);font-size:1.2rem;line-height:1;cursor:pointer;display:none;border-radius:50%}
+.clr-btn.show{display:block}
+.clr-btn:hover{color:var(--orange)}
+.clr-wrap input{padding-right:40px}
+.v-msg{font-size:.8rem;margin-top:6px;min-height:1em;color:var(--text2)}
+.v-msg.err{color:#e5484d}
+.hist-card{display:none}
+.hist-card.show{display:block}
+.hist-item{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:10px 12px;margin-top:8px;font:inherit;font-size:.85rem;cursor:pointer}
+.hist-item:hover{border-color:var(--orange)}
+.hist-item small{display:block;color:var(--text2);font-size:.75rem;margin-top:2px}
+.hist-item b{white-space:nowrap;color:var(--orange)}
+.hist-clear{margin-top:10px;background:none;border:none;color:var(--text2);font:inherit;font-size:.8rem;text-decoration:underline;cursor:pointer;padding:0}
+.hist-note{font-size:.75rem;color:var(--text2);margin-top:4px}
 .ac-list{position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--bg3);border:1px solid var(--border);border-top:none;display:none;max-height:280px;overflow:auto}
 .ac-list.open{display:block}
 .ac-opt{display:block;width:100%;text-align:left;background:none;border:none;border-top:1px solid var(--border);color:var(--text);font:inherit;font-size:.92rem;padding:10px 12px;min-height:44px;cursor:pointer}
@@ -260,6 +275,7 @@ input.invalid{border-color:var(--red)!important}
 .route-map.show{display:block}
 body[data-tab=tolls] #route-card,body[data-tab=tips] #route-card,body[data-tab=faq] #route-card{display:none}
 body[data-tab=compare] .calc-only{display:none}
+body[data-tab=calc] .route-map{display:none!important}
 body:not([data-tab=compare]) .compare-only{display:none}
 .route-card .calc-cta{margin:14px 0 0}
 .toll-det{margin-top:8px}.toll-det summary{cursor:pointer;font-size:.8rem;color:var(--text2)}
@@ -402,6 +418,7 @@ body:not([data-tab=compare]) .compare-only{display:none}
       <input type="text" id="vName" placeholder="npr. VW Golf">
       <button class="btn-save-v" onclick="saveVehicle()" id="btn-save-v">Shrani</button>
     </div>
+    <div class="v-msg" id="vMsg" role="status"></div>
     <div class="saved-vehicles" id="savedVehicles"></div>
     <div class="row2" style="margin-top:12px">
       <div>
@@ -447,6 +464,12 @@ body:not([data-tab=compare]) .compare-only{display:none}
     <div id="routeTolls"></div>
     <p class="no-tolls" id="no-tolls-p"><span id="no-tolls-txt">Cestnine in vinjete niso vključene.</span> <a href="#tolls" id="no-tolls-link" onclick="showTab('tolls');return false;">Poglej cestnine</a></p>
     <p class="notice" id="notice-calc">Cene so informativne. Pred potjo preveri aktualne cene.</p>
+  </div>
+  <div class="card hist-card" id="histCard">
+    <div class="card-title" id="hist-title">Recent calculations</div>
+    <div class="hist-note" id="hist-note"></div>
+    <div id="histList"></div>
+    <button type="button" class="hist-clear" id="hist-clear" onclick="clearHist()">Clear history</button>
   </div>
 </div>
 
@@ -494,7 +517,7 @@ body:not([data-tab=compare]) .compare-only{display:none}
     <div id="moverChips"></div>
   </div>
   <p id="footer-about" style="font-size:0.85rem;color:var(--text2);line-height:1.6;margin-bottom:10px">TankSmart je brezplačen kalkulator cen goriva in stroškov poti za vso Evropo, posodobljen vsak teden.</p>
-  <nav class="ft-nav"><a href="#tips" id="ft-tips" onclick="showTab('tips');window.scrollTo(0,0);return false;">Koristno vedeti</a><a href="#" class="ft-fb" id="ft-fb" onclick="fbOpen();return false;">💬 Mnenje</a><a href="#faq" id="ft-faq" onclick="showTab('faq');window.scrollTo(0,0);return false;">Pogosta vprašanja</a><a href="/en/about.html" id="about-link">O TankSmartu</a><a href="/en/blog.html" id="blog-link">Tedenske novice</a><a href="/en/privacy.html" id="privacy-link">Zasebnost</a></nav>
+  <nav class="ft-nav"><a href="#" class="ft-fb" id="ft-fb" onclick="fbOpen();return false;">💬 Mnenje</a><a href="#faq" id="ft-faq" onclick="showTab('faq');window.scrollTo(0,0);return false;">Pogosta vprašanja</a><a href="/en/about.html" id="about-link">O TankSmartu</a><a href="/en/blog.html" id="blog-link">Tedenske novice</a><a href="/sl/changes.html" id="changes-link">Kaj je novega</a><a href="/en/privacy.html" id="privacy-link">Zasebnost</a></nav>
   <p style="font-size:0.78rem;color:var(--text3);margin-top:16px">
     <span id="footer-contact-label">Vprašanja, predlogi ali napačna cena?</span> <a href="mailto:tank-smart@pm.me" style="color:var(--orange);text-decoration:none">tank-smart@pm.me</a>
   </p>
@@ -1597,7 +1620,6 @@ function applyLang() {
   document.getElementById('tab-calc').textContent = t.tabCalc;
   document.getElementById('tab-tolls').textContent = t.tabTolls;
   var _tg = document.getElementById('tab-guides'); if (_tg) { _tg.textContent = t.tabGuides; _tg.href = '/' + lang + '/guides.html'; }
-  var _ft = document.getElementById('ft-tips'); if (_ft) _ft.textContent = t.tabTips.replace(/^\S+\s/,'');
   var _ff = document.getElementById('ft-faq'); if (_ff) _ff.textContent = t.faqLong;
   document.getElementById('lbl-fueltype').textContent = t.lblFueltype;
   document.getElementById('cta-title').textContent = t.ctaTitle;
@@ -1632,6 +1654,7 @@ function applyLang() {
   document.getElementById('toll-btn-vignette').textContent = t.tollVignette;
   document.getElementById('toll-btn-toll').textContent = t.tollToll;
   var _nav = {en:['About', 'Weekly price news', 'Travel guides', 'Privacy'], sl:['O TankSmartu', 'Tedenske novice', 'Vodniki za pot', 'Zasebnost'], hr:['O TankSmartu', 'Tjedne vijesti', 'Vodiči za put', 'Privatnost'], de:['Über TankSmart', 'Wöchentliche News', 'Reiseratgeber', 'Datenschutz'], es:['Sobre TankSmart', 'Noticias semanales', 'Guías de viaje', 'Privacidad'], it:['Su TankSmart', 'Notizie settimanali', 'Guide di viaggio', 'Privacy'], cs:['O TankSmartu', 'Týdenní novinky', 'Cestovní průvodci', 'Ochrana soukromí'], uk:['Про TankSmart', 'Щотижневі новини', 'Дорожні поради', 'Конфіденційність']}[lang] || ['About', 'Weekly price news', 'Travel guides', 'Privacy'];
+  var _cl=document.getElementById('changes-link'); if(_cl){ _cl.textContent=(UI10[lang]||UI10.en).ch; _cl.href='/'+lang+'/changes.html'; }
   [['about-link','about.html'],['blog-link','blog.html'],['guides-link','guides.html'],['privacy-link','privacy.html']].forEach(function(x, i){
     var el = document.getElementById(x[0]); if (!el) return; el.textContent = _nav[i]; el.href = '/' + lang + '/' + x[1]; });
   var ftc = document.getElementById('fuelTypeCompare');
@@ -1646,6 +1669,8 @@ function applyLang() {
   renderTolls();
   populateCountries();
   renderSavedVehicles();
+  setupClear(); renderHist();
+  ['rFrom','rTo','priceSearch','tollSearch'].forEach(function(id){ var b=document.getElementById('clr-'+id); if(b) b.setAttribute('aria-label',(UI10[lang]||UI10.en).clr); });
   updateNames();
   applyCX();
 }
@@ -1880,16 +1905,25 @@ function updateNames() {
   }).join('');
 }
 
-function saveVehicle() {
+function vMsg(txt, err) {
+  var m = document.getElementById('vMsg'); if (!m) return;
+  m.textContent = txt || ''; m.classList.toggle('err', !!err);
+  clearTimeout(vMsg.t); if (txt && !err) vMsg.t = setTimeout(function(){ m.textContent=''; }, 4000);
+}
+function saveVehicle(silent) {
+  var u = UI10[lang] || UI10.en;
   var name = document.getElementById('vName').value.trim();
   var cons = readNum('consumption');
   var ft = document.getElementById('fuelType').value;
-  if(!name||!(cons>0)) return;
+  if(!name){ if(!silent){ vMsg(u.vName, true); document.getElementById('vName').focus(); } return; }
+  if(!(cons>0)){ if(!silent){ vMsg(u.vCons, true); document.getElementById('consumption').focus(); } return; }
   savedVehicles = savedVehicles.filter(function(x){return x.name!==name;});
   savedVehicles.unshift({name:name,cons:cons,ft:ft});
   if(savedVehicles.length>5) savedVehicles.pop();
-  try{localStorage.setItem('ts_v',JSON.stringify(savedVehicles));}catch(e){}
+  var ok = true;
+  try{localStorage.setItem('ts_v',JSON.stringify(savedVehicles));}catch(e){ ok = false; }
   renderSavedVehicles();
+  if(!silent) vMsg(ok ? u.vOk : '', false);
 }
 
 function renderSavedVehicles() {
@@ -2007,6 +2041,72 @@ function fetchRoute(){
     updateCheapHint();
     liveRecalc();
   }).catch(function(s){ ri.className='route-info'; ri.textContent= s===429 ? rtT().busy : rtT().err; });
+}
+var UI10 = {sl:{clr:'Počisti',vName:'Vpiši ime vozila.',vCons:'Najprej vpiši porabo.',vOk:'Vozilo je shranjeno na tej napravi.',hT:'Zadnji izračuni',hClr:'Počisti zgodovino',hNote:'Shranjeno samo na tej napravi. Ob kliku se izračun ponovi s cenami tega tedna.',ch:'Kaj je novega'},en:{clr:'Clear',vName:'Enter a vehicle name.',vCons:'Enter the consumption first.',vOk:'Vehicle saved on this device.',hT:'Recent calculations',hClr:'Clear history',hNote:'Saved only on this device. Tap one to recalculate it with this week\'s prices.',ch:'What\'s new'},hr:{clr:'Očisti',vName:'Upiši naziv vozila.',vCons:'Najprije upiši potrošnju.',vOk:'Vozilo je spremljeno na ovom uređaju.',hT:'Zadnji izračuni',hClr:'Očisti povijest',hNote:'Spremljeno samo na ovom uređaju. Klikom se izračun ponavlja s cijenama ovog tjedna.',ch:'Što je novo'},de:{clr:'Löschen',vName:'Gib einen Namen für das Fahrzeug ein.',vCons:'Gib zuerst den Verbrauch ein.',vOk:'Fahrzeug auf diesem Gerät gespeichert.',hT:'Letzte Berechnungen',hClr:'Verlauf löschen',hNote:'Nur auf diesem Gerät gespeichert. Ein Tipp berechnet die Fahrt mit den Preisen dieser Woche neu.',ch:'Was ist neu'},es:{clr:'Borrar',vName:'Escribe un nombre para el vehículo.',vCons:'Primero escribe el consumo.',vOk:'Vehículo guardado en este dispositivo.',hT:'Cálculos recientes',hClr:'Borrar historial',hNote:'Guardado solo en este dispositivo. Al tocar uno, se recalcula con los precios de esta semana.',ch:'Novedades'},it:{clr:'Cancella',vName:'Scrivi un nome per il veicolo.',vCons:'Prima inserisci il consumo.',vOk:'Veicolo salvato su questo dispositivo.',hT:'Calcoli recenti',hClr:'Cancella cronologia',hNote:'Salvato solo su questo dispositivo. Toccandone uno, viene ricalcolato con i prezzi di questa settimana.',ch:'Novità'},cs:{clr:'Smazat',vName:'Zadej název vozidla.',vCons:'Nejdřív zadej spotřebu.',vOk:'Vozidlo je uložené v tomto zařízení.',hT:'Poslední výpočty',hClr:'Smazat historii',hNote:'Uloženo jen v tomto zařízení. Po klepnutí se výpočet zopakuje s cenami tohoto týdne.',ch:'Co je nového'},uk:{clr:'Очистити',vName:'Введи назву авто.',vCons:'Спочатку введи витрату пального.',vOk:'Авто збережено на цьому пристрої.',hT:'Останні розрахунки',hClr:'Очистити історію',hNote:'Зберігається лише на цьому пристрої. Натисни, щоб перерахувати з цінами цього тижня.',ch:'Що нового'}};
+var calcHist = [];
+try { calcHist = JSON.parse(localStorage.getItem('ts_hist') || '[]'); } catch(e) { calcHist = []; }
+function saveHist(entry) {
+  var last = calcHist[0];
+  if (last && last.km===entry.km && last.cons===entry.cons && last.ft===entry.ft && last.country===entry.country && last.trip===entry.trip && last.n===entry.n && last.from===entry.from && last.to===entry.to) { last.d = entry.d; last.total = entry.total; }
+  else { calcHist.unshift(entry); if (calcHist.length > 10) calcHist.length = 10; }
+  try { localStorage.setItem('ts_hist', JSON.stringify(calcHist)); } catch(e) {}
+  renderHist();
+}
+function clearHist() { calcHist = []; try { localStorage.removeItem('ts_hist'); } catch(e) {} renderHist(); }
+function renderHist() {
+  var card = document.getElementById('histCard'); if (!card) return;
+  var u = UI10[lang] || UI10.en, t = T[lang];
+  document.getElementById('hist-title').textContent = u.hT;
+  document.getElementById('hist-clear').textContent = u.hClr;
+  document.getElementById('hist-note').textContent = u.hNote;
+  card.classList.toggle('show', calcHist.length > 0);
+  var dec = lang==='en' ? '.' : ',';
+  var fuelName = function(ft){ var o=document.querySelector('#fuelType option[value="'+ft+'"]'); return o ? o.textContent : ft; };
+  document.getElementById('histList').innerHTML = calcHist.map(function(e, i){
+    var dt = new Date(e.d), ds = dt.getDate()+'. '+(dt.getMonth()+1)+'.';
+    var route = (e.from && e.to) ? esc(e.from)+' → '+esc(e.to) : esc((t.countries[e.country]||e.country));
+    var km = String(e.km).replace('.',dec)+' km'+(e.trip===2?' × 2':'');
+    var det = ds+' · '+km+' · '+String(e.cons).replace('.',dec)+' l/100 km · '+esc(fuelName(e.ft))+' · '+esc(t.countries[e.country]||e.country);
+    return '<button type="button" class="hist-item" onclick="loadHist('+i+')"><span>'+route+'<small>'+det+'</small></span><b>'+(e.total/100).toFixed(2).replace('.',dec)+' €</b></button>';
+  }).join('');
+}
+function loadHist(i) {
+  var e = calcHist[i]; if (!e) return;
+  ['rFrom','rTo'].forEach(function(id){ routeSel[id]=null; });
+  routeData = null; hideRouteMap();
+  document.getElementById('rFrom').value = e.from || '';
+  document.getElementById('rTo').value = e.to || '';
+  ['rFrom','rTo'].forEach(syncClr);
+  document.getElementById('routeInfo').textContent = '';
+  document.getElementById('kmAuto').textContent = '';
+  document.getElementById('km').value = String(e.km).replace('.', lang==='en'?'.':',');
+  document.getElementById('consumption').value = String(e.cons).replace('.', lang==='en'?'.':',');
+  document.getElementById('fuelType').value = e.ft;
+  document.getElementById('country').value = e.country;
+  document.getElementById('passengers').value = String(e.n);
+  if (typeof updateNames==='function') updateNames();
+  setTrip(e.trip || 1);
+  calculate();
+  window.scrollTo(0, 0);
+}
+function syncClr(id) {
+  var inp = document.getElementById(id); if (!inp) return;
+  var b = document.getElementById('clr-' + id); if (b) b.classList.toggle('show', !!inp.value);
+}
+function setupClear() {
+  ['rFrom','rTo','priceSearch','tollSearch'].forEach(function(id){
+    var inp = document.getElementById(id); if (!inp || document.getElementById('clr-'+id)) return;
+    var wrap = inp.parentNode;
+    if (!wrap.classList.contains('ac')) { var w = document.createElement('div'); w.className = 'clr-wrap'; wrap.insertBefore(w, inp); w.appendChild(inp); wrap = w; }
+    else wrap.classList.add('clr-wrap');
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'clr-btn'; b.id = 'clr-' + id; b.innerHTML = '&times;';
+    b.setAttribute('aria-label', (UI10[lang]||UI10.en).clr);
+    b.addEventListener('mousedown', function(ev){ ev.preventDefault(); });
+    b.addEventListener('click', function(){ inp.value = ''; inp.dispatchEvent(new Event('input', {bubbles:true})); syncClr(id); inp.focus(); });
+    inp.parentNode.insertBefore(b, inp.nextSibling);
+    inp.addEventListener('input', function(){ syncClr(id); });
+    syncClr(id);
+  });
 }
 function goCalc(){ showTab('calc'); window.scrollTo(0,0); var c=document.getElementById('consumption'); if(c&&!c.value) setTimeout(function(){c.focus();},50); else if(calcDone||c.value) liveRecalc(); }
 var rmap=null, rline=null, rmarks=[], leafletP=null;
@@ -2182,6 +2282,10 @@ function calculate(quiet) {
   var nf=function(x,d){return Number(x).toFixed(d).replace('.',dec);};
   var fmt=function(cents){return nf(cents/100,2)+' €';};
   document.getElementById('totalCost').textContent = fmt(totalCents);
+  if(!quiet){
+    saveHist({d:Date.now(), from:(routeData&&routeSel.rFrom)?document.getElementById('rFrom').value:'', to:(routeData&&routeSel.rTo)?document.getElementById('rTo').value:'', km:kmOne, trip:tripMult, cons:cons, ft:ft, country:country, n:n, total:totalCents});
+    if(document.getElementById('vName').value.trim()) saveVehicle(true);
+  }
   var cname = t.countries[country]||country;
   document.getElementById('costDetail').innerHTML =
     esc('≈ '+nf(litres,2)+' '+t.litres+' × '+nf(pricePerL,3)+' €/l ('+cname+')')+'<br>'+
@@ -2207,6 +2311,7 @@ function showTab(name, fromHash) {
   document.querySelectorAll('.tab[data-tab]').forEach(function(t){var on=t.getAttribute('data-tab')===name;t.classList.toggle('active',on);t.setAttribute('aria-selected',on?'true':'false');});
   TABS.forEach(function(n){var c=document.getElementById('content-'+n); if(c) c.classList.toggle('active',n===name);});
   document.body.setAttribute('data-tab',name);
+  if(name==='tips'){ location.href='/'+lang+'/countries.html'; return; }
   if(name==='calc'&&typeof rmap!=='undefined'&&rmap) setTimeout(function(){rmap.invalidateSize();},0);
   if (!fromHash) {
     var cur = (location.hash||'').replace('#','') || 'compare';
