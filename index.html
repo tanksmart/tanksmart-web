@@ -2178,10 +2178,15 @@ var rmap=null, rline=null, rmarks=[], leafletP=null;
 function loadLeaflet(){
   if(window.L) return Promise.resolve();
   if(leafletP) return leafletP;
-  leafletP=new Promise(function(ok,no){
-    var c=document.createElement('link'); c.rel='stylesheet'; c.href='/assets/leaflet/leaflet.css'; document.head.appendChild(c);
-    var s=document.createElement('script'); s.src='/assets/leaflet/leaflet.js'; s.onload=ok; s.onerror=function(){leafletP=null;no();}; document.head.appendChild(s);
+  // wait for both the styles and the script: a map started before leaflet.css arrives gets a wrong size and shows tiles only in one corner
+  var css=new Promise(function(ok){
+    var c=document.createElement('link'); c.rel='stylesheet'; c.href='/assets/leaflet/leaflet.css';
+    c.onload=ok; c.onerror=ok; setTimeout(ok,4000); document.head.appendChild(c);
   });
+  var js=new Promise(function(ok,no){
+    var s=document.createElement('script'); s.src='/assets/leaflet/leaflet.js'; s.onload=ok; s.onerror=no; document.head.appendChild(s);
+  });
+  leafletP=Promise.all([css,js]).catch(function(){ leafletP=null; throw 0; });
   return leafletP;
 }
 function hideRouteMap(){ var el=document.getElementById('routeMap'); if(el) el.classList.remove('show'); var ml=document.getElementById('mapLink'); if(ml) ml.classList.remove('show'); }
@@ -2196,15 +2201,25 @@ function drawRouteMap(line){
       rmap=L.map(el,{scrollWheelZoom:false,zoomControl:true,attributionControl:true});
       rmap.attributionControl.setPrefix(false);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(rmap);
+      // the map can be drawn while hidden (calculator tab, restored history): fix its size and view once it is shown or resized
+      if(window.ResizeObserver){ new ResizeObserver(function(){ rmapFit(); }).observe(el); }
     }
     if(rline) rmap.removeLayer(rline);
     rmarks.forEach(function(m){rmap.removeLayer(m);}); rmarks=[];
     rline=L.polyline(line,{color:'#f2c744',weight:5,opacity:0.9}).addTo(rmap);
     rmarks.push(L.circleMarker(line[0],{radius:6,color:'#f2c744',weight:3,fillColor:'#fff',fillOpacity:1}).addTo(rmap));
     rmarks.push(L.circleMarker(line[line.length-1],{radius:7,color:'#f2c744',weight:3,fillColor:'#f2c744',fillOpacity:1}).addTo(rmap));
-    rmap.invalidateSize();
-    rmap.fitBounds(rline.getBounds(),{padding:[18,18]});
+    rmapW=0; rmapFit();
   }).catch(hideRouteMap);
+}
+var rmapW=0;
+function rmapFit(){
+  if(!rmap||!rline) return;
+  var el=document.getElementById('routeMap'), w=el?el.offsetWidth:0, hh=el?el.offsetHeight:0;
+  if(!w||!hh){ rmapW=0; return; }
+  rmap.invalidateSize();
+  if(!rmapW) rmap.fitBounds(rline.getBounds(),{padding:[18,18]});
+  rmapW=w;
 }
 function showRouteInfo(){
   var r=rtT(), ri=document.getElementById('routeInfo'); if(!routeData) return;
@@ -2398,7 +2413,7 @@ function showTab(name, fromHash) {
   TABS.forEach(function(n){var c=document.getElementById('content-'+n); if(c) c.classList.toggle('active',n===name);});
   document.body.setAttribute('data-tab',name);
   if(name==='tips'){ location.href='/'+lang+'/countries.html'; return; }
-  if(name==='calc'&&typeof rmap!=='undefined'&&rmap) setTimeout(function(){rmap.invalidateSize();},0);
+  if(typeof rmap!=='undefined'&&rmap) setTimeout(rmapFit,0);
   if (!fromHash) {
     var cur = (location.hash||'').replace('#','') || 'compare';
     if (cur !== name) {
