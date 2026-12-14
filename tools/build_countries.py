@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Country pages: /<lang>/<country>.html for 42 countries in 8 languages, plus /<lang>/countries.html.
+"""Country pages: /<lang>/<country>.html for 43 countries in 8 languages, plus /<lang>/countries.html.
 
 Everything comes from data the site already has: prices, last week's prices and motorway
 prices in index.html (via tools/extract_data.js), the toll tab, the tips, and the country
@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://tanksmart.eu'
 LANGS = ['en', 'sl', 'hr', 'de', 'es', 'it', 'cs', 'uk']
 
-ISO = {'Slovenia':'si','Croatia':'hr','Bosnia':'ba','Serbia':'rs','N. Macedonia':'mk','Montenegro':'me','Kosovo':'xk','Albania':'al','Austria':'at','Italy':'it','Hungary':'hu','Bulgaria':'bg','Greece':'gr','Romania':'ro','Czechia':'cz','Slovakia':'sk','Poland':'pl','Germany':'de','Switzerland':'ch','France':'fr','Netherlands':'nl','Belgium':'be','UK':'gb','Ireland':'ie','Spain':'es','Portugal':'pt','Luxembourg':'lu','Denmark':'dk','Sweden':'se','Norway':'no','Finland':'fi','Iceland':'is','Estonia':'ee','Latvia':'lv','Lithuania':'lt','Malta':'mt','San Marino':'sm','Andorra':'ad','Monaco':'mc','Ukraine':'ua','Moldova':'md','Belarus':'by'}
+ISO = {'Slovenia':'si','Croatia':'hr','Bosnia':'ba','Serbia':'rs','N. Macedonia':'mk','Montenegro':'me','Kosovo':'xk','Albania':'al','Austria':'at','Italy':'it','Hungary':'hu','Bulgaria':'bg','Greece':'gr','Romania':'ro','Czechia':'cz','Slovakia':'sk','Poland':'pl','Germany':'de','Switzerland':'ch','France':'fr','Netherlands':'nl','Belgium':'be','UK':'gb','Ireland':'ie','Spain':'es','Portugal':'pt','Luxembourg':'lu','Denmark':'dk','Sweden':'se','Norway':'no','Finland':'fi','Iceland':'is','Estonia':'ee','Latvia':'lv','Lithuania':'lt','Malta':'mt','San Marino':'sm','Andorra':'ad','Monaco':'mc','Ukraine':'ua','Moldova':'md','Belarus':'by','Turkey':'tr'}
 
 # Land neighbours that are on TankSmart. * = by ferry or tunnel. Belarus is left out on purpose:
 # its border crossings are closed or heavily restricted, so "cheaper there" would be bad advice.
@@ -28,8 +28,8 @@ NB = {
  'Austria': ['Germany','Czechia','Slovakia','Hungary','Slovenia','Italy','Switzerland'],
  'Italy': ['France','Switzerland','Austria','Slovenia','San Marino'],
  'Hungary': ['Austria','Slovakia','Ukraine','Romania','Serbia','Croatia','Slovenia'],
- 'Bulgaria': ['Romania','Serbia','N. Macedonia','Greece'],
- 'Greece': ['Albania','N. Macedonia','Bulgaria'],
+ 'Bulgaria': ['Romania','Serbia','N. Macedonia','Greece','Turkey'],
+ 'Greece': ['Albania','N. Macedonia','Bulgaria','Turkey'],
  'Romania': ['Hungary','Ukraine','Moldova','Bulgaria','Serbia'],
  'Czechia': ['Germany','Poland','Slovakia','Austria'],
  'Slovakia': ['Czechia','Poland','Ukraine','Hungary','Austria'],
@@ -59,6 +59,7 @@ NB = {
  'Ukraine': ['Poland','Slovakia','Hungary','Romania','Moldova'],
  'Moldova': ['Romania','Ukraine'],
  'Belarus': [],
+ 'Turkey': ['Bulgaria','Greece'],
 }
 
 FULL = {
@@ -84,11 +85,11 @@ L = {
   there='Ceneje tam: {x} € manj na 50 l', here='Ceneje tukaj: {x} € manj na 50 l', eq='Skoraj enako', ferry='trajekt',
   h_eu='V primerjavi z Evropo', island='{n} nima kopenske meje z drugo državo na TankSmart, zato je tu',
   belarus='Primerjave s sosednjimi državami za Belorusijo ne prikazujem, ker so mejni prehodi zaprti ali močno omejeni. Namesto tega je tu',
-  eu=' primerjava s povprečjem vseh 42 držav: bencin 95 v povprečju stane {a} €/l, dizel {b} €/l. Za 50 l bencina tu plačaš {c}, za 50 l dizla {e}.',
+  eu=' primerjava s povprečjem vseh 43 držav: bencin 95 v povprečju stane {a} €/l, dizel {b} €/l. Za 50 l bencina tu plačaš {c}, za 50 l dizla {e}.',
   cheaper='{x} € manj', dearer='{x} € več',
   h_toll='Cestnina in vinjeta', h_winter='Zimska oprema', h_equip='Obvezna oprema v avtu',
-  calc='Izračunaj strošek poti', all='Cene v vseh 42 državah', more='Več:', g_toll='Vinjete in cestnine po Evropi', g_winter='Zimske gume po Evropi', g_equip='Obvezna oprema v avtu',
-  hub_title='Cene goriva po državah | TankSmart', hub_h1='Cene goriva po državah', hub_desc='Cene bencina in dizla, cestnine, zimska pravila in obvezna oprema za 42 evropskih držav, vsaka na svoji strani.',
+  calc='Izračunaj strošek poti', all='Cene v vseh 43 državah', more='Več:', g_toll='Vinjete in cestnine po Evropi', g_winter='Zimske gume po Evropi', g_equip='Obvezna oprema v avtu',
+  hub_title='Cene goriva po državah | TankSmart', hub_h1='Cene goriva po državah', hub_desc='Cene bencina in dizla, cestnine, zimska pravila in obvezna oprema za 43 evropskih držav, vsaka na svoji strani.',
   hub_intro='Izberi državo in vidiš cene tega tedna, kje se splača natočiti, cestnine in pravila za voznike.', hub_link='Cene po državah'),
 'en': dict(h1='{n}: fuel, tolls and rules for drivers', title='{n}: fuel prices, tolls and driving rules | TankSmart',
   desc='{n}: petrol and diesel prices this week, where it pays to fill up, tolls and vignettes, winter equipment and what you must carry in the car.',
@@ -101,11 +102,11 @@ L = {
   there='Cheaper there: €{x} less per 50 l', here='Cheaper here: €{x} less per 50 l', eq='About the same', ferry='ferry',
   h_eu='Compared with Europe', island='{n} has no land border with another country on TankSmart, so here is',
   belarus='I don\'t show a comparison with neighbouring countries for Belarus, because the border crossings are closed or heavily restricted. Instead, here is',
-  eu=' a comparison with the average of all 42 countries: petrol 95 costs €{a}/l on average, diesel €{b}/l. For 50 l of petrol you pay {c} here, for diesel {e}.',
+  eu=' a comparison with the average of all 43 countries: petrol 95 costs €{a}/l on average, diesel €{b}/l. For 50 l of petrol you pay {c} here, for diesel {e}.',
   cheaper='€{x} less', dearer='€{x} more',
   h_toll='Tolls and vignettes', h_winter='Winter equipment', h_equip='Required car equipment',
-  calc='Calculate trip cost', all='Prices in all 42 countries', more='More:', g_toll='Vignettes and tolls in Europe', g_winter='Winter tyres in Europe', g_equip='Required car equipment',
-  hub_title='Fuel prices by country | TankSmart', hub_h1='Fuel prices by country', hub_desc='Petrol and diesel prices, tolls, winter rules and required car equipment for 42 European countries, each on its own page.',
+  calc='Calculate trip cost', all='Prices in all 43 countries', more='More:', g_toll='Vignettes and tolls in Europe', g_winter='Winter tyres in Europe', g_equip='Required car equipment',
+  hub_title='Fuel prices by country | TankSmart', hub_h1='Fuel prices by country', hub_desc='Petrol and diesel prices, tolls, winter rules and required car equipment for 43 European countries, each on its own page.',
   hub_intro='Pick a country to see this week\'s prices, where it pays to fill up, tolls and rules for drivers.', hub_link='Prices by country'),
 'hr': dict(h1='{n}: gorivo, cestarine i pravila za vozače', title='{n}: cijene goriva, cestarine i pravila | TankSmart',
   desc='{n}: cijene benzina i dizela ovaj tjedan, gdje se isplati natočiti, cestarine i vinjete, zimska oprema i obvezna oprema u autu.',
@@ -118,11 +119,11 @@ L = {
   there='Jeftinije tamo: {x} € manje na 50 l', here='Jeftinije ovdje: {x} € manje na 50 l', eq='Gotovo isto', ferry='trajekt',
   h_eu='U usporedbi s Europom', island='{n} nema kopnenu granicu s drugom državom na TankSmartu, pa je ovdje',
   belarus='Usporedbu sa susjednim državama za Bjelorusiju ne prikazujem jer su granični prijelazi zatvoreni ili jako ograničeni. Umjesto toga ovdje je',
-  eu=' usporedba s prosjekom svih 42 država: benzin 95 u prosjeku stoji {a} €/l, dizel {b} €/l. Za 50 l benzina ovdje platiš {c}, za 50 l dizela {e}.',
+  eu=' usporedba s prosjekom svih 43 država: benzin 95 u prosjeku stoji {a} €/l, dizel {b} €/l. Za 50 l benzina ovdje platiš {c}, za 50 l dizela {e}.',
   cheaper='{x} € manje', dearer='{x} € više',
   h_toll='Cestarina i vinjeta', h_winter='Zimska oprema', h_equip='Obvezna oprema u autu',
-  calc='Izračunaj trošak puta', all='Cijene u sve 42 države', more='Više:', g_toll='Vinjete i cestarine u Europi', g_winter='Zimske gume u Europi', g_equip='Obvezna oprema u autu',
-  hub_title='Cijene goriva po državama | TankSmart', hub_h1='Cijene goriva po državama', hub_desc='Cijene benzina i dizela, cestarine, zimska pravila i obvezna oprema za 42 europske države, svaka na svojoj stranici.',
+  calc='Izračunaj trošak puta', all='Cijene u sve 43 države', more='Više:', g_toll='Vinjete i cestarine u Europi', g_winter='Zimske gume u Europi', g_equip='Obvezna oprema u autu',
+  hub_title='Cijene goriva po državama | TankSmart', hub_h1='Cijene goriva po državama', hub_desc='Cijene benzina i dizela, cestarine, zimska pravila i obvezna oprema za 43 europske države, svaka na svojoj stranici.',
   hub_intro='Odaberi državu i vidi cijene ovog tjedna, gdje se isplati natočiti, cestarine i pravila za vozače.', hub_link='Cijene po državama'),
 'de': dict(h1='{n}: Sprit, Maut und Regeln für Autofahrer', title='{n}: Spritpreise, Maut und Regeln | TankSmart',
   desc='{n}: Benzin- und Dieselpreise dieser Woche, wo sich Tanken lohnt, Maut und Vignette, Winterausrüstung und Pflichtausrüstung im Auto.',
@@ -135,11 +136,11 @@ L = {
   there='Dort günstiger: {x} € weniger für 50 l', here='Hier günstiger: {x} € weniger für 50 l', eq='Etwa gleich', ferry='Fähre',
   h_eu='Im Vergleich mit Europa', island='{n} hat keine Landgrenze zu einem anderen Land auf TankSmart, deshalb steht hier',
   belarus='Einen Vergleich mit den Nachbarländern zeige ich für Belarus nicht, weil die Grenzübergänge geschlossen oder stark eingeschränkt sind. Stattdessen steht hier',
-  eu=' ein Vergleich mit dem Durchschnitt aller 42 Länder: Benzin 95 kostet im Schnitt {a} €/l, Diesel {b} €/l. Für 50 l Benzin zahlst du hier {c}, für Diesel {e}.',
+  eu=' ein Vergleich mit dem Durchschnitt aller 43 Länder: Benzin 95 kostet im Schnitt {a} €/l, Diesel {b} €/l. Für 50 l Benzin zahlst du hier {c}, für Diesel {e}.',
   cheaper='{x} € weniger', dearer='{x} € mehr',
   h_toll='Maut und Vignette', h_winter='Winterausrüstung', h_equip='Pflichtausrüstung im Auto',
-  calc='Fahrtkosten berechnen', all='Preise in allen 42 Ländern', more='Mehr:', g_toll='Vignetten und Maut in Europa', g_winter='Winterreifen in Europa', g_equip='Pflichtausrüstung im Auto',
-  hub_title='Spritpreise nach Land | TankSmart', hub_h1='Spritpreise nach Land', hub_desc='Benzin- und Dieselpreise, Maut, Winterregeln und Pflichtausrüstung für 42 europäische Länder, jedes auf einer eigenen Seite.',
+  calc='Fahrtkosten berechnen', all='Preise in allen 43 Ländern', more='Mehr:', g_toll='Vignetten und Maut in Europa', g_winter='Winterreifen in Europa', g_equip='Pflichtausrüstung im Auto',
+  hub_title='Spritpreise nach Land | TankSmart', hub_h1='Spritpreise nach Land', hub_desc='Benzin- und Dieselpreise, Maut, Winterregeln und Pflichtausrüstung für 43 europäische Länder, jedes auf einer eigenen Seite.',
   hub_intro='Wähle ein Land und sieh die Preise dieser Woche, wo sich Tanken lohnt, Maut und Regeln für Autofahrer.', hub_link='Preise nach Land'),
 'es': dict(h1='{n}: combustible, peajes y normas para conductores', title='{n}: precios del combustible, peajes y normas | TankSmart',
   desc='{n}: precios de gasolina y diésel esta semana, dónde compensa repostar, peajes y viñetas, equipo de invierno y equipo obligatorio en el coche.',
@@ -152,11 +153,11 @@ L = {
   there='Más barato allí: {x} € menos por 50 l', here='Más barato aquí: {x} € menos por 50 l', eq='Casi igual', ferry='ferri',
   h_eu='Comparado con Europa', island='{n} no tiene frontera terrestre con otro país de TankSmart, así que aquí va',
   belarus='No muestro una comparación con los países vecinos para Bielorrusia, porque los pasos fronterizos están cerrados o muy restringidos. En su lugar, aquí va',
-  eu=' una comparación con la media de los 42 países: la gasolina 95 cuesta de media {a} €/l, el diésel {b} €/l. Por 50 l de gasolina aquí pagas {c}; por el diésel, {e}.',
+  eu=' una comparación con la media de los 43 países: la gasolina 95 cuesta de media {a} €/l, el diésel {b} €/l. Por 50 l de gasolina aquí pagas {c}; por el diésel, {e}.',
   cheaper='{x} € menos', dearer='{x} € más',
   h_toll='Peajes y viñeta', h_winter='Equipo de invierno', h_equip='Equipo obligatorio en el coche',
-  calc='Calcular el coste del viaje', all='Precios en los 42 países', more='Más:', g_toll='Viñetas y peajes en Europa', g_winter='Neumáticos de invierno en Europa', g_equip='Equipo obligatorio en el coche',
-  hub_title='Precios del combustible por país | TankSmart', hub_h1='Precios del combustible por país', hub_desc='Precios de gasolina y diésel, peajes, normas de invierno y equipo obligatorio de 42 países europeos, cada uno en su página.',
+  calc='Calcular el coste del viaje', all='Precios en los 43 países', more='Más:', g_toll='Viñetas y peajes en Europa', g_winter='Neumáticos de invierno en Europa', g_equip='Equipo obligatorio en el coche',
+  hub_title='Precios del combustible por país | TankSmart', hub_h1='Precios del combustible por país', hub_desc='Precios de gasolina y diésel, peajes, normas de invierno y equipo obligatorio de 43 países europeos, cada uno en su página.',
   hub_intro='Elige un país para ver los precios de esta semana, dónde compensa repostar, los peajes y las normas para conductores.', hub_link='Precios por país'),
 'it': dict(h1='{n}: carburante, pedaggi e regole per chi guida', title='{n}: prezzi del carburante, pedaggi e regole | TankSmart',
   desc='{n}: prezzi di benzina e gasolio di questa settimana, dove conviene fare il pieno, pedaggi e vignette, dotazioni invernali e obbligatorie in auto.',
@@ -169,11 +170,11 @@ L = {
   there='Più economico lì: {x} € in meno ogni 50 l', here='Più economico qui: {x} € in meno ogni 50 l', eq='Quasi uguale', ferry='traghetto',
   h_eu='Rispetto all\'Europa', island='{n} non ha confini terrestri con altri paesi di TankSmart, quindi qui trovi',
   belarus='Per la Bielorussia non mostro il confronto con i paesi vicini, perché i valichi di frontiera sono chiusi o molto limitati. Qui trovi invece',
-  eu=' il confronto con la media dei 42 paesi: la benzina 95 costa in media {a} €/l, il gasolio {b} €/l. Per 50 l di benzina qui paghi {c}, per il gasolio {e}.',
+  eu=' il confronto con la media dei 43 paesi: la benzina 95 costa in media {a} €/l, il gasolio {b} €/l. Per 50 l di benzina qui paghi {c}, per il gasolio {e}.',
   cheaper='{x} € in meno', dearer='{x} € in più',
   h_toll='Pedaggi e vignetta', h_winter='Dotazioni invernali', h_equip='Dotazioni obbligatorie in auto',
-  calc='Calcola il costo del viaggio', all='Prezzi in tutti i 42 paesi', more='Altro:', g_toll='Vignette e pedaggi in Europa', g_winter='Pneumatici invernali in Europa', g_equip='Dotazioni obbligatorie in auto',
-  hub_title='Prezzi del carburante per paese | TankSmart', hub_h1='Prezzi del carburante per paese', hub_desc='Prezzi di benzina e gasolio, pedaggi, regole invernali e dotazioni obbligatorie per 42 paesi europei, ognuno nella sua pagina.',
+  calc='Calcola il costo del viaggio', all='Prezzi in tutti i 43 paesi', more='Altro:', g_toll='Vignette e pedaggi in Europa', g_winter='Pneumatici invernali in Europa', g_equip='Dotazioni obbligatorie in auto',
+  hub_title='Prezzi del carburante per paese | TankSmart', hub_h1='Prezzi del carburante per paese', hub_desc='Prezzi di benzina e gasolio, pedaggi, regole invernali e dotazioni obbligatorie per 43 paesi europei, ognuno nella sua pagina.',
   hub_intro='Scegli un paese per vedere i prezzi di questa settimana, dove conviene fare il pieno, i pedaggi e le regole per chi guida.', hub_link='Prezzi per paese'),
 'cs': dict(h1='{n}: palivo, mýto a pravidla pro řidiče', title='{n}: ceny paliv, mýto a pravidla | TankSmart',
   desc='{n}: ceny benzinu a nafty tento týden, kde se vyplatí natankovat, mýto a dálniční známka, zimní výbava a povinná výbava v autě.',
@@ -186,11 +187,11 @@ L = {
   there='Levněji tam: o {x} € méně za 50 l', here='Levněji tady: o {x} € méně za 50 l', eq='Skoro stejně', ferry='trajekt',
   h_eu='Ve srovnání s Evropou', island='{n} nemá pozemní hranici s jinou zemí na TankSmartu, proto je tu',
   belarus='Srovnání se sousedními zeměmi pro Bělorusko neukazuji, protože hraniční přechody jsou zavřené nebo silně omezené. Místo toho je tu',
-  eu=' srovnání s průměrem všech 42 zemí: benzin 95 stojí v průměru {a} €/l, nafta {b} €/l. Za 50 l benzinu tu zaplatíš {c}, za naftu {e}.',
+  eu=' srovnání s průměrem všech 43 zemí: benzin 95 stojí v průměru {a} €/l, nafta {b} €/l. Za 50 l benzinu tu zaplatíš {c}, za naftu {e}.',
   cheaper='o {x} € méně', dearer='o {x} € více',
   h_toll='Mýto a dálniční známka', h_winter='Zimní výbava', h_equip='Povinná výbava v autě',
-  calc='Spočítat náklady na cestu', all='Ceny ve všech 42 zemích', more='Více:', g_toll='Dálniční známky a mýto v Evropě', g_winter='Zimní pneumatiky v Evropě', g_equip='Povinná výbava v autě',
-  hub_title='Ceny paliv podle zemí | TankSmart', hub_h1='Ceny paliv podle zemí', hub_desc='Ceny benzinu a nafty, mýto, zimní pravidla a povinná výbava pro 42 evropských zemí, každá na vlastní stránce.',
+  calc='Spočítat náklady na cestu', all='Ceny ve všech 43 zemích', more='Více:', g_toll='Dálniční známky a mýto v Evropě', g_winter='Zimní pneumatiky v Evropě', g_equip='Povinná výbava v autě',
+  hub_title='Ceny paliv podle zemí | TankSmart', hub_h1='Ceny paliv podle zemí', hub_desc='Ceny benzinu a nafty, mýto, zimní pravidla a povinná výbava pro 43 evropských zemí, každá na vlastní stránce.',
   hub_intro='Vyber zemi a uvidíš ceny tohoto týdne, kde se vyplatí natankovat, mýto a pravidla pro řidiče.', hub_link='Ceny podle zemí'),
 'uk': dict(h1='{n}: пальне, платні дороги і правила для водіїв', title='{n}: ціни на пальне, платні дороги і правила | TankSmart',
   desc='{n}: ціни на бензин і дизель цього тижня, де вигідно заправитися, платні дороги і віньєтки, зимове спорядження і обовʼязкове обладнання в авто.',
@@ -203,10 +204,10 @@ L = {
   there='Дешевше там: на {x} € менше за 50 л', here='Дешевше тут: на {x} € менше за 50 л', eq='Майже однаково', ferry='пором',
   h_eu='Порівняно з Європою', island='{n} не має сухопутного кордону з іншою країною на TankSmart, тому тут',
   belarus='Порівняння з сусідніми країнами для Білорусі я не показую, бо пункти пропуску закриті або дуже обмежені. Натомість тут',
-  eu=' порівняння із середнім по всіх 42 країнах: бензин 95 у середньому коштує {a} €/л, дизель {b} €/л. За 50 л бензину тут заплатиш {c}, за дизель {e}.',
+  eu=' порівняння із середнім по всіх 43 країнах: бензин 95 у середньому коштує {a} €/л, дизель {b} €/л. За 50 л бензину тут заплатиш {c}, за дизель {e}.',
   cheaper='на {x} € менше', dearer='на {x} € більше',
   h_toll='Платні дороги і віньєтка', h_winter='Зимове спорядження', h_equip='Обовʼязкове обладнання в авто',
-  calc='Розрахувати вартість поїздки', all='Ціни в усіх 42 країнах', more='Більше:', g_toll='Віньєтки і платні дороги в Європі', g_winter='Зимові шини в Європі', g_equip='Обовʼязкове обладнання в авто',
+  calc='Розрахувати вартість поїздки', all='Ціни в усіх 43 країнах', more='Більше:', g_toll='Віньєтки і платні дороги в Європі', g_winter='Зимові шини в Європі', g_equip='Обовʼязкове обладнання в авто',
   hub_title='Ціни на пальне за країнами | TankSmart', hub_h1='Ціни на пальне за країнами', hub_desc='Ціни на бензин і дизель, платні дороги, зимові правила і обовʼязкове обладнання для 42 європейських країн, кожна на своїй сторінці.',
   hub_intro='Обери країну, щоб побачити ціни цього тижня, де вигідно заправитися, платні дороги і правила для водіїв.', hub_link='Ціни за країнами'),
 }

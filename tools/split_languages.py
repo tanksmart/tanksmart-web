@@ -262,13 +262,13 @@ def home(l):
 
 
 IDESC = {
-    'sl': 'Primerjaj cene goriva v 42 evropskih državah, izračunaj strošek poti, razdeli ga s sopotniki in preveri cestnine. Posodobljeno vsak teden iz uradnih virov.',
-    'hr': 'Usporedi cijene goriva u 42 europske zemlje, izračunaj trošak puta, podijeli ga sa suputnicima i provjeri cestarine. Ažurira se svaki tjedan iz službenih izvora.',
-    'de': 'Vergleiche Spritpreise in 42 europäischen Ländern, berechne deine Fahrtkosten, teile sie mit Mitfahrenden und prüfe Maut und Vignetten. Wöchentlich aus offiziellen Quellen.',
-    'es': 'Compara precios de combustible en 42 países europeos, calcula el coste del viaje, repártelo con tus acompañantes y consulta los peajes. Actualizado cada semana con fuentes oficiales.',
-    'it': 'Confronta i prezzi del carburante in 42 paesi europei, calcola il costo del viaggio, dividilo con chi viaggia con te e controlla i pedaggi. Aggiornato ogni settimana da fonti ufficiali.',
-    'cs': 'Porovnej ceny paliva ve 42 evropských zemích, spočítej náklady na cestu, rozděl je se spolucestujícími a zjisti mýtné. Aktualizováno každý týden z oficiálních zdrojů.',
-    'uk': 'Порівнюй ціни на пальне у 42 країнах Європи, розраховуй вартість поїздки, діли її з попутниками та перевіряй платні дороги. Оновлюється щотижня з офіційних джерел.',
+    'sl': 'Primerjaj cene goriva v 43 evropskih državah, izračunaj strošek poti, razdeli ga s sopotniki in preveri cestnine. Posodobljeno vsak teden iz uradnih virov.',
+    'hr': 'Usporedi cijene goriva u 43 europske zemlje, izračunaj trošak puta, podijeli ga sa suputnicima i provjeri cestarine. Ažurira se svaki tjedan iz službenih izvora.',
+    'de': 'Vergleiche Spritpreise in 43 europäischen Ländern, berechne deine Fahrtkosten, teile sie mit Mitfahrenden und prüfe Maut und Vignetten. Wöchentlich aus offiziellen Quellen.',
+    'es': 'Compara precios de combustible en 43 países europeos, calcula el coste del viaje, repártelo con tus acompañantes y consulta los peajes. Actualizado cada semana con fuentes oficiales.',
+    'it': 'Confronta i prezzi del carburante in 43 paesi europei, calcola il costo del viaggio, dividilo con chi viaggia con te e controlla i pedaggi. Aggiornato ogni settimana da fonti ufficiali.',
+    'cs': 'Porovnej ceny paliva ve 43 evropských zemích, spočítej náklady na cestu, rozděl je se spolucestujícími a zjisti mýtné. Aktualizováno každý týden z oficiálních zdrojů.',
+    'uk': 'Порівнюй ціни на пальне у 43 країнах Європи, розраховуй вартість поїздки, діли її з попутниками та перевіряй платні дороги. Оновлюється щотижня з офіційних джерел.',
 }
 
 
