@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /.netlify/
 
 Sitemap: https://tanksmart.eu/sitemap-tanksmart.xml
